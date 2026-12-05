@@ -38,31 +38,31 @@ export function ModalSalvarRascunho({ nomeCliente, rascunhoExistente, onConfirm,
       <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 space-y-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="bg-amber-500 p-2.5 rounded-xl">
+            <div className="bg-[#D3AF37] p-2.5 rounded-xl">
               <Clock className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h2 className="text-xl font-black text-[#001F3F]">Salvar Rascunho</h2>
+              <h2 className="text-xl font-black text-[#13264F]">Salvar Rascunho</h2>
               <p className="text-xs text-slate-400 font-medium">Pode ser continuado depois</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-xl transition-colors">
+          <button onClick={onClose} className="p-2 hover:bg-[#F3EEE7] rounded-xl transition-colors">
             <X className="w-5 h-5 text-slate-400" />
           </button>
         </div>
 
         {/* cliente read-only */}
-        <div className="flex items-center gap-3 bg-[#001F3F]/5 border border-[#001F3F]/10 rounded-2xl px-4 py-3">
-          <FileText className="w-4 h-4 text-[#001F3F]" />
+        <div className="flex items-center gap-3 bg-[#13264F]/5 border border-[#13264F]/10 rounded-2xl px-4 py-3">
+          <FileText className="w-4 h-4 text-[#13264F]" />
           <div>
             <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Cliente</p>
-            <p className="font-black text-[#001F3F] text-sm">{nomeCliente}</p>
+            <p className="font-black text-[#13264F] text-sm">{nomeCliente}</p>
           </div>
         </div>
 
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
-          <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-          <p className="text-xs text-amber-700 font-medium leading-relaxed">
+        <div className="bg-[#FAF5E8] border border-[#EADCA8] rounded-2xl p-4 flex items-start gap-3">
+          <AlertTriangle className="w-4 h-4 text-[#8C6F12] flex-shrink-0 mt-0.5" />
+          <p className="text-xs text-[#6F580E] font-medium leading-relaxed">
             O rascunho salva o estado atual (fornecedores + seleção de itens de trigo). Qualquer pessoa com acesso ao sistema pode abrir e finalizar.
           </p>
         </div>
@@ -73,7 +73,7 @@ export function ModalSalvarRascunho({ nomeCliente, rascunhoExistente, onConfirm,
             <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input autoFocus type="text" value={mes} onChange={e => setMes(e.target.value)}
               placeholder="MM/AAAA"
-              className="w-full pl-10 pr-4 py-3 border-2 border-slate-200 rounded-xl focus:border-amber-400 outline-none font-medium text-slate-800" />
+              className="w-full pl-10 pr-4 py-3 border-2 border-[#E2D9CB] rounded-xl focus:border-[#D3AF37] outline-none font-medium text-slate-800" />
           </div>
         </div>
 
@@ -82,17 +82,17 @@ export function ModalSalvarRascunho({ nomeCliente, rascunhoExistente, onConfirm,
           <textarea value={obs} onChange={e => setObs(e.target.value)}
             placeholder="Ex: aguardando confirmação do analista..."
             rows={2}
-            className="w-full px-4 py-3 border-2 border-slate-200 rounded-xl focus:border-amber-400 outline-none font-medium text-slate-800 placeholder:text-slate-300 resize-none text-sm" />
+            className="w-full px-4 py-3 border-2 border-[#E2D9CB] rounded-xl focus:border-[#D3AF37] outline-none font-medium text-slate-800 placeholder:text-slate-300 resize-none text-sm" />
         </div>
 
         <div className="flex gap-3 pt-2">
-          <button onClick={onClose} className="flex-1 py-3 border-2 border-slate-200 rounded-xl font-bold text-slate-600 hover:bg-slate-50 transition-colors">
+          <button onClick={onClose} className="flex-1 py-3 border-2 border-[#E2D9CB] rounded-xl font-bold text-slate-600 hover:bg-[#FBF8F3] transition-colors">
             Cancelar
           </button>
           <button
             onClick={() => mes.trim() && onConfirm(mes.trim(), obs.trim())}
             disabled={!mes.trim()}
-            className="flex-1 py-3 bg-amber-500 hover:bg-amber-600 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-xl font-bold transition-colors flex items-center justify-center gap-2"
+            className="flex-1 py-3 bg-[#D3AF37] hover:bg-[#8C6F12] disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-xl font-bold transition-colors flex items-center justify-center gap-2"
           >
             <Save className="w-4 h-4" />
             {rascunhoExistente ? 'Atualizar Rascunho' : 'Salvar Rascunho'}
@@ -265,7 +265,7 @@ export function EditorRascunho({ rascunho, onFinalizar, onSalvarAlteracoes, onCl
         <div className="bg-white rounded-3xl shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
 
           {/* Header */}
-          <div className="bg-amber-500 p-5 flex items-center justify-between flex-shrink-0">
+          <div className="bg-[#D3AF37] p-5 flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-3">
               <div className="bg-white/20 p-2 rounded-xl">
                 <Clock className="w-5 h-5 text-white" />
@@ -311,8 +311,8 @@ export function EditorRascunho({ rascunho, onFinalizar, onSalvarAlteracoes, onCl
                 title={!finalizar ? 'Confirme a contagem do trigo primeiro' : ''}
                 className={`flex items-center gap-1.5 text-white text-xs font-bold px-4 py-2 rounded-xl transition-all
                   ${finalizar
-                    ? 'bg-[#001F3F] hover:bg-[#002d5c] cursor-pointer'
-                    : 'bg-[#001F3F]/40 cursor-not-allowed opacity-60'
+                    ? 'bg-[#13264F] hover:bg-[#1D3566] cursor-pointer'
+                    : 'bg-[#13264F]/40 cursor-not-allowed opacity-60'
                   }`}
               >
                 <Check className="w-3.5 h-3.5" />Finalizar Apuração
@@ -327,7 +327,7 @@ export function EditorRascunho({ rascunho, onFinalizar, onSalvarAlteracoes, onCl
           <div className="flex flex-1 overflow-hidden">
 
             {/* Coluna esquerda: fornecedores ICMS */}
-            <div className="flex-1 overflow-y-auto p-5 border-r border-slate-100">
+            <div className="flex-1 overflow-y-auto p-5 border-r border-[#F3EEE7]">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <p className="text-xs font-black uppercase tracking-widest text-slate-400">
@@ -342,15 +342,15 @@ export function EditorRascunho({ rascunho, onFinalizar, onSalvarAlteracoes, onCl
 
               {/* KPIs resumidos */}
               <div className="grid grid-cols-3 gap-2 mb-4">
-                <div className="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+                <div className="bg-[#FBF8F3] rounded-xl p-3 text-center border border-[#F3EEE7]">
                   <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-1">ICMS Pago</p>
                   <p className="text-sm font-black text-red-500">{fmt(round(fornecedoresAtivos.reduce((a,f)=>a+f.icmsPago,0)))}</p>
                 </div>
-                <div className="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+                <div className="bg-[#FBF8F3] rounded-xl p-3 text-center border border-[#F3EEE7]">
                   <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-1">Projetado</p>
                   <p className="text-sm font-black text-blue-500">{fmt(round(fornecedoresAtivos.reduce((a,f)=>a+f.icmsProjetado,0)))}</p>
                 </div>
-                <div className="bg-slate-50 rounded-xl p-3 text-center border border-slate-100">
+                <div className="bg-[#FBF8F3] rounded-xl p-3 text-center border border-[#F3EEE7]">
                   <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-1">Economia</p>
                   <p className="text-sm font-black text-emerald-600">{fmt(economiaAtiva)}</p>
                 </div>
@@ -358,7 +358,7 @@ export function EditorRascunho({ rascunho, onFinalizar, onSalvarAlteracoes, onCl
 
               <div className="space-y-1.5">
                 {fornecedores.map(f => (
-                  <div key={f.id} className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-sm ${f.descartado ? 'opacity-50 bg-slate-50 border-slate-100' : 'bg-white border-slate-200'}`}>
+                  <div key={f.id} className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-sm ${f.descartado ? 'opacity-50 bg-[#FBF8F3] border-[#F3EEE7]' : 'bg-white border-[#E2D9CB]'}`}>
                     <div className="flex-1 min-w-0">
                       <p className={`font-bold truncate text-xs ${f.descartado ? 'line-through text-slate-400' : 'text-slate-800'}`}>{f.produto}</p>
                       <p className="text-[10px] text-slate-400 truncate">{f.nome}</p>
@@ -370,7 +370,7 @@ export function EditorRascunho({ rascunho, onFinalizar, onSalvarAlteracoes, onCl
                       className={`flex-shrink-0 flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-lg transition-colors ${
                         f.descartado
                           ? 'bg-emerald-100 text-emerald-600 hover:bg-emerald-200'
-                          : 'bg-slate-100 text-slate-400 hover:bg-red-50 hover:text-red-500'
+                          : 'bg-[#F3EEE7] text-slate-400 hover:bg-red-50 hover:text-red-500'
                       }`}
                     >
                       {f.descartado ? <><RotateCcw className="w-3 h-3" />Restaurar</> : <>✕ Descartar</>}
@@ -407,15 +407,15 @@ export function EditorRascunho({ rascunho, onFinalizar, onSalvarAlteracoes, onCl
                 </button>
               )}
               {iaAviso && (
-                <div className={`text-xs font-bold px-3 py-2 rounded-lg mb-3 ${iaAviso.startsWith('✓') ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
+                <div className={`text-xs font-bold px-3 py-2 rounded-lg mb-3 ${iaAviso.startsWith('✓') ? 'bg-emerald-50 text-emerald-700' : 'bg-[#FAF5E8] text-[#6F580E]'}`}>
                   {iaAviso}
                 </div>
               )}
 
               {questorTotal && (
-                <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 mb-4 flex items-center justify-between">
-                  <p className="text-xs font-bold text-amber-700">Total Comercialização</p>
-                  <p className="text-sm font-black text-amber-800">{fmt(questorTotal)}</p>
+                <div className="bg-[#FAF5E8] border border-[#EADCA8] rounded-xl px-4 py-3 mb-4 flex items-center justify-between">
+                  <p className="text-xs font-bold text-[#6F580E]">Total Comercialização</p>
+                  <p className="text-sm font-black text-[#5A470B]">{fmt(questorTotal)}</p>
                 </div>
               )}
 
@@ -431,13 +431,13 @@ export function EditorRascunho({ rascunho, onFinalizar, onSalvarAlteracoes, onCl
                       disabled={isConfirmed}
                       className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border text-left transition-all ${
                         isConfirmed
-                          ? (item.selected ? 'bg-amber-50 border-amber-200 cursor-default' : 'bg-slate-50 border-slate-100 opacity-40 cursor-default')
+                          ? (item.selected ? 'bg-[#FAF5E8] border-[#EADCA8] cursor-default' : 'bg-[#FBF8F3] border-[#F3EEE7] opacity-40 cursor-default')
                           : item.selected
-                            ? 'bg-amber-50 border-amber-300 hover:border-amber-400'
-                            : 'bg-white border-slate-200 hover:border-slate-300 opacity-60'
+                            ? 'bg-[#FAF5E8] border-[#E0C25E] hover:border-[#D3AF37]'
+                            : 'bg-white border-[#E2D9CB] hover:border-[#D6CBB8] opacity-60'
                       }`}>
                       <div className={`w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0 border-2 transition-all ${
-                        item.selected ? 'bg-amber-500 border-amber-500' : 'border-slate-300'
+                        item.selected ? 'bg-[#D3AF37] border-[#D3AF37]' : 'border-[#D6CBB8]'
                       }`}>
                         {item.selected && <Check className="w-3 h-3 text-white" />}
                       </div>
@@ -486,7 +486,7 @@ export function EditorRascunho({ rascunho, onFinalizar, onSalvarAlteracoes, onCl
                     <div className="flex gap-2">
                       <button
                         onClick={() => setIsConfirmed(false)}
-                        className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-all text-sm"
+                        className="flex-1 bg-[#F3EEE7] hover:bg-[#E2D9CB] text-slate-700 font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition-all text-sm"
                       >
                         <Unlock className="w-3.5 h-3.5" />
                         Editar Seleção
@@ -503,13 +503,13 @@ export function EditorRascunho({ rascunho, onFinalizar, onSalvarAlteracoes, onCl
           </div>
 
           {/* Rodapé */}
-          <div className="border-t border-slate-100 px-5 py-3 flex items-center justify-between bg-slate-50 flex-shrink-0">
+          <div className="border-t border-[#F3EEE7] px-5 py-3 flex items-center justify-between bg-[#FBF8F3] flex-shrink-0">
             <div className="flex items-center gap-2">
               <p className="text-xs text-slate-400">
                 Criado em {new Date(rascunho.criadoEm).toLocaleString('pt-BR')}
               </p>
               {rascunho.observacao && (
-                <span className="text-xs bg-amber-100 text-amber-700 font-bold px-2 py-0.5 rounded-full">
+                <span className="text-xs bg-[#F3EAD0] text-[#6F580E] font-bold px-2 py-0.5 rounded-full">
                   📝 {rascunho.observacao}
                 </span>
               )}
@@ -520,7 +520,7 @@ export function EditorRascunho({ rascunho, onFinalizar, onSalvarAlteracoes, onCl
                 <button onClick={() => { excluirRascunho(rascunho.id).then(() => onClose()); }}
                   className="text-xs bg-red-500 text-white font-bold px-3 py-1.5 rounded-xl">Sim, excluir</button>
                 <button onClick={() => setConfirmDelete(false)}
-                  className="text-xs bg-slate-200 text-slate-600 font-bold px-3 py-1.5 rounded-xl">Cancelar</button>
+                  className="text-xs bg-[#E2D9CB] text-slate-600 font-bold px-3 py-1.5 rounded-xl">Cancelar</button>
               </div>
             ) : (
               <button onClick={() => setConfirmDelete(true)}
@@ -557,23 +557,23 @@ export function CardRascunho({ rascunho, onClick }: CardRascunhoProps) {
 
   return (
     <button onClick={onClick}
-      className="w-full bg-amber-50 border-2 border-amber-200 hover:border-amber-400 rounded-2xl p-5 flex items-center gap-5 transition-all hover:shadow-sm text-left group">
+      className="w-full bg-[#FAF5E8] border-2 border-[#EADCA8] hover:border-[#D3AF37] rounded-2xl p-5 flex items-center gap-5 transition-all hover:shadow-sm text-left group">
       {/* Ícone de rascunho */}
-      <div className="bg-amber-400 rounded-2xl p-3 flex-shrink-0">
+      <div className="bg-[#D3AF37] rounded-2xl p-3 flex-shrink-0">
         <Clock className="w-5 h-5 text-white" />
       </div>
 
       {/* Info */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-0.5">
-          <span className="text-[10px] font-black bg-amber-200 text-amber-800 px-2 py-0.5 rounded-full uppercase tracking-wider">RASCUNHO</span>
+          <span className="text-[10px] font-black bg-[#EADCA8] text-[#5A470B] px-2 py-0.5 rounded-full uppercase tracking-wider">RASCUNHO</span>
           <span className="text-sm font-bold text-slate-700">{rascunho.mesReferencia}</span>
         </div>
         <p className="text-xs text-slate-400">
           {ativos.length} fornecedores · {selecionados} itens trigo · {ago}
         </p>
         {rascunho.observacao && (
-          <p className="text-xs text-amber-600 font-medium mt-0.5 truncate">📝 {rascunho.observacao}</p>
+          <p className="text-xs text-[#8C6F12] font-medium mt-0.5 truncate">📝 {rascunho.observacao}</p>
         )}
       </div>
 
@@ -583,7 +583,7 @@ export function CardRascunho({ rascunho, onClick }: CardRascunhoProps) {
         <p className="text-xl font-black text-emerald-600">{fmt(economia)}</p>
       </div>
 
-      <ChevronRight className="w-5 h-5 text-amber-400 group-hover:text-amber-600 transition-colors flex-shrink-0" />
+      <ChevronRight className="w-5 h-5 text-[#D3AF37] group-hover:text-[#8C6F12] transition-colors flex-shrink-0" />
     </button>
   );
 }

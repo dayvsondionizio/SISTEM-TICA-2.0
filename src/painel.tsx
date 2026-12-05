@@ -57,23 +57,23 @@ function BadgeTrigo({ pct }: { pct: number | null }) {
   if (pct === null) return <span className="text-xs text-slate-300 font-bold">—</span>;
   const ok = pct >= 7;
   return (
-    <span className={`inline-flex items-center gap-1 text-xs font-black px-2 py-0.5 rounded-full ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
+    <span className={`inline-flex items-center gap-1 text-xs font-black px-2 py-0.5 rounded-full ${ok ? 'bg-emerald-100 text-emerald-700' : 'bg-[#F3EAD0] text-[#6F580E]'}`}>
       🌾 {fmtPct(pct)}
     </span>
   );
 }
 
 // ─── PADRÃO VISUAL · CONTADOR DE PADARIAS (mesmos tokens de relatorio.tsx) ───
-const P_INK = '#17150F';
-const P_GOLD = '#9A7B12';
-const P_GOLD_LIGHT = '#E7C453';
+const P_INK = '#13264F';
+const P_GOLD = '#8C6F12';
+const P_GOLD_LIGHT = '#E0C25E';
 const P_POSITIVE = '#3F6B4A';
 const P_POSITIVE_LIGHT = '#8FBF9A';
 const P_NEGATIVE = '#A33B3B';
 const P_NEGATIVE_LIGHT = '#D98C8C';
-const pThCls = 'text-left py-3 px-3 text-[10px] uppercase tracking-wider text-[#78736A] font-medium';
-const pThClsRight = 'text-right py-3 px-3 text-[10px] uppercase tracking-wider text-[#78736A] font-medium';
-const pRowCls = (idx: number) => `border-b border-[#EFEBE3] ${idx % 2 === 0 ? 'bg-[#F7F5EF]' : 'bg-transparent'}`;
+const pThCls = 'text-left py-3 px-3 text-[10px] uppercase tracking-wider text-[#646C7D] font-medium';
+const pThClsRight = 'text-right py-3 px-3 text-[10px] uppercase tracking-wider text-[#646C7D] font-medium';
+const pRowCls = (idx: number) => `border-b border-[#EFE8DC] ${idx % 2 === 0 ? 'bg-[#F8F5F0]' : 'bg-transparent'}`;
 
 // ─── PDF DO PAINEL GERAL ──────────────────────────────────────────────────────
 interface PrintablePainelProps {
@@ -88,33 +88,33 @@ interface PrintablePainelProps {
 
 function PrintablePainelReport({ empresasFiltradas, totalEconomiaGeral, trigoMediaGeral, trigoOk, trigoTotal, periodoLabel, clientes = [] }: PrintablePainelProps) {
   return (
-    <div className="bg-[#FCFBF8] text-[#17150F] font-report text-[13px] min-w-[900px]">
+    <div className="bg-[#FBF8F3] text-[#13264F] font-report text-[13px] min-w-[900px]">
       {/* Cabeçalho */}
-      <div className="bg-[#17150F] text-[#FCFBF8] px-8 py-10 print:break-after-avoid">
+      <div className="bg-[#13264F] text-[#FBF8F3] px-8 py-10 print:break-after-avoid">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-[10px] tracking-[0.3em] uppercase text-[#CFC9BE] mb-3">Relatório Estratégico Tributário</p>
+            <p className="text-[10px] tracking-[0.3em] uppercase text-[#D6CBB8] mb-3">Relatório Estratégico Tributário</p>
             <h1 className="font-display text-[32px] leading-tight">Relatório Geral <span className="italic" style={{ color: P_GOLD_LIGHT }}>— Economia ICMS</span></h1>
-            <p className="text-[#CFC9BE] text-sm mt-2 font-medium">
+            <p className="text-[#D6CBB8] text-sm mt-2 font-medium">
               Período: {periodoLabel}
             </p>
           </div>
-          <img src="/logo-white.png" alt="Contador de Padarias" className="h-10 w-auto shrink-0" />
+          <img src="/marca-branca.png" alt="Contador de Padarias" className="h-10 w-auto shrink-0" />
         </div>
         <div className="flex gap-10 mt-8 pt-6 border-t border-white/15">
           <div>
-            <p className="text-[#A29C92] text-[10px] font-medium uppercase tracking-widest">Empresas</p>
+            <p className="text-[#959BA8] text-[10px] font-medium uppercase tracking-widest">Empresas</p>
             <p className="font-display text-[28px] leading-tight tabular-nums">{empresasFiltradas.length}</p>
           </div>
           <div>
-            <p className="text-[#A29C92] text-[10px] font-medium uppercase tracking-widest">Economia Total</p>
+            <p className="text-[#959BA8] text-[10px] font-medium uppercase tracking-widest">Economia Total</p>
             <p className="font-display text-[28px] leading-tight tabular-nums" style={{ color: P_GOLD_LIGHT }}>{fmt(totalEconomiaGeral)}</p>
           </div>
           {trigoMediaGeral !== null && (
             <div>
-              <p className="text-[#A29C92] text-[10px] font-medium uppercase tracking-widest">% Trigo Médio</p>
+              <p className="text-[#959BA8] text-[10px] font-medium uppercase tracking-widest">% Trigo Médio</p>
               <p className="font-display font-semibold text-[28px] leading-tight tabular-nums" style={{ color: trigoMediaGeral >= 7 ? P_POSITIVE_LIGHT : P_NEGATIVE_LIGHT }}>{fmtPct(trigoMediaGeral)}</p>
-              <p className="text-[#A29C92] text-[11px] mt-0.5">{trigoOk}/{trigoTotal} meses ≥7%</p>
+              <p className="text-[#959BA8] text-[11px] mt-0.5">{trigoOk}/{trigoTotal} meses ≥7%</p>
             </div>
           )}
         </div>
@@ -149,19 +149,19 @@ function PrintablePainelReport({ empresasFiltradas, totalEconomiaGeral, trigoMed
         return (
           <div key={nome} className="px-8 py-7 break-inside-avoid">
             {/* Nome da empresa */}
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#17150F]">
-              <h2 className="font-display text-lg text-[#17150F]">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#13264F]">
+              <h2 className="font-display text-lg text-[#13264F]">
                 {nome}
-                {(() => { const c = acharCnpj(clientes, nome); return c ? <span className="font-report text-[11px] text-[#78736A] ml-3">CNPJ {c}</span> : null; })()}
+                {(() => { const c = acharCnpj(clientes, nome); return c ? <span className="font-report text-[11px] text-[#646C7D] ml-3">CNPJ {c}</span> : null; })()}
               </h2>
               <div className="flex gap-8 text-xs text-right">
                 <div>
-                  <p className="text-[#78736A] font-medium uppercase tracking-wider">Economia Total</p>
+                  <p className="text-[#646C7D] font-medium uppercase tracking-wider">Economia Total</p>
                   <p className="font-semibold tabular-nums" style={{ color: P_GOLD }}>{fmt(totalEco)}</p>
                 </div>
                 {trigoMed !== null && (
                   <div>
-                    <p className="text-[#78736A] font-medium uppercase tracking-wider">% Trigo Médio</p>
+                    <p className="text-[#646C7D] font-medium uppercase tracking-wider">% Trigo Médio</p>
                     <p className="font-bold tabular-nums" style={{ color: trigoMed >= 7 ? P_POSITIVE : P_NEGATIVE }}>{fmtPct(trigoMed)}</p>
                   </div>
                 )}
@@ -170,7 +170,7 @@ function PrintablePainelReport({ empresasFiltradas, totalEconomiaGeral, trigoMed
 
             <table className="w-full border-collapse text-[12px]">
               <thead>
-                <tr className="border-b border-[#17150F]">
+                <tr className="border-b border-[#13264F]">
                   <th className={pThCls}>Mês</th>
                   <th className={pThClsRight}>Comerc.</th>
                   <th className={pThClsRight}>C. Trigo</th>
@@ -196,29 +196,29 @@ function PrintablePainelReport({ empresasFiltradas, totalEconomiaGeral, trigoMed
                   const icmsTotal = round(normalIcms + pago);
                   return (
                     <tr key={a.id} className={pRowCls(idx)}>
-                      <td className="py-2 px-3 font-medium text-[#17150F]">{a.mesReferencia}</td>
-                      <td className="py-2 px-3 text-right tabular-nums text-[#5E594F]">{comerc !== null ? fmt(comerc) : <span className="text-[#A29C92]">—</span>}</td>
-                      <td className="py-2 px-3 text-right tabular-nums font-medium" style={{ color: P_GOLD }}>{cTrigo !== null ? fmt(cTrigo) : <span className="text-[#A29C92]">—</span>}</td>
+                      <td className="py-2 px-3 font-medium text-[#13264F]">{a.mesReferencia}</td>
+                      <td className="py-2 px-3 text-right tabular-nums text-[#4A556B]">{comerc !== null ? fmt(comerc) : <span className="text-[#959BA8]">—</span>}</td>
+                      <td className="py-2 px-3 text-right tabular-nums font-medium" style={{ color: P_GOLD }}>{cTrigo !== null ? fmt(cTrigo) : <span className="text-[#959BA8]">—</span>}</td>
                       <td className="py-2 px-3 text-right tabular-nums">
                         {pct !== null && pct !== undefined
                           ? <span className="font-bold" style={{ color: pct >= 7 ? P_POSITIVE : P_NEGATIVE }}>{fmtPct(pct)}</span>
-                          : <span className="text-[#A29C92]">—</span>}
+                          : <span className="text-[#959BA8]">—</span>}
                       </td>
-                      <td className="py-2 px-3 text-right tabular-nums font-medium text-[#17150F]">{fmt(eco)}</td>
-                      <td className="py-2 px-3 text-right tabular-nums text-[#5E594F]">{fmt(proj)}</td>
-                      <td className="py-2 px-3 text-right tabular-nums text-[#5E594F]">{fmt(pago)}</td>
-                      <td className="py-2 px-3 text-right tabular-nums font-semibold text-[#17150F]">{fmt(icmsTotal)}</td>
-                      <td className="py-2 px-3 text-right tabular-nums text-[#5E594F]">{new Set(ativos.map(f => f.nome)).size}</td>
+                      <td className="py-2 px-3 text-right tabular-nums font-medium text-[#13264F]">{fmt(eco)}</td>
+                      <td className="py-2 px-3 text-right tabular-nums text-[#4A556B]">{fmt(proj)}</td>
+                      <td className="py-2 px-3 text-right tabular-nums text-[#4A556B]">{fmt(pago)}</td>
+                      <td className="py-2 px-3 text-right tabular-nums font-semibold text-[#13264F]">{fmt(icmsTotal)}</td>
+                      <td className="py-2 px-3 text-right tabular-nums text-[#4A556B]">{new Set(ativos.map(f => f.nome)).size}</td>
                     </tr>
                   );
                 })}
               </tbody>
               <tfoot>
-                <tr className="border-t-2 border-[#17150F] font-semibold">
-                  <td className="py-3 px-3 uppercase text-[10px] tracking-wider text-[#5E594F]">Total</td>
-                  <td className="py-3 px-3 text-right tabular-nums">{totalComerc > 0 ? fmt(totalComerc) : <span className="text-[#A29C92] font-normal">—</span>}</td>
+                <tr className="border-t-2 border-[#13264F] font-semibold">
+                  <td className="py-3 px-3 uppercase text-[10px] tracking-wider text-[#4A556B]">Total</td>
+                  <td className="py-3 px-3 text-right tabular-nums">{totalComerc > 0 ? fmt(totalComerc) : <span className="text-[#959BA8] font-normal">—</span>}</td>
                   <td className="py-3 px-3 text-right tabular-nums" style={{ color: P_GOLD }}>
-                    {(() => { const t = round(ordenadas.reduce((acc, a) => acc + (a.trigoSelectedTotal ?? 0), 0)); return t > 0 ? fmt(t) : <span className="text-[#A29C92] font-normal">—</span>; })()}
+                    {(() => { const t = round(ordenadas.reduce((acc, a) => acc + (a.trigoSelectedTotal ?? 0), 0)); return t > 0 ? fmt(t) : <span className="text-[#959BA8] font-normal">—</span>; })()}
                   </td>
                   <td className="py-3 px-3 text-right tabular-nums">
                     {trigoMed !== null && <span className="font-bold" style={{ color: trigoMed >= 7 ? P_POSITIVE : P_NEGATIVE }}>{fmtPct(trigoMed)}</span>}
@@ -273,19 +273,19 @@ function EmpresaCard({ nome, auditorias, temRascunho }: EmpresaCardProps) {
   const mesFail = trigoVals.filter(v => v < 7).length;
 
   return (
-    <div className={`bg-white rounded-2xl border transition-all ${temRascunho ? 'border-[#F5C000]/60 shadow-[0_0_0_1px_#F5C000]' : 'border-slate-200'}`}>
+    <div className={`bg-white rounded-2xl border transition-all ${temRascunho ? 'border-[#D3AF37]/60 shadow-[0_0_0_1px_#D3AF37]' : 'border-[#E2D9CB]'}`}>
       {/* Cabeçalho do card */}
       <div className="p-5">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className={`flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${temRascunho ? 'bg-[#F5C000]/20' : 'bg-[#001F3F]/5'}`}>
-              <Building2 className={`w-5 h-5 ${temRascunho ? 'text-[#F5C000]' : 'text-[#001F3F]'}`} />
+            <div className={`flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${temRascunho ? 'bg-[#D3AF37]/20' : 'bg-[#13264F]/5'}`}>
+              <Building2 className={`w-5 h-5 ${temRascunho ? 'text-[#D3AF37]' : 'text-[#13264F]'}`} />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-black text-[#001F3F] text-sm truncate">{nome}</h3>
+                <h3 className="font-black text-[#13264F] text-sm truncate">{nome}</h3>
                 {temRascunho && (
-                  <span className="flex-shrink-0 text-[10px] font-black bg-[#F5C000] text-[#001F3F] px-2 py-0.5 rounded-full animate-pulse">
+                  <span className="flex-shrink-0 text-[10px] font-black bg-[#D3AF37] text-[#13264F] px-2 py-0.5 rounded-full animate-pulse">
                     ⚠️ RASCUNHO
                   </span>
                 )}
@@ -311,13 +311,13 @@ function EmpresaCard({ nome, auditorias, temRascunho }: EmpresaCardProps) {
               {trigoVals.length > 0 && (
                 <p className="text-[10px] text-slate-400 mt-0.5">
                   <span className="text-emerald-600 font-bold">{mesOk}✓</span>
-                  {mesFail > 0 && <span className="text-amber-600 font-bold ml-1">{mesFail}✗</span>}
+                  {mesFail > 0 && <span className="text-[#8C6F12] font-bold ml-1">{mesFail}✗</span>}
                 </p>
               )}
             </div>
             <button
               onClick={() => setExpandido(v => !v)}
-              className="flex-shrink-0 p-2 hover:bg-slate-100 rounded-xl transition-colors text-slate-400 hover:text-slate-700"
+              className="flex-shrink-0 p-2 hover:bg-[#F3EEE7] rounded-xl transition-colors text-slate-400 hover:text-slate-700"
               title={expandido ? 'Fechar detalhes' : 'Ver por mês'}
             >
               {expandido ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -328,7 +328,7 @@ function EmpresaCard({ nome, auditorias, temRascunho }: EmpresaCardProps) {
 
       {/* Tabela mensal expandida */}
       {expandido && (
-        <div className="border-t border-slate-100 px-5 pb-4">
+        <div className="border-t border-[#F3EEE7] px-5 pb-4">
           <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 pt-3 pb-2">Detalhamento Mensal</p>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
@@ -357,15 +357,15 @@ function EmpresaCard({ nome, auditorias, temRascunho }: EmpresaCardProps) {
                   const normalRowUI = (a.summaryTable ?? []).find(r => r.label.toUpperCase() === 'NORMAL' || (r.label.toUpperCase().includes('NORMAL') && !r.label.toUpperCase().includes('SIMPLES') && !r.label.toUpperCase().includes('PROJEÇÃO')));
                   const icmsTotalUI = round((normalRowUI?.icmsAntecipado ?? 0) + pago);
                   return (
-                    <tr key={a.id} className="border-t border-slate-50 hover:bg-slate-50 transition-colors">
-                      <td className="py-2 pr-4 font-black text-[#001F3F]">{a.mesReferencia}</td>
+                    <tr key={a.id} className="border-t border-[#FBF8F3] hover:bg-[#FBF8F3] transition-colors">
+                      <td className="py-2 pr-4 font-black text-[#13264F]">{a.mesReferencia}</td>
                       <td className="py-2 pr-4 text-right text-slate-500 font-semibold">{comerc !== null ? fmt(comerc) : <span className="text-slate-300">—</span>}</td>
-                      <td className="py-2 pr-4 text-right text-amber-600 font-semibold">{cTrigo !== null ? fmt(cTrigo) : <span className="text-slate-300">—</span>}</td>
+                      <td className="py-2 pr-4 text-right text-[#8C6F12] font-semibold">{cTrigo !== null ? fmt(cTrigo) : <span className="text-slate-300">—</span>}</td>
                       <td className="py-2 pr-4 text-right">
                         <BadgeTrigo pct={a.percentualSistematica ?? null} />
                       </td>
                       <td className="py-2 pr-4 text-right font-bold text-slate-500">{fmt(eco)}</td>
-                      <td className="py-2 pr-4 text-right text-blue-600 font-semibold">{fmt(proj)}</td>
+                      <td className="py-2 pr-4 text-right text-[#13264F] font-semibold">{fmt(proj)}</td>
                       <td className="py-2 pr-4 text-right text-red-500 font-semibold">{fmt(pago)}</td>
                       <td className="py-2 pr-4 text-right text-slate-700 font-black">{fmt(icmsTotalUI)}</td>
                       <td className="py-2 text-right text-slate-400 font-bold">{uniqueForn}</td>
@@ -374,12 +374,12 @@ function EmpresaCard({ nome, auditorias, temRascunho }: EmpresaCardProps) {
                 })}
               </tbody>
               <tfoot>
-                <tr className="border-t-2 border-slate-200">
+                <tr className="border-t-2 border-[#E2D9CB]">
                   <td className="py-2 pr-4 font-black text-slate-600 text-[10px] uppercase tracking-wider">Total</td>
                   <td className="py-2 pr-4 text-right font-black text-slate-600">
                     {(() => { const t = round(ordenadas.reduce((acc, a) => acc + (a.trigoQuestorTotal ?? 0), 0)); return t > 0 ? fmt(t) : <span className="text-slate-300 font-normal">—</span>; })()}
                   </td>
-                  <td className="py-2 pr-4 text-right font-black text-amber-700">
+                  <td className="py-2 pr-4 text-right font-black text-[#6F580E]">
                     {(() => { const t = round(ordenadas.reduce((acc, a) => acc + (a.trigoSelectedTotal ?? 0), 0)); return t > 0 ? fmt(t) : <span className="text-slate-300 font-normal">—</span>; })()}
                   </td>
                   <td className="py-2 pr-4 text-right">
@@ -427,7 +427,7 @@ function EmpresaCard({ nome, auditorias, temRascunho }: EmpresaCardProps) {
                   return (
                     <div key={a.id} className="flex flex-col items-center gap-0.5 flex-1" title={`${a.mesReferencia}: ${fmtPct(pct)}`}>
                       <div
-                        className={`w-full rounded-t transition-all ${ok ? 'bg-emerald-400' : 'bg-amber-400'}`}
+                        className={`w-full rounded-t transition-all ${ok ? 'bg-emerald-400' : 'bg-[#D3AF37]'}`}
                         style={{ height: `${Math.max(8, altura)}%` }}
                       />
                       <span className="text-[8px] text-slate-400 font-bold truncate w-full text-center">
@@ -442,7 +442,7 @@ function EmpresaCard({ nome, auditorias, temRascunho }: EmpresaCardProps) {
               <div className="flex items-center gap-1 mt-1">
                 <div className="w-2 h-2 rounded-sm bg-emerald-400" />
                 <span className="text-[9px] text-slate-400">≥ 7%</span>
-                <div className="w-2 h-2 rounded-sm bg-amber-400 ml-2" />
+                <div className="w-2 h-2 rounded-sm bg-[#D3AF37] ml-2" />
                 <span className="text-[9px] text-slate-400">&lt; 7%</span>
               </div>
             </div>
@@ -597,15 +597,15 @@ export function TelaPainelGeral({ onClose }: PainelProps) {
       <div className="bg-[#f8fafc] rounded-3xl shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
 
         {/* ── Header ── */}
-        <div className="bg-[#001F3F] px-6 py-5 flex-shrink-0">
+        <div className="bg-[#13264F] px-6 py-5 flex-shrink-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="bg-[#F5C000] p-2.5 rounded-xl">
-                <BarChart2 className="w-5 h-5 text-[#001F3F]" />
+              <div className="bg-[#D3AF37] p-2.5 rounded-xl">
+                <BarChart2 className="w-5 h-5 text-[#13264F]" />
               </div>
               <div>
                 <h2 className="text-xl font-black text-white">Painel Geral</h2>
-                <p className="text-sky-300 text-xs font-bold">
+                <p className="text-[#C6CCD9] text-xs font-bold">
                   {empresas.size} empresa{empresas.size !== 1 ? 's' : ''} · {totalMeses} apuração{totalMeses !== 1 ? 'ões' : ''}
                 </p>
               </div>
@@ -617,14 +617,14 @@ export function TelaPainelGeral({ onClose }: PainelProps) {
                   <button
                     key={String(p.value)}
                     onClick={() => setPeriodo(p.value)}
-                    className={`px-3 py-1.5 text-xs font-bold transition-colors ${periodo === p.value ? 'bg-[#F5C000] text-[#001F3F]' : 'text-white/70 hover:text-white'}`}
+                    className={`px-3 py-1.5 text-xs font-bold transition-colors ${periodo === p.value ? 'bg-[#D3AF37] text-[#13264F]' : 'text-white/70 hover:text-white'}`}
                   >
                     {p.label}
                   </button>
                 ))}
                 <button
                   onClick={ativarCustom}
-                  className={`px-3 py-1.5 text-xs font-bold transition-colors border-l border-white/10 ${periodo === -1 ? 'bg-[#F5C000] text-[#001F3F]' : 'text-white/70 hover:text-white'}`}
+                  className={`px-3 py-1.5 text-xs font-bold transition-colors border-l border-white/10 ${periodo === -1 ? 'bg-[#D3AF37] text-[#13264F]' : 'text-white/70 hover:text-white'}`}
                 >
                   Personalizar
                 </button>
@@ -632,7 +632,7 @@ export function TelaPainelGeral({ onClose }: PainelProps) {
               <button
                 onClick={gerarPDF}
                 disabled={empresasFiltradas.length === 0}
-                className="flex items-center gap-1.5 bg-[#F5C000] hover:bg-[#e6b000] disabled:opacity-40 text-[#001F3F] text-xs font-black px-3 py-2 rounded-xl transition-colors"
+                className="flex items-center gap-1.5 bg-[#D3AF37] hover:bg-[#BF9D2E] disabled:opacity-40 text-[#13264F] text-xs font-black px-3 py-2 rounded-xl transition-colors"
                 title="Gerar PDF do painel atual"
               >
                 <Printer className="w-4 h-4" />
@@ -667,7 +667,7 @@ export function TelaPainelGeral({ onClose }: PainelProps) {
                   <option key={m} value={m} className="text-slate-800 bg-white">{m}</option>
                 ))}
               </select>
-              <span className="text-xs text-[#F5C000] font-bold ml-1">
+              <span className="text-xs text-[#D3AF37] font-bold ml-1">
                 {filtrado.length} apuração{filtrado.length !== 1 ? 'ões' : ''} no período
               </span>
             </div>
@@ -675,12 +675,12 @@ export function TelaPainelGeral({ onClose }: PainelProps) {
         </div>
 
         {/* ── Cards de totais ── */}
-        <div className="grid grid-cols-4 gap-4 px-6 py-4 flex-shrink-0 bg-white border-b border-slate-200">
-          <div className="bg-[#001F3F]/5 rounded-2xl p-4 text-center border border-[#001F3F]/10">
+        <div className="grid grid-cols-4 gap-4 px-6 py-4 flex-shrink-0 bg-white border-b border-[#E2D9CB]">
+          <div className="bg-[#13264F]/5 rounded-2xl p-4 text-center border border-[#13264F]/10">
             <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">Empresas</p>
-            <p className="text-3xl font-black text-[#001F3F]">{empresas.size}</p>
+            <p className="text-3xl font-black text-[#13264F]">{empresas.size}</p>
             {comRascunho > 0 && (
-              <p className="text-[10px] text-[#F5C000] font-bold mt-1 animate-pulse">{comRascunho} c/ rascunho</p>
+              <p className="text-[10px] text-[#D3AF37] font-bold mt-1 animate-pulse">{comRascunho} c/ rascunho</p>
             )}
           </div>
           <div className="bg-emerald-50 rounded-2xl p-4 text-center border border-emerald-200">
@@ -688,11 +688,11 @@ export function TelaPainelGeral({ onClose }: PainelProps) {
             <p className="text-2xl font-black text-emerald-700 leading-tight">{fmt(totalEconomiaGeral)}</p>
             <p className="text-[10px] text-emerald-500 mt-1">{totalMeses} meses apurados</p>
           </div>
-          <div className={`rounded-2xl p-4 text-center border ${trigoMediaGeral === null ? 'bg-slate-50 border-slate-200' : trigoMediaGeral >= 7 ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}`}>
-            <p className={`text-[10px] font-bold uppercase tracking-widest mb-1 ${trigoMediaGeral === null ? 'text-slate-400' : trigoMediaGeral >= 7 ? 'text-emerald-600' : 'text-amber-600'}`}>
+          <div className={`rounded-2xl p-4 text-center border ${trigoMediaGeral === null ? 'bg-[#FBF8F3] border-[#E2D9CB]' : trigoMediaGeral >= 7 ? 'bg-emerald-50 border-emerald-200' : 'bg-[#FAF5E8] border-[#EADCA8]'}`}>
+            <p className={`text-[10px] font-bold uppercase tracking-widest mb-1 ${trigoMediaGeral === null ? 'text-slate-400' : trigoMediaGeral >= 7 ? 'text-emerald-600' : 'text-[#8C6F12]'}`}>
               % Trigo Médio
             </p>
-            <p className={`text-3xl font-black ${trigoMediaGeral === null ? 'text-slate-400' : trigoMediaGeral >= 7 ? 'text-emerald-700' : 'text-amber-700'}`}>
+            <p className={`text-3xl font-black ${trigoMediaGeral === null ? 'text-slate-400' : trigoMediaGeral >= 7 ? 'text-emerald-700' : 'text-[#6F580E]'}`}>
               {trigoMediaGeral !== null ? fmtPct(trigoMediaGeral) : '—'}
             </p>
             {trigoTodos.length > 0 && (
@@ -701,7 +701,7 @@ export function TelaPainelGeral({ onClose }: PainelProps) {
               </p>
             )}
           </div>
-          <div className="bg-slate-50 rounded-2xl p-4 text-center border border-slate-200">
+          <div className="bg-[#FBF8F3] rounded-2xl p-4 text-center border border-[#E2D9CB]">
             <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">Média p/ Empresa</p>
             <p className="text-2xl font-black text-slate-700">
               {empresas.size > 0 ? fmt(round(totalEconomiaGeral / empresas.size)) : '—'}
@@ -711,20 +711,20 @@ export function TelaPainelGeral({ onClose }: PainelProps) {
         </div>
 
         {/* ── Barra de ferramentas ── */}
-        <div className="flex items-center gap-3 px-6 py-3 bg-white border-b border-slate-200 flex-shrink-0">
+        <div className="flex items-center gap-3 px-6 py-3 bg-white border-b border-[#E2D9CB] flex-shrink-0">
           <input
             type="text"
             placeholder="Buscar empresa..."
             value={busca}
             onChange={e => setBusca(e.target.value)}
-            className="flex-1 text-sm border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-[#001F3F] text-slate-700 placeholder:text-slate-300"
+            className="flex-1 text-sm border border-[#E2D9CB] rounded-xl px-3 py-2 outline-none focus:border-[#13264F] text-slate-700 placeholder:text-slate-300"
           />
           <span className="text-xs text-slate-400 font-bold">Ordenar:</span>
           {(['economia', 'nome', 'trigo'] as const).map(op => (
             <button
               key={op}
               onClick={() => setOrdenar(op)}
-              className={`text-xs font-bold px-3 py-1.5 rounded-xl transition-colors ${ordenar === op ? 'bg-[#001F3F] text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
+              className={`text-xs font-bold px-3 py-1.5 rounded-xl transition-colors ${ordenar === op ? 'bg-[#13264F] text-white' : 'bg-[#F3EEE7] text-slate-500 hover:bg-[#E2D9CB]'}`}
             >
               {op === 'economia' ? '💰 Economia' : op === 'nome' ? '🔤 Nome' : '🌾 Trigo'}
             </button>

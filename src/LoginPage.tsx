@@ -22,12 +22,12 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#001F3F] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#13264F] flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         {/* Logo / Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#F5C000] mb-4">
-            <ShieldCheck className="w-8 h-8 text-[#001F3F]" />
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#D3AF37] mb-4">
+            <ShieldCheck className="w-8 h-8 text-[#13264F]" />
           </div>
           <h1 className="text-white text-2xl font-black tracking-tight">ECONOMIA ICMS</h1>
           <p className="text-white/40 text-sm mt-1">Sistemática 2.0</p>
@@ -47,7 +47,7 @@ export default function LoginPage() {
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="seu@email.com"
-              className="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-white placeholder:text-white/25 text-sm outline-none focus:border-[#F5C000]/60 focus:bg-white/15 transition-colors"
+              className="bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 text-white placeholder:text-white/25 text-sm outline-none focus:border-[#D3AF37]/60 focus:bg-white/15 transition-colors"
             />
           </div>
 
@@ -61,7 +61,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={e => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 pr-11 text-white placeholder:text-white/25 text-sm outline-none focus:border-[#F5C000]/60 focus:bg-white/15 transition-colors"
+                className="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-2.5 pr-11 text-white placeholder:text-white/25 text-sm outline-none focus:border-[#D3AF37]/60 focus:bg-white/15 transition-colors"
               />
               <button
                 type="button"
@@ -82,7 +82,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="flex items-center justify-center gap-2 bg-[#F5C000] hover:bg-[#e6b000] disabled:opacity-50 text-[#001F3F] font-black text-sm rounded-xl px-4 py-3 transition-colors mt-1"
+            className="flex items-center justify-center gap-2 bg-[#D3AF37] hover:bg-[#BF9D2E] disabled:opacity-50 text-[#13264F] font-black text-sm rounded-xl px-4 py-3 transition-colors mt-1"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />

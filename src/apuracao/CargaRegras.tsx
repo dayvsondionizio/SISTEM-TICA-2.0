@@ -98,10 +98,10 @@ export default function CargaRegras() {
   const prontos = grupos.filter(g => g.clienteId).length;
 
   return (
-    <div className="min-h-screen bg-[#FCFBF8] text-[#17150F] font-report">
-      <header className="bg-[#17150F] text-white">
+    <div className="min-h-screen bg-[#FBF8F3] text-[#13264F] font-report">
+      <header className="bg-[#13264F] text-white">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-[#C9A227] font-semibold">Uso único</p>
+          <p className="text-[10px] uppercase tracking-[0.2em] text-[#D3AF37] font-semibold">Uso único</p>
           <h1 className="font-display text-2xl">Carga das regras da apuração</h1>
         </div>
       </header>
@@ -109,33 +109,33 @@ export default function CargaRegras() {
         <p className="text-sm text-stone-600">Escolha a pasta <b>2026</b> dentro de <code>SISTEMÁTICA\1- SISTEMATICA</code>. Cada subpasta é uma empresa; confira o cliente de cada uma antes de gravar. Nada é apagado: só cria ou atualiza a regra de cada cliente na tabela de regras.</p>
         {erro && <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-2">{erro}</p>}
 
-        <label className="inline-flex items-center gap-2 bg-[#17150F] text-white text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer hover:bg-black">
+        <label className="inline-flex items-center gap-2 bg-[#13264F] text-white text-sm font-semibold px-4 py-2.5 rounded-lg cursor-pointer hover:bg-black">
           <FolderOpen className="w-4 h-4" />Escolher a pasta 2026
           <input type="file" hidden {...{ webkitdirectory: '' }} multiple onChange={e => escolherPasta(e.target.files)} />
         </label>
 
         {grupos.length > 0 && (
           <>
-            <table className="w-full text-sm bg-white border border-[#E7E2D6] rounded-xl overflow-hidden">
-              <thead className="bg-[#F7F4EC] text-[11px] uppercase tracking-wider text-stone-500">
+            <table className="w-full text-sm bg-white border border-[#E2D9CB] rounded-xl overflow-hidden">
+              <thead className="bg-[#F8F5F0] text-[11px] uppercase tracking-wider text-stone-500">
                 <tr><th className="text-left px-3 py-2">Pasta</th><th className="text-left px-3 py-2">Cliente no app</th><th className="text-left px-3 py-2">Meses</th><th className="text-left px-3 py-2">Situação no banco</th></tr>
               </thead>
               <tbody>
                 {grupos.map((g, i) => (
-                  <tr key={g.pasta} className="border-t border-[#F1EDE3] align-top">
+                  <tr key={g.pasta} className="border-t border-[#EFE8DC] align-top">
                     <td className="px-3 py-2 font-medium">{g.pasta}
                       {g.ignorados.length > 0 && <details className="text-[11px] text-stone-400 font-normal"><summary>{g.ignorados.length} arquivo(s) ignorado(s)</summary>{g.ignorados.map(t => <div key={t}>{t}</div>)}</details>}
                     </td>
                     <td className="px-3 py-2">
                       <select value={g.clienteId} onChange={e => setGrupos(gs => gs.map((x, j) => (j === i ? { ...x, clienteId: e.target.value } : x)))}
-                        className={`border rounded px-2 py-1 text-sm w-64 ${g.clienteId ? 'border-[#E7E2D6]' : 'border-amber-400 bg-amber-50'}`}>
+                        className={`border rounded px-2 py-1 text-sm w-64 ${g.clienteId ? 'border-[#E2D9CB]' : 'border-[#D3AF37] bg-[#FAF5E8]'}`}>
                         <option value="">— não carregar —</option>
                         {clientesOrd.map(c => <option key={c.id} value={c.id}>{c.nome}</option>)}
                       </select>
                     </td>
                     <td className="px-3 py-2 text-xs">{[...g.porMes.keys()].sort((a, b) => ordem(a) - ordem(b)).join(', ') || '—'}</td>
                     <td className="px-3 py-2 text-xs">{g.clienteId && (existentes[g.clienteId]?.length
-                      ? <span className="text-amber-700 flex items-center gap-1"><AlertTriangle className="w-3 h-3" />já tem {existentes[g.clienteId].length} mês(es)</span>
+                      ? <span className="text-[#6F580E] flex items-center gap-1"><AlertTriangle className="w-3 h-3" />já tem {existentes[g.clienteId].length} mês(es)</span>
                       : <span className="text-stone-400">sem regras</span>)}</td>
                   </tr>
                 ))}
@@ -145,7 +145,7 @@ export default function CargaRegras() {
             <div className="flex items-center gap-4">
               <label className="text-sm flex items-center gap-2"><input type="checkbox" checked={substituir} onChange={e => setSubstituir(e.target.checked)} />Substituir regras de clientes que já têm</label>
               <button onClick={gravar} disabled={rodando || !prontos}
-                className="ml-auto flex items-center gap-2 bg-[#17150F] text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-black disabled:opacity-30">
+                className="ml-auto flex items-center gap-2 bg-[#13264F] text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-black disabled:opacity-30">
                 {rodando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}Ler planilhas e gravar regras de {prontos} cliente(s)
               </button>
             </div>
@@ -153,7 +153,7 @@ export default function CargaRegras() {
         )}
 
         {log.length > 0 && (
-          <pre className="bg-white border border-[#E7E2D6] rounded-xl p-4 text-xs whitespace-pre-wrap max-h-96 overflow-auto">{log.filter((l, i, a) => !l.startsWith('…') || i === a.length - 1).join('\n')}</pre>
+          <pre className="bg-white border border-[#E2D9CB] rounded-xl p-4 text-xs whitespace-pre-wrap max-h-96 overflow-auto">{log.filter((l, i, a) => !l.startsWith('…') || i === a.length - 1).join('\n')}</pre>
         )}
       </main>
     </div>

@@ -208,7 +208,7 @@ export function ModalMensagemCliente({ auditorias, onClose }: { auditorias: Audi
               <p className="text-xs text-slate-400">Confira, ajuste se quiser e copie para o WhatsApp. Os asteriscos viram negrito.</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1.5 hover:bg-slate-100 rounded-lg transition-colors"><X className="w-4 h-4 text-slate-400" /></button>
+          <button onClick={onClose} className="p-1.5 hover:bg-[#F3EEE7] rounded-lg transition-colors"><X className="w-4 h-4 text-slate-400" /></button>
         </div>
         <div className="flex flex-wrap gap-2">
           {opcoes.map(o => (
@@ -217,7 +217,7 @@ export function ModalMensagemCliente({ auditorias, onClose }: { auditorias: Audi
               onClick={() => setTipo(o.id)}
               disabled={!disponivel[o.id]}
               title={disponivel[o.id] ? '' : 'Esta apuração não tem esse relatório'}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors disabled:opacity-30 disabled:cursor-not-allowed ${tipo === o.id ? 'bg-[#001F3F] border-[#001F3F] text-white' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors disabled:opacity-30 disabled:cursor-not-allowed ${tipo === o.id ? 'bg-[#13264F] border-[#13264F] text-white' : 'bg-white border-[#E2D9CB] text-slate-600 hover:bg-[#FBF8F3]'}`}
             >
               {o.rotulo}
             </button>
@@ -229,11 +229,11 @@ export function ModalMensagemCliente({ auditorias, onClose }: { auditorias: Audi
           <textarea
             value={texto}
             onChange={e => setTexto(e.target.value)}
-            className="w-full h-[400px] p-4 border-2 border-slate-200 rounded-xl text-sm text-slate-700 leading-relaxed outline-none focus:border-[#001F3F] font-sans"
+            className="w-full h-[400px] p-4 border-2 border-[#E2D9CB] rounded-xl text-sm text-slate-700 leading-relaxed outline-none focus:border-[#13264F] font-sans"
           />
         )}
         <div className="flex gap-2">
-          <button onClick={onClose} className="flex-1 py-2.5 border-2 border-slate-200 rounded-xl text-sm font-bold text-slate-500 hover:bg-slate-100 transition-colors">Fechar</button>
+          <button onClick={onClose} className="flex-1 py-2.5 border-2 border-[#E2D9CB] rounded-xl text-sm font-bold text-slate-500 hover:bg-[#F3EEE7] transition-colors">Fechar</button>
           <button
             onClick={copiar}
             disabled={!texto}

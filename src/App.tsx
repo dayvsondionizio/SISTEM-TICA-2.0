@@ -124,10 +124,10 @@ function PrintableReport({ data, summaryTable, fileName, mes, isFullReport = fal
   const totalDiff = round(totalPagoReal - totalProjetadoIdeal);
 
   return (
-    <div className="bg-slate-200 py-12 print:p-0 print:bg-white text-slate-900 font-sans">
+    <div className="bg-[#E2D9CB] py-12 print:p-0 print:bg-white text-slate-900 font-sans">
       <div className="max-w-[210mm] mx-auto space-y-12 print:space-y-0 shadow-2xl print:shadow-none">
         {/* Page 1: Cover */}
-        <div className="min-h-[297mm] bg-[#001F3F] text-white flex flex-col justify-between p-20 relative overflow-hidden break-after-page">
+        <div className="min-h-[297mm] bg-[#13264F] text-white flex flex-col justify-between p-20 relative overflow-hidden break-after-page">
         <div className="relative z-10">
           <div className="mt-40 space-y-4">
             <h1 className="text-[120px] font-black leading-[0.8] tracking-tighter">Impacto</h1>
@@ -143,7 +143,7 @@ function PrintableReport({ data, summaryTable, fileName, mes, isFullReport = fal
             Análise estratégica para empresa <span className="text-white font-bold">{companyName}</span>
           </p>
           {mes && (
-            <p className="text-base font-medium text-[#F5C000] mt-1">{mes}</p>
+            <p className="text-base font-medium text-[#D3AF37] mt-1">{mes}</p>
           )}
         </div>
       </div>
@@ -157,7 +157,7 @@ function PrintableReport({ data, summaryTable, fileName, mes, isFullReport = fal
             Gostaríamos de compartilhar algumas informações importantes relacionadas aos fornecedores que você está adquirindo insumos ou mercadorias para revenda, os quais são optantes pelo regime tributário do Simples Nacional.
           </p>
           <p>
-            Conforme mencionado anteriormente, quando sua empresa adquire produtos tributados de ICMS de fornecedores do Simples Nacional no estado de Pernambuco, a carga tributária média do ICMS aumenta de <span className="font-bold text-[#001F3F]">5,5% para 25,5%</span>, devido à sistemática de panificação à qual sua empresa é optante.
+            Conforme mencionado anteriormente, quando sua empresa adquire produtos tributados de ICMS de fornecedores do Simples Nacional no estado de Pernambuco, a carga tributária média do ICMS aumenta de <span className="font-bold text-[#13264F]">5,5% para 25,5%</span>, devido à sistemática de panificação à qual sua empresa é optante.
           </p>
           <p>
             Com base nessa informação, preparamos uma planilha contendo a lista dos fornecedores do Simples Nacional e os respectivos produtos tributados de ICMS que você está adquirindo. É importante ressaltar que o objetivo dessa lista é proporcionar uma maior transparência e auxiliá-lo(a) na análise das condições comerciais oferecidas pelos fornecedores.
@@ -168,10 +168,10 @@ function PrintableReport({ data, summaryTable, fileName, mes, isFullReport = fal
         {/* Page 3+: Data Table */}
         <div className="min-h-[297mm] bg-white p-10 break-after-page">
         {isLimited && (
-          <div className="bg-amber-50 border-l-4 border-amber-400 p-4 mb-8 print:hidden">
+          <div className="bg-[#FAF5E8] border-l-4 border-[#D3AF37] p-4 mb-8 print:hidden">
             <div className="flex items-center gap-3">
-              <AlertCircle className="w-5 h-5 text-amber-600" />
-              <p className="text-sm text-amber-700 font-medium">
+              <AlertCircle className="w-5 h-5 text-[#8C6F12]" />
+              <p className="text-sm text-[#6F580E] font-medium">
                 Esta é uma prévia do relatório (primeiras {limit} de {data.length} linhas). 
                 O <strong>relatório completo</strong> será gerado automaticamente ao clicar em <strong>Imprimir Agora</strong> ou ao <strong>Baixar a Planilha</strong>.
               </p>
@@ -181,31 +181,31 @@ function PrintableReport({ data, summaryTable, fileName, mes, isFullReport = fal
         <table className="w-full border-collapse text-[10px]">
           <thead>
             <tr className="bg-[#334155] text-white">
-              <th className="p-4 text-left uppercase tracking-wider border border-slate-200">Nome do Fornec do Simples Nacional</th>
-              <th className="p-4 text-left uppercase tracking-wider border border-slate-200">Nome do Produto</th>
-              <th className="p-4 text-right uppercase tracking-wider border border-slate-200">Valor Total Prod Período</th>
-              <th className="p-4 text-right uppercase tracking-wider border border-slate-200">Valor do ICMS a Pagar</th>
-              <th className="p-4 text-right uppercase tracking-wider border border-slate-200">Valor de ICMS que teria pago (Reg Normal)</th>
-              <th className="p-4 text-right uppercase tracking-wider border border-slate-200">Diferença</th>
+              <th className="p-4 text-left uppercase tracking-wider border border-[#E2D9CB]">Nome do Fornec do Simples Nacional</th>
+              <th className="p-4 text-left uppercase tracking-wider border border-[#E2D9CB]">Nome do Produto</th>
+              <th className="p-4 text-right uppercase tracking-wider border border-[#E2D9CB]">Valor Total Prod Período</th>
+              <th className="p-4 text-right uppercase tracking-wider border border-[#E2D9CB]">Valor do ICMS a Pagar</th>
+              <th className="p-4 text-right uppercase tracking-wider border border-[#E2D9CB]">Valor de ICMS que teria pago (Reg Normal)</th>
+              <th className="p-4 text-right uppercase tracking-wider border border-[#E2D9CB]">Diferença</th>
             </tr>
           </thead>
           <tbody>
             {displayData.map((item, idx) => (
-              <tr key={idx} className={idx % 2 === 0 ? 'bg-slate-50' : 'bg-white'}>
-                <td className="p-4 border border-slate-200 font-bold">{item.name}</td>
-                <td className="p-4 border border-slate-200">{item.productName}</td>
-                <td className="p-4 border border-slate-200 text-right">{formatCurrency(item.productTotal)}</td>
-                <td className="p-4 border border-slate-200 text-right bg-red-100 text-red-700 font-bold">{formatCurrency(item.originalValue)}</td>
-                <td className="p-4 border border-slate-200 text-right bg-emerald-100 text-emerald-700 font-bold">{formatCurrency(item.newValue)}</td>
-                <td className="p-4 border border-slate-200 text-right font-bold">{formatCurrency(item.economy)}</td>
+              <tr key={idx} className={idx % 2 === 0 ? 'bg-[#FBF8F3]' : 'bg-white'}>
+                <td className="p-4 border border-[#E2D9CB] font-bold">{item.name}</td>
+                <td className="p-4 border border-[#E2D9CB]">{item.productName}</td>
+                <td className="p-4 border border-[#E2D9CB] text-right">{formatCurrency(item.productTotal)}</td>
+                <td className="p-4 border border-[#E2D9CB] text-right bg-red-100 text-red-700 font-bold">{formatCurrency(item.originalValue)}</td>
+                <td className="p-4 border border-[#E2D9CB] text-right bg-emerald-100 text-emerald-700 font-bold">{formatCurrency(item.newValue)}</td>
+                <td className="p-4 border border-[#E2D9CB] text-right font-bold">{formatCurrency(item.economy)}</td>
               </tr>
             ))}
-            <tr className="bg-slate-100 font-black text-xs">
-              <td colSpan={2} className="p-4 border border-slate-200 text-right uppercase">Total</td>
-              <td className="p-4 border border-slate-200 text-right">{formatCurrency(data.reduce((a, b) => a + b.productTotal, 0))}</td>
-              <td className="p-4 border border-slate-200 text-right">{formatCurrency(data.reduce((a, b) => a + b.originalValue, 0))}</td>
-              <td className="p-4 border border-slate-200 text-right">{formatCurrency(data.reduce((a, b) => a + b.newValue, 0))}</td>
-              <td className="p-4 border border-slate-200 text-right">{formatCurrency(data.reduce((a, b) => a + b.economy, 0))}</td>
+            <tr className="bg-[#F3EEE7] font-black text-xs">
+              <td colSpan={2} className="p-4 border border-[#E2D9CB] text-right uppercase">Total</td>
+              <td className="p-4 border border-[#E2D9CB] text-right">{formatCurrency(data.reduce((a, b) => a + b.productTotal, 0))}</td>
+              <td className="p-4 border border-[#E2D9CB] text-right">{formatCurrency(data.reduce((a, b) => a + b.originalValue, 0))}</td>
+              <td className="p-4 border border-[#E2D9CB] text-right">{formatCurrency(data.reduce((a, b) => a + b.newValue, 0))}</td>
+              <td className="p-4 border border-[#E2D9CB] text-right">{formatCurrency(data.reduce((a, b) => a + b.economy, 0))}</td>
             </tr>
           </tbody>
         </table>
@@ -228,7 +228,7 @@ function PrintableReport({ data, summaryTable, fileName, mes, isFullReport = fal
             </p>
 
             {wheatPrintData?.isConfirmed && (
-               <p className="bg-[#001F3F]/5 text-slate-700 p-6 rounded-2xl border-l-4 border-emerald-500 font-medium break-inside-avoid">
+               <p className="bg-[#13264F]/5 text-slate-700 p-6 rounded-2xl border-l-4 border-emerald-500 font-medium break-inside-avoid">
                   A título de Validação Técnica da Sistemática de Panificação, registramos um montante total de compras para comercialização de <span className="font-bold whitespace-nowrap text-slate-900">{formatCurrency(wheatPrintData.questorTotal || 0)}</span>, no qual identificamos <span className="font-bold whitespace-nowrap text-slate-900">{formatCurrency(wheatPrintData.selectedTotal)}</span> em aquisições validadas pelo analista como insumos de panificação (trigo/pré-misturas). Isso <span className="font-bold text-slate-900">{wheatPrintData.isOk ? 'atesta o cumprimento' : 'registra o não cumprimento'}</span> da regra dos 7%, alcançando o índice de <span className="font-bold font-mono text-emerald-700 text-2xl ml-2">{wheatPrintData.percentage ? wheatPrintData.percentage.toFixed(2).replace('.', ',') : '0,00'}%</span>.
                </p>
             )}
@@ -293,15 +293,15 @@ function SimplesDashboard({ data, summaryTable, fileName, descartados, onToggleD
   }, [descartados, summaryTable, ativos]);
 
   return (
-    <div className="mt-12 space-y-12 p-10 bg-white rounded-[3rem] border border-slate-200 shadow-2xl relative overflow-hidden print:overflow-visible">
+    <div className="mt-12 space-y-12 p-10 bg-white rounded-[3rem] border border-[#E2D9CB] shadow-2xl relative overflow-hidden print:overflow-visible">
       {/* Background Accent */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 rounded-full -mr-32 -mt-32 blur-3xl opacity-50" />
+      <div className="absolute top-0 right-0 w-64 h-64 bg-[#FBF8F3] rounded-full -mr-32 -mt-32 blur-3xl opacity-50" />
       
       {/* Premium Header */}
       <div className="relative pl-10 flex items-center justify-between">
         <div>
-          <div className="absolute left-0 top-0 bottom-0 w-2.5 bg-[#001F3F] rounded-full shadow-[0_0_15px_rgba(0,31,63,0.3)]" />
-          <h3 className="text-5xl font-black text-[#001F3F] tracking-tight leading-tight">Relatório de Auditoria Comparativa</h3>
+          <div className="absolute left-0 top-0 bottom-0 w-2.5 bg-[#13264F] rounded-full shadow-[0_0_15px_rgba(19,38,79,0.3)]" />
+          <h3 className="text-5xl font-black text-[#13264F] tracking-tight leading-tight">Relatório de Auditoria Comparativa</h3>
           <div className="flex items-center gap-4 mt-4">
             <div className="px-4 py-1.5 bg-emerald-50 border border-emerald-100 rounded-full flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
@@ -316,8 +316,8 @@ function SimplesDashboard({ data, summaryTable, fileName, descartados, onToggleD
 
       {/* Summary Table from 3rd Tab - Premium Navy Style */}
       {displaySummaryTable.length > 0 && (
-        <div className="bg-white border border-slate-200 rounded-xl shadow-[0_10px_40px_-15px_rgba(0,31,63,0.1)] overflow-hidden">
-          <div className="p-5 border-b border-slate-100 bg-[#001F3F] flex items-center justify-between">
+        <div className="bg-white border border-[#E2D9CB] rounded-xl shadow-[0_10px_40px_-15px_rgba(19,38,79,0.1)] overflow-hidden">
+          <div className="p-5 border-b border-[#F3EEE7] bg-[#13264F] flex items-center justify-between">
             <div className="flex items-center gap-3">
               <PieChart className="w-5 h-5 text-white" />
               <span className="text-xs font-bold text-white uppercase tracking-widest">Resumo Consolidado (Aba ICMS)</span>
@@ -328,27 +328,27 @@ function SimplesDashboard({ data, summaryTable, fileName, descartados, onToggleD
           </div>
           <table className="w-full border-collapse">
             <thead>
-              <tr className="bg-slate-50">
+              <tr className="bg-[#FBF8F3]">
                 <th className="px-8 py-4 text-[11px] font-bold text-slate-400 text-left uppercase tracking-widest">Tipo Fornecedor</th>
                 <th className="px-8 py-4 text-[11px] font-bold text-slate-400 text-right uppercase tracking-widest">Soma de Valor Total</th>
                 <th className="px-8 py-4 text-[11px] font-bold text-slate-400 text-right uppercase tracking-widest">Soma de ICMS Antecipado</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#F3EEE7]">
               {displaySummaryTable.map((row, idx) => {
                 const isProjection = row.label.includes('Projeção');
                 const isDiff = row.label.includes('Diferença');
                 const isTotal = row.label.includes('Total');
                 
                 return (
-                  <tr key={idx} className={`transition-colors ${isDiff ? 'bg-emerald-50/50' : isProjection ? 'bg-blue-50/30' : isTotal ? 'bg-slate-50 font-bold' : 'hover:bg-slate-50/50'}`}>
-                    <td className={`px-8 py-5 text-sm ${isDiff || isProjection || isTotal ? 'font-bold text-[#001F3F]' : 'font-medium text-slate-700'}`}>
+                  <tr key={idx} className={`transition-colors ${isDiff ? 'bg-emerald-50/50' : isProjection ? 'bg-blue-50/30' : isTotal ? 'bg-[#FBF8F3] font-bold' : 'hover:bg-[#FBF8F3]/50'}`}>
+                    <td className={`px-8 py-5 text-sm ${isDiff || isProjection || isTotal ? 'font-bold text-[#13264F]' : 'font-medium text-slate-700'}`}>
                       {row.label}
                     </td>
                     <td className="px-8 py-5 text-right font-mono text-sm text-slate-500">
                       {row.valorTotal > 0 ? formatCurrency(round(row.valorTotal)) : '—'}
                     </td>
-                    <td className={`px-8 py-5 text-right font-mono text-sm ${isDiff ? 'text-emerald-600 font-bold' : isProjection ? 'text-blue-600 font-bold' : isTotal ? 'text-[#001F3F] font-black' : 'text-slate-900'}`}>
+                    <td className={`px-8 py-5 text-right font-mono text-sm ${isDiff ? 'text-emerald-600 font-bold' : isProjection ? 'text-[#13264F] font-bold' : isTotal ? 'text-[#13264F] font-black' : 'text-slate-900'}`}>
                       {formatCurrency(round(row.icmsAntecipado))}
                     </td>
                   </tr>
@@ -361,8 +361,8 @@ function SimplesDashboard({ data, summaryTable, fileName, descartados, onToggleD
 
       {/* Lista de fornecedores com descarte */}
       {onToggleDescartar && data.length > 0 && (
-        <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-          <div className="p-5 border-b border-slate-100 bg-[#001F3F] flex items-center justify-between">
+        <div className="bg-white border border-[#E2D9CB] rounded-xl shadow-sm overflow-hidden">
+          <div className="p-5 border-b border-[#F3EEE7] bg-[#13264F] flex items-center justify-between">
             <div className="flex items-center gap-3">
               <TableIcon className="w-5 h-5 text-white" />
               <span className="text-xs font-bold text-white uppercase tracking-widest">Fornecedores Simples Nacional</span>
@@ -371,7 +371,7 @@ function SimplesDashboard({ data, summaryTable, fileName, descartados, onToggleD
               {descartados && descartados.size > 0 ? `${descartados.size} descartado(s)` : 'Passe o mouse para descartar'}
             </span>
           </div>
-          <div className="divide-y divide-slate-50">
+          <div className="divide-y divide-[#FBF8F3]">
             {data.map((item, idx) => {
               const isDescartado = descartados?.has(idx) ?? false;
               return (
@@ -379,7 +379,7 @@ function SimplesDashboard({ data, summaryTable, fileName, descartados, onToggleD
                   key={idx}
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
-                  className={`flex items-center gap-4 px-6 py-3 transition-all ${isDescartado ? 'opacity-40 bg-red-50' : 'hover:bg-slate-50'}`}
+                  className={`flex items-center gap-4 px-6 py-3 transition-all ${isDescartado ? 'opacity-40 bg-red-50' : 'hover:bg-[#FBF8F3]'}`}
                 >
                   <div className="flex-1 min-w-0">
                     <p className={`text-sm font-bold truncate ${isDescartado ? 'line-through text-slate-400' : 'text-slate-800'}`}>{item.name}</p>
@@ -629,7 +629,7 @@ function BakeryPanel({ allProducts, questorTotal, onUpdatePrintData, onPrint, wo
 
   const confidenceBadge = (c: BakeryItem['aiConfidence']) => {
     if (c === 'high') return <span className="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">IA Alta</span>;
-    if (c === 'medium') return <span className="text-[10px] font-bold bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">IA Média</span>;
+    if (c === 'medium') return <span className="text-[10px] font-bold bg-[#F3EAD0] text-[#6F580E] px-2 py-0.5 rounded-full">IA Média</span>;
     return <span className="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded-full">IA Baixa</span>;
   };
 
@@ -637,21 +637,21 @@ function BakeryPanel({ allProducts, questorTotal, onUpdatePrintData, onPrint, wo
   // if (!allProducts || allProducts.length === 0) return null;
 
   return (
-    <div className="bg-white border border-amber-200 rounded-3xl shadow-sm overflow-hidden">
-      <div className="bg-gradient-to-r from-amber-600 to-orange-500 p-8 text-white">
+    <div className="bg-white border border-[#EADCA8] rounded-3xl shadow-sm overflow-hidden">
+      <div className="bg-gradient-to-r from-[#8C6F12] to-orange-500 p-8 text-white">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="text-3xl">🌾</span>
             <div>
               <h3 className="text-2xl font-black tracking-tight">Sistemática de Panificação</h3>
-              <p className="text-amber-100 text-sm">Itens NCM 1101.00.10, 1901.20.00 e 1901.20.90 — Classificação fiscal de farinha e pré-misturas</p>
+              <p className="text-[#F3EAD0] text-sm">Itens NCM 1101.00.10, 1901.20.00 e 1901.20.90 — Classificação fiscal de farinha e pré-misturas</p>
             </div>
           </div>
           {bakeryItems.length > 0 && (
             <div className="text-right bg-white/10 rounded-2xl px-6 py-3">
-              <p className="text-amber-100 text-xs font-bold uppercase tracking-wider">Selecionados</p>
-              <p className="text-3xl font-black">{selectedItems.length}<span className="text-lg text-amber-200">/{bakeryItems.length}</span></p>
-              <p className="text-amber-200 text-sm font-bold">{new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'}).format(selectedTotal)}</p>
+              <p className="text-[#F3EAD0] text-xs font-bold uppercase tracking-wider">Selecionados</p>
+              <p className="text-3xl font-black">{selectedItems.length}<span className="text-lg text-[#EADCA8]">/{bakeryItems.length}</span></p>
+              <p className="text-[#EADCA8] text-sm font-bold">{new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'}).format(selectedTotal)}</p>
             </div>
           )}
         </div>
@@ -660,18 +660,18 @@ function BakeryPanel({ allProducts, questorTotal, onUpdatePrintData, onPrint, wo
       <div className="p-8 space-y-6">
         {/* Loading */}
         {isAnalyzing && (
-          <div className="flex items-center gap-4 bg-amber-50 border border-amber-200 rounded-2xl p-5">
+          <div className="flex items-center gap-4 bg-[#FAF5E8] border border-[#EADCA8] rounded-2xl p-5">
             <span className="text-2xl animate-spin">⚙️</span>
             <div>
-              <p className="font-bold text-amber-800">Analisando {allProducts.length} itens com IA...</p>
-              <p className="text-sm text-amber-600">O Groq está verificando cada item. Aguarde.</p>
+              <p className="font-bold text-[#5A470B]">Analisando {allProducts.length} itens com IA...</p>
+              <p className="text-sm text-[#8C6F12]">O Groq está verificando cada item. Aguarde.</p>
             </div>
           </div>
         )}
 
         {/* Error / Aviso IA indisponível */}
         {analysisError && (
-          <div className={`border rounded-xl p-4 text-sm font-medium space-y-2 ${bakeryItems.length > 0 ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-red-50 border-red-200 text-red-700'}`}>
+          <div className={`border rounded-xl p-4 text-sm font-medium space-y-2 ${bakeryItems.length > 0 ? 'bg-[#FAF5E8] border-[#EADCA8] text-[#5A470B]' : 'bg-red-50 border-red-200 text-red-700'}`}>
             <p className="font-bold">{analysisError}</p>
             {bakeryItems.length === 0 && (
               <button onClick={() => { setAnalyzed(false); }} className="text-xs underline text-red-600">Tentar novamente</button>
@@ -686,7 +686,7 @@ function BakeryPanel({ allProducts, questorTotal, onUpdatePrintData, onPrint, wo
               <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Revisão do Analista — Clique para marcar/desmarcar</p>
               {!isConfirmed && (
                 <div className="flex gap-3">
-                  <button onClick={() => setBakeryItems(p => p.map(i => ({...i, selected: true})))} className="text-xs font-bold text-amber-700 hover:underline">Marcar todos</button>
+                  <button onClick={() => setBakeryItems(p => p.map(i => ({...i, selected: true})))} className="text-xs font-bold text-[#6F580E] hover:underline">Marcar todos</button>
                   <span className="text-gray-300">|</span>
                   <button onClick={() => setBakeryItems(p => p.map(i => ({...i, selected: false})))} className="text-xs font-bold text-gray-500 hover:underline">Desmarcar todos</button>
                 </div>
@@ -699,12 +699,12 @@ function BakeryPanel({ allProducts, questorTotal, onUpdatePrintData, onPrint, wo
                   key={idx}
                   onClick={() => toggleItem(idx)}
                   className={`flex items-center gap-4 p-4 rounded-xl border select-none transition-all ${
-                    isConfirmed ? (item.selected ? 'bg-amber-100 border-amber-400 opacity-90' : 'bg-gray-100 border-gray-200 opacity-40') :
-                    item.selected ? 'bg-amber-50 border-amber-300 cursor-pointer' : 'bg-gray-50 border-gray-100 opacity-60 cursor-pointer hover:bg-white hover:border-amber-200'
+                    isConfirmed ? (item.selected ? 'bg-[#F3EAD0] border-[#D3AF37] opacity-90' : 'bg-gray-100 border-gray-200 opacity-40') :
+                    item.selected ? 'bg-[#FAF5E8] border-[#E0C25E] cursor-pointer' : 'bg-gray-50 border-gray-100 opacity-60 cursor-pointer hover:bg-white hover:border-[#EADCA8]'
                   }`}
                 >
                   <div className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center flex-shrink-0 transition-all ${
-                    item.selected ? 'bg-amber-600 border-amber-600' : 'border-gray-300 bg-white'
+                    item.selected ? 'bg-[#8C6F12] border-[#8C6F12]' : 'border-gray-300 bg-white'
                   }`}>
                     {item.selected && <span className="text-white text-xs font-black">✓</span>}
                   </div>
@@ -714,7 +714,7 @@ function BakeryPanel({ allProducts, questorTotal, onUpdatePrintData, onPrint, wo
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
                     {confidenceBadge(item.aiConfidence)}
-                    {item.ncm && <span className="text-[10px] font-mono bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full">{item.ncm}</span>}
+                    {item.ncm && <span className="text-[10px] font-mono bg-[#F3EEE7] text-slate-500 px-2 py-0.5 rounded-full">{item.ncm}</span>}
                     <span className="text-sm font-bold text-gray-700 min-w-[90px] text-right">{formatCurrency(item.value)}</span>
                   </div>
                 </div>
@@ -744,10 +744,10 @@ function BakeryPanel({ allProducts, questorTotal, onUpdatePrintData, onPrint, wo
                   </button>
                 ) : (
                   <>
-                    <button onClick={() => setIsConfirmed(false)} className="bg-slate-200 hover:bg-slate-300 text-slate-700 shadow-md font-bold py-3 px-4 rounded-2xl flex items-center gap-2 transition-all text-sm">
+                    <button onClick={() => setIsConfirmed(false)} className="bg-[#E2D9CB] hover:bg-[#D6CBB8] text-slate-700 shadow-md font-bold py-3 px-4 rounded-2xl flex items-center gap-2 transition-all text-sm">
                       Editar
                     </button>
-                    <button onClick={onPrint} className="bg-amber-600 hover:bg-amber-700 text-white shadow-md font-bold py-3 px-6 rounded-2xl flex items-center gap-2 transition-all">
+                    <button onClick={onPrint} className="bg-[#8C6F12] hover:bg-[#6F580E] text-white shadow-md font-bold py-3 px-6 rounded-2xl flex items-center gap-2 transition-all">
                       <Printer className="w-5 h-5" />
                       Imprimir Validação
                     </button>
@@ -772,7 +772,7 @@ function BakeryPanel({ allProducts, questorTotal, onUpdatePrintData, onPrint, wo
 
         {/* Botões de exportação Excel */}
         {bakeryItems.length > 0 && (
-          <div className="flex flex-wrap gap-3 pt-2 border-t border-amber-100">
+          <div className="flex flex-wrap gap-3 pt-2 border-t border-[#F3EAD0]">
             <p className="w-full text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">Exportar para Excel</p>
             <button
               onClick={exportExcelSimples}
@@ -786,7 +786,7 @@ function BakeryPanel({ allProducts, questorTotal, onUpdatePrintData, onPrint, wo
             <button
               onClick={exportExcelCompleto}
               disabled={!workbook || !allProducts}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#001F3F] hover:bg-[#002d5c] disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold shadow transition-all"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#13264F] hover:bg-[#1D3566] disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold shadow transition-all"
             >
               <Download className="w-4 h-4" />
               Excel Completo
@@ -847,7 +847,7 @@ function TelaHome({ onSelectCliente, onOpenClientes, onOpenHistorico, onOpenPain
   };
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'linear-gradient(135deg, #001022 0%, #001F3F 50%, #002d5c 100%)' }}>
+    <div className="min-h-screen flex flex-col" style={{ background: 'linear-gradient(135deg, #0B1833 0%, #13264F 50%, #1D3566 100%)' }}>
 
       {/* Header com botões */}
       <div className="h-8 relative">
@@ -862,7 +862,7 @@ function TelaHome({ onSelectCliente, onOpenClientes, onOpenHistorico, onOpenPain
           </button>
           <button
             onClick={onOpenPainel}
-            className="flex items-center gap-2 bg-white/10 hover:bg-[#F5C000] border border-white/20 hover:border-[#F5C000] text-white hover:text-[#001F3F] text-xs font-bold px-4 py-2 rounded-xl transition-all"
+            className="flex items-center gap-2 bg-white/10 hover:bg-[#D3AF37] border border-white/20 hover:border-[#D3AF37] text-white hover:text-[#13264F] text-xs font-bold px-4 py-2 rounded-xl transition-all"
           >
             <BarChart2 className="w-4 h-4" />
             Painel Geral
@@ -884,7 +884,7 @@ function TelaHome({ onSelectCliente, onOpenClientes, onOpenHistorico, onOpenPain
         {/* Logo */}
         <div className="mb-10 flex flex-col items-center">
           <img
-            src="/logo-white.png"
+            src="/marca-branca.png"
             alt="Contador de Padarias"
             className="h-28 w-auto object-contain drop-shadow-2xl"
           />
@@ -892,9 +892,9 @@ function TelaHome({ onSelectCliente, onOpenClientes, onOpenHistorico, onOpenPain
 
         {/* Título do módulo */}
         <div className="text-center mb-12 space-y-2">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F5C000]/10 border border-[#F5C000]/20 mb-4">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#F5C000]" />
-            <span className="text-[10px] font-black text-[#F5C000] uppercase tracking-[0.3em]">Módulo ICMS · Sistemática de Panificação</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D3AF37]/10 border border-[#D3AF37]/20 mb-4">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#D3AF37]" />
+            <span className="text-[10px] font-black text-[#D3AF37] uppercase tracking-[0.3em]">Módulo ICMS · Sistemática de Panificação</span>
           </div>
           <h2 className="text-3xl font-black text-white tracking-tight">
             Para qual cliente vamos auditar?
@@ -916,7 +916,7 @@ function TelaHome({ onSelectCliente, onOpenClientes, onOpenHistorico, onOpenPain
             </div>
             <button
               onClick={onOpenClientes}
-              className="inline-flex items-center gap-2 bg-[#F5C000] hover:bg-[#e6b400] text-[#001F3F] font-black px-8 py-4 rounded-2xl transition-all shadow-xl shadow-[#F5C000]/20 hover:scale-105"
+              className="inline-flex items-center gap-2 bg-[#D3AF37] hover:bg-[#BF9D2E] text-[#13264F] font-black px-8 py-4 rounded-2xl transition-all shadow-xl shadow-[#D3AF37]/20 hover:scale-105"
             >
               <span className="text-lg">+</span>
               Cadastrar Primeiro Cliente
@@ -928,24 +928,24 @@ function TelaHome({ onSelectCliente, onOpenClientes, onOpenHistorico, onOpenPain
               {clientes.map(c => (
                 <div
                   key={c.id}
-                  className="group relative bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#F5C000]/50 rounded-2xl p-6 text-left transition-all duration-200 hover:shadow-2xl hover:shadow-[#F5C000]/10 hover:-translate-y-1 backdrop-blur-sm overflow-hidden cursor-pointer"
+                  className="group relative bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[#D3AF37]/50 rounded-2xl p-6 text-left transition-all duration-200 hover:shadow-2xl hover:shadow-[#D3AF37]/10 hover:-translate-y-1 backdrop-blur-sm overflow-hidden cursor-pointer"
                   onClick={() => editandoId !== c.id && confirmDelete !== c.id && onSelectCliente(c)}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#F5C000]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#D3AF37]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl" />
 
                   {editandoId === c.id ? (
                     /* Modo edição */
                     <div className="relative space-y-2" onClick={e => e.stopPropagation()}>
                       <input
-                        className="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-white text-sm font-bold outline-none focus:border-[#F5C000]"
+                        className="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-white text-sm font-bold outline-none focus:border-[#D3AF37]"
                         value={editNome} onChange={e => setEditNome(e.target.value)} placeholder="Nome"
                       />
                       <input
-                        className="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-white/60 text-xs font-mono outline-none focus:border-[#F5C000]"
+                        className="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-white/60 text-xs font-mono outline-none focus:border-[#D3AF37]"
                         value={editCnpj} onChange={e => setEditCnpj(formatarCnpj(e.target.value))} placeholder="CNPJ (opcional)"
                       />
                       <div className="flex gap-2 pt-1">
-                        <button onClick={handleSalvarEdicao} className="flex-1 bg-[#F5C000] text-[#001F3F] text-xs font-black py-2 rounded-xl">Salvar</button>
+                        <button onClick={handleSalvarEdicao} className="flex-1 bg-[#D3AF37] text-[#13264F] text-xs font-black py-2 rounded-xl">Salvar</button>
                         <button onClick={e => { e.stopPropagation(); setEditandoId(null); }} className="flex-1 bg-white/10 text-white/60 text-xs font-bold py-2 rounded-xl">Cancelar</button>
                       </div>
                     </div>
@@ -964,11 +964,11 @@ function TelaHome({ onSelectCliente, onOpenClientes, onOpenHistorico, onOpenPain
                     <>
                       <div className="relative flex items-start justify-between mb-4">
                         <div className="relative">
-                          <div className="bg-white/10 group-hover:bg-[#F5C000] p-3 rounded-xl transition-all duration-200">
-                            <Building2 className="w-5 h-5 text-white group-hover:text-[#001F3F] transition-colors duration-200" />
+                          <div className="bg-white/10 group-hover:bg-[#D3AF37] p-3 rounded-xl transition-all duration-200">
+                            <Building2 className="w-5 h-5 text-white group-hover:text-[#13264F] transition-colors duration-200" />
                           </div>
                           {rascunhosNomes.has(c.nome) && (
-                            <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#F5C000] rounded-full border-2 border-[#001F3F] shadow-lg shadow-[#F5C000]/50 animate-pulse" title="Rascunho pendente" />
+                            <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#D3AF37] rounded-full border-2 border-[#13264F] shadow-lg shadow-[#D3AF37]/50 animate-pulse" title="Rascunho pendente" />
                           )}
                         </div>
                         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -983,7 +983,7 @@ function TelaHome({ onSelectCliente, onOpenClientes, onOpenHistorico, onOpenPain
                       <p className="relative font-black text-white text-base leading-tight truncate">{c.nome}</p>
                       {c.cnpj && <p className="relative text-xs text-white/30 font-mono mt-1">{c.cnpj}</p>}
                       <div className="relative mt-4 pt-4 border-t border-white/10">
-                        <p className="text-[10px] font-bold text-white/30 uppercase tracking-widest group-hover:text-[#F5C000]/70 transition-colors">
+                        <p className="text-[10px] font-bold text-white/30 uppercase tracking-widest group-hover:text-[#D3AF37]/70 transition-colors">
                           Iniciar auditoria →
                         </p>
                       </div>
@@ -995,14 +995,14 @@ function TelaHome({ onSelectCliente, onOpenClientes, onOpenHistorico, onOpenPain
               {/* Card novo cliente */}
               <button
                 onClick={onOpenClientes}
-                className="group bg-white/[0.03] hover:bg-[#F5C000]/10 border-2 border-dashed border-white/10 hover:border-[#F5C000]/40 rounded-2xl p-6 text-left transition-all duration-200 backdrop-blur-sm"
+                className="group bg-white/[0.03] hover:bg-[#D3AF37]/10 border-2 border-dashed border-white/10 hover:border-[#D3AF37]/40 rounded-2xl p-6 text-left transition-all duration-200 backdrop-blur-sm"
               >
                 <div className="mb-4">
-                  <div className="w-11 h-11 bg-white/10 group-hover:bg-[#F5C000] rounded-xl flex items-center justify-center transition-all duration-200">
-                    <span className="text-xl text-white group-hover:text-[#001F3F] font-black leading-none transition-colors">+</span>
+                  <div className="w-11 h-11 bg-white/10 group-hover:bg-[#D3AF37] rounded-xl flex items-center justify-center transition-all duration-200">
+                    <span className="text-xl text-white group-hover:text-[#13264F] font-black leading-none transition-colors">+</span>
                   </div>
                 </div>
-                <p className="font-black text-white/40 group-hover:text-[#F5C000] text-base transition-colors">Novo Cliente</p>
+                <p className="font-black text-white/40 group-hover:text-[#D3AF37] text-base transition-colors">Novo Cliente</p>
                 <p className="text-xs text-white/20 mt-1">Cadastrar empresa</p>
               </button>
             </div>
@@ -1159,18 +1159,18 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
   }, 0));
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-screen bg-[#FBF8F3] flex flex-col">
       {/* Header Dashboard */}
-      <header className="bg-[#001F3F] border-b border-[#002d5c] py-4 px-8 flex items-center justify-between shadow-lg">
+      <header className="bg-[#13264F] border-b border-[#1D3566] py-4 px-8 flex items-center justify-between shadow-lg">
         <div className="flex items-center gap-4">
           <button onClick={onVoltar} title="Voltar" className="bg-white/10 hover:bg-white/20 p-2.5 rounded-xl border border-white/10 transition-all">
-            <ArrowRightLeft className="text-[#F5C000] w-5 h-5" />
+            <ArrowRightLeft className="text-[#D3AF37] w-5 h-5" />
           </button>
-          <img src="/logo-white.png" alt="Contador de Padarias" className="h-9 w-auto object-contain" />
+          <img src="/marca-branca.png" alt="Contador de Padarias" className="h-9 w-auto object-contain" />
           <div className="border-l border-white/10 pl-4">
             <p className="text-[10px] text-white/40 font-bold uppercase tracking-widest">Cliente</p>
             <p className="text-sm font-black text-white flex items-center gap-1.5">
-              <Building2 className="w-3.5 h-3.5 text-[#F5C000]" />
+              <Building2 className="w-3.5 h-3.5 text-[#D3AF37]" />
               {cliente.nome}
               {cliente.cnpj && <span className="text-white/30 font-mono text-[10px]">· {cliente.cnpj}</span>}
             </p>
@@ -1181,34 +1181,34 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
       <main className="flex-1 max-w-5xl mx-auto w-full py-10 px-6 space-y-8">
         {/* KPIs do cliente */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="bg-[#001F3F] rounded-3xl p-7 text-white shadow-xl shadow-[#001F3F]/20 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-sky-400 rounded-full blur-3xl opacity-10 -mr-8 -mt-8" />
-            <p className="text-sky-200 text-[10px] font-bold uppercase tracking-widest mb-2">Economia Total Acumulada</p>
+          <div className="bg-[#13264F] rounded-3xl p-7 text-white shadow-xl shadow-[#13264F]/20 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#D3AF37] rounded-full blur-3xl opacity-10 -mr-8 -mt-8" />
+            <p className="text-[#C6CCD9] text-[10px] font-bold uppercase tracking-widest mb-2">Economia Total Acumulada</p>
             <p className="text-4xl font-black tracking-tight">{fmt(economiaTotal)}</p>
-            <p className="text-sky-300/60 text-xs mt-3 font-bold">{auditorias.length} apuração{auditorias.length !== 1 ? 'ões' : ''} salva{auditorias.length !== 1 ? 's' : ''}</p>
+            <p className="text-[#C6CCD9]/60 text-xs mt-3 font-bold">{auditorias.length} apuração{auditorias.length !== 1 ? 'ões' : ''} salva{auditorias.length !== 1 ? 's' : ''}</p>
           </div>
           <button
             onClick={onNovaApuracao}
-            className="group bg-white hover:bg-[#001F3F] border-2 border-dashed border-[#001F3F]/30 hover:border-[#001F3F] rounded-3xl p-7 flex flex-col items-start justify-between transition-all duration-200 shadow-sm hover:shadow-xl hover:shadow-[#001F3F]/20"
+            className="group bg-white hover:bg-[#13264F] border-2 border-dashed border-[#13264F]/30 hover:border-[#13264F] rounded-3xl p-7 flex flex-col items-start justify-between transition-all duration-200 shadow-sm hover:shadow-xl hover:shadow-[#13264F]/20"
           >
-            <div className="bg-[#001F3F]/10 group-hover:bg-white/20 p-3 rounded-2xl transition-all">
-              <FileUp className="w-6 h-6 text-[#001F3F] group-hover:text-white transition-colors" />
+            <div className="bg-[#13264F]/10 group-hover:bg-white/20 p-3 rounded-2xl transition-all">
+              <FileUp className="w-6 h-6 text-[#13264F] group-hover:text-white transition-colors" />
             </div>
             <div>
-              <p className="font-black text-[#001F3F] group-hover:text-white text-lg mt-4 transition-colors">Nova Apuração</p>
+              <p className="font-black text-[#13264F] group-hover:text-white text-lg mt-4 transition-colors">Nova Apuração</p>
               <p className="text-xs text-slate-400 group-hover:text-white/60 transition-colors mt-0.5">Importar planilha de compras</p>
             </div>
           </button>
           <button
             onClick={onApurarQuestor}
-            className="group bg-white hover:bg-[#17150F] border-2 border-dashed border-[#C9A227]/60 hover:border-[#17150F] rounded-3xl p-7 flex flex-col items-start justify-between transition-all duration-200 shadow-sm hover:shadow-xl relative"
+            className="group bg-white hover:bg-[#13264F] border-2 border-dashed border-[#D3AF37]/60 hover:border-[#13264F] rounded-3xl p-7 flex flex-col items-start justify-between transition-all duration-200 shadow-sm hover:shadow-xl relative"
           >
-            <span className="absolute top-4 right-4 text-[9px] font-black uppercase tracking-widest bg-[#C9A227] text-[#17150F] px-2 py-0.5 rounded-full">Em teste</span>
-            <div className="bg-[#C9A227]/15 group-hover:bg-white/20 p-3 rounded-2xl transition-all">
-              <Calculator className="w-6 h-6 text-[#9A7B12] group-hover:text-[#C9A227] transition-colors" />
+            <span className="absolute top-4 right-4 text-[9px] font-black uppercase tracking-widest bg-[#D3AF37] text-[#13264F] px-2 py-0.5 rounded-full">Em teste</span>
+            <div className="bg-[#D3AF37]/15 group-hover:bg-white/20 p-3 rounded-2xl transition-all">
+              <Calculator className="w-6 h-6 text-[#8C6F12] group-hover:text-[#D3AF37] transition-colors" />
             </div>
             <div>
-              <p className="font-black text-[#17150F] group-hover:text-white text-lg mt-4 transition-colors">Fazer Apuração</p>
+              <p className="font-black text-[#13264F] group-hover:text-white text-lg mt-4 transition-colors">Fazer Apuração</p>
               <p className="text-xs text-slate-400 group-hover:text-white/60 transition-colors mt-0.5">A partir da planilha crua do Questor</p>
             </div>
           </button>
@@ -1218,8 +1218,8 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
         {rascunhos.length > 0 && (
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <h3 className="text-lg font-black text-amber-600 uppercase tracking-tight">Rascunhos em Aberto</h3>
-              <span className="text-xs bg-amber-100 text-amber-700 font-bold px-3 py-1 rounded-full">{rascunhos.length}</span>
+              <h3 className="text-lg font-black text-[#8C6F12] uppercase tracking-tight">Rascunhos em Aberto</h3>
+              <span className="text-xs bg-[#F3EAD0] text-[#6F580E] font-bold px-3 py-1 rounded-full">{rascunhos.length}</span>
             </div>
             <div className="space-y-2">
               {rascunhos.map(r => (
@@ -1245,7 +1245,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                   <div className="flex items-center gap-2 mb-3">
                     <button
                       onClick={() => setFiltroAno(null)}
-                      className={`text-[10px] font-black uppercase px-3 py-1 rounded-full transition-colors ${filtroAno === null ? 'bg-[#001F3F] text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
+                      className={`text-[10px] font-black uppercase px-3 py-1 rounded-full transition-colors ${filtroAno === null ? 'bg-[#13264F] text-white' : 'bg-[#F3EEE7] text-slate-500 hover:bg-[#E2D9CB]'}`}
                     >
                       Todos
                     </button>
@@ -1253,7 +1253,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                       <button
                         key={ano}
                         onClick={() => setFiltroAno(ano)}
-                        className={`text-[10px] font-black uppercase px-3 py-1 rounded-full transition-colors ${filtroAno === ano ? 'bg-[#001F3F] text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}
+                        className={`text-[10px] font-black uppercase px-3 py-1 rounded-full transition-colors ${filtroAno === ano ? 'bg-[#13264F] text-white' : 'bg-[#F3EEE7] text-slate-500 hover:bg-[#E2D9CB]'}`}
                       >
                         {ano}
                       </button>
@@ -1266,7 +1266,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                     {auditorias.length >= 2 && !modoSelecao && (
                       <button
                         onClick={() => { setModoSelecao(true); setSelecionados(new Set()); }}
-                        className="flex items-center gap-1.5 text-xs font-bold bg-[#001F3F]/8 hover:bg-[#001F3F] hover:text-white border border-[#001F3F]/20 hover:border-[#001F3F] text-[#001F3F] px-3 py-1.5 rounded-xl transition-all"
+                        className="flex items-center gap-1.5 text-xs font-bold bg-[#13264F]/8 hover:bg-[#13264F] hover:text-white border border-[#13264F]/20 hover:border-[#13264F] text-[#13264F] px-3 py-1.5 rounded-xl transition-all"
                       >
                         <BarChart2 className="w-3.5 h-3.5" />
                         Relatório de Período
@@ -1275,13 +1275,13 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                     {modoSelecao && (
                       <button
                         onClick={() => { setModoSelecao(false); setSelecionados(new Set()); }}
-                        className="text-xs font-bold text-slate-400 hover:text-slate-700 px-3 py-1.5 rounded-xl hover:bg-slate-100 transition-all"
+                        className="text-xs font-bold text-slate-400 hover:text-slate-700 px-3 py-1.5 rounded-xl hover:bg-[#F3EEE7] transition-all"
                       >
                         Cancelar seleção
                       </button>
                     )}
                     {auditorias.length > 0 && (
-                      <span className="text-xs bg-slate-100 text-slate-500 font-bold px-3 py-1 rounded-full">{auditoriasFiltradas.length} registro{auditoriasFiltradas.length !== 1 ? 's' : ''}</span>
+                      <span className="text-xs bg-[#F3EEE7] text-slate-500 font-bold px-3 py-1 rounded-full">{auditoriasFiltradas.length} registro{auditoriasFiltradas.length !== 1 ? 's' : ''}</span>
                     )}
                   </div>
                 </div>
@@ -1297,7 +1297,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                 return toNum(b.mesReferencia) - toNum(a.mesReferencia);
               });
             return auditorias.length === 0 ? (
-            <div className="bg-white border-2 border-dashed border-slate-200 rounded-3xl py-16 text-center space-y-3">
+            <div className="bg-white border-2 border-dashed border-[#E2D9CB] rounded-3xl py-16 text-center space-y-3">
               <FileText className="w-10 h-10 text-slate-200 mx-auto" />
               <p className="font-bold text-slate-500">Nenhuma apuração salva ainda para este cliente.</p>
               <p className="text-sm text-slate-400">Clique em <strong>Nova Apuração</strong> para começar.</p>
@@ -1314,9 +1314,9 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                     className={`bg-white border rounded-2xl p-5 flex items-center gap-5 transition-all cursor-default ${
                       modoSelecao
                         ? estaSelecionado
-                          ? 'border-[#001F3F] shadow-md ring-2 ring-[#001F3F]/20'
-                          : 'border-slate-200 hover:border-[#001F3F]/40 cursor-pointer'
-                        : 'border-slate-200 hover:border-[#001F3F]/30 hover:shadow-sm'
+                          ? 'border-[#13264F] shadow-md ring-2 ring-[#13264F]/20'
+                          : 'border-[#E2D9CB] hover:border-[#13264F]/40 cursor-pointer'
+                        : 'border-[#E2D9CB] hover:border-[#13264F]/30 hover:shadow-sm'
                     }`}
                     onClick={modoSelecao ? () => setSelecionados(prev => {
                       const next = new Set(prev);
@@ -1326,14 +1326,14 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                   >
                     {/* Checkbox seleção */}
                     {modoSelecao && (
-                      <div className={`flex-shrink-0 w-6 h-6 rounded-full border-2 transition-all flex items-center justify-center ${estaSelecionado ? 'bg-[#001F3F] border-[#001F3F]' : 'border-slate-300'}`}>
+                      <div className={`flex-shrink-0 w-6 h-6 rounded-full border-2 transition-all flex items-center justify-center ${estaSelecionado ? 'bg-[#13264F] border-[#13264F]' : 'border-[#D6CBB8]'}`}>
                         {estaSelecionado && <span className="text-white text-xs font-black">✓</span>}
                       </div>
                     )}
                     {/* Mês */}
-                    <div className="bg-[#001F3F]/5 rounded-2xl px-5 py-4 flex-shrink-0 text-center min-w-[90px]">
-                      <p className="text-xs font-black text-[#001F3F]/60 uppercase tracking-widest leading-none mb-1">{a.mesReferencia.split('/')[1]}</p>
-                      <p className="text-xl font-black text-[#001F3F] leading-none uppercase">{['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'][parseInt(a.mesReferencia.split('/')[0] || '1') - 1] ?? a.mesReferencia.split('/')[0]}</p>
+                    <div className="bg-[#13264F]/5 rounded-2xl px-5 py-4 flex-shrink-0 text-center min-w-[90px]">
+                      <p className="text-xs font-black text-[#13264F]/60 uppercase tracking-widest leading-none mb-1">{a.mesReferencia.split('/')[1]}</p>
+                      <p className="text-xl font-black text-[#13264F] leading-none uppercase">{['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'][parseInt(a.mesReferencia.split('/')[0] || '1') - 1] ?? a.mesReferencia.split('/')[0]}</p>
                     </div>
 
                     {/* Info */}
@@ -1350,7 +1350,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                           </span>
                         )}
                         {a.fornecedores.filter(f => f.descartado).length > 0 && (
-                          <span className="text-[10px] font-black bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">
+                          <span className="text-[10px] font-black bg-[#F3EAD0] text-[#6F580E] px-2 py-0.5 rounded-full">
                             {a.fornecedores.filter(f => f.descartado).length} descartado{a.fornecedores.filter(f => f.descartado).length !== 1 ? 's' : ''}
                           </span>
                         )}
@@ -1371,7 +1371,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                     <div className={`flex items-center gap-2 flex-shrink-0 ${modoSelecao ? 'hidden' : ''}`} onClick={e => e.stopPropagation()}>
                       <button
                         onClick={() => setAuditoriaSelecionada(a)}
-                        className="flex items-center gap-1.5 bg-[#001F3F] hover:bg-[#002d5c] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors"
+                        className="flex items-center gap-1.5 bg-[#13264F] hover:bg-[#1D3566] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors"
                       >
                         Abrir <ChevronRight className="w-3.5 h-3.5" />
                       </button>
@@ -1384,14 +1384,14 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                               if ((a.trigoItens && a.trigoItens.length > 0) || a.rankingIcms) { setOpcoesPdfCard(a); }
                               else { setPrintCardTrigo(false); setPrintCardRanking(false); setPrintCardModo('icms'); setPrintCardAuditoria(a); }
                             }}
-                            className="flex items-center gap-1 bg-sky-500 hover:bg-sky-600 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg transition-colors"
+                            className="flex items-center gap-1 bg-[#1D3566] hover:bg-[#13264F] text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg transition-colors"
                           >
                             <FileText className="w-3 h-3" />PDF ICMS
                           </button>
                           {a.trigoItens && a.trigoItens.length > 0 && (
                             <button
                               onClick={() => { setPrintCardModo('trigo'); setPrintCardAuditoria(a); setDropdownDownloadId(null); }}
-                              className="flex items-center gap-1 bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg transition-colors"
+                              className="flex items-center gap-1 bg-[#D3AF37] hover:bg-[#8C6F12] text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg transition-colors"
                             >
                               <Wheat className="w-3 h-3" />PDF Trigo
                             </button>
@@ -1405,7 +1405,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                           {a.rankingIcms && (
                             <button
                               onClick={() => { setPrintRankingAuditoria(a); setDropdownDownloadId(null); }}
-                              className="flex items-center gap-1 bg-[#17150F] hover:bg-[#2a2720] text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg transition-colors"
+                              className="flex items-center gap-1 bg-[#13264F] hover:bg-[#22304D] text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg transition-colors"
                             >
                               <BarChart2 className="w-3 h-3" />PDF Ranking
                             </button>
@@ -1425,7 +1425,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                         <button
                           onClick={() => setDropdownDownloadId(a.id)}
                           title="Baixar"
-                          className="p-2.5 hover:bg-slate-100 text-slate-300 hover:text-slate-600 rounded-xl transition-colors"
+                          className="p-2.5 hover:bg-[#F3EEE7] text-slate-300 hover:text-slate-600 rounded-xl transition-colors"
                         >
                           <Download className="w-4 h-4" />
                         </button>
@@ -1433,7 +1433,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                       {confirmDelete === a.id ? (
                         <div className="flex items-center gap-1">
                           <button onClick={() => { excluirAuditoria(a.id).then(() => { recarregar(); setConfirmDelete(null); }); }} className="bg-red-500 hover:bg-red-600 text-white text-xs font-bold px-3 py-2 rounded-xl">Sim</button>
-                          <button onClick={() => setConfirmDelete(null)} className="bg-slate-100 text-slate-600 text-xs font-bold px-3 py-2 rounded-xl">Não</button>
+                          <button onClick={() => setConfirmDelete(null)} className="bg-[#F3EEE7] text-slate-600 text-xs font-bold px-3 py-2 rounded-xl">Não</button>
                         </div>
                       ) : (
                         <button onClick={() => setConfirmDelete(a.id)} className="p-2.5 hover:bg-red-50 hover:text-red-400 text-slate-200 rounded-xl transition-colors">
@@ -1453,9 +1453,9 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
       {/* Barra flutuante de seleção múltipla */}
       {modoSelecao && (
         <div className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ${selecionados.size > 0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
-          <div className="bg-[#001F3F] text-white rounded-2xl shadow-2xl shadow-[#001F3F]/40 px-5 py-4 flex items-center gap-4">
+          <div className="bg-[#13264F] text-white rounded-2xl shadow-2xl shadow-[#13264F]/40 px-5 py-4 flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <span className="bg-[#F5C000] text-[#001F3F] text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">{selecionados.size}</span>
+              <span className="bg-[#D3AF37] text-[#13264F] text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">{selecionados.size}</span>
               <span className="text-sm font-bold text-white/80">{selecionados.size === 1 ? 'mês selecionado' : 'meses selecionados'}</span>
             </div>
             <div className="w-px h-6 bg-white/20" />
@@ -1465,7 +1465,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                 setPrintMultiModo('icms');
                 setPrintMultiList(lista);
               }}
-              className="flex items-center gap-1.5 bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold px-3 py-2 rounded-xl transition-colors"
+              className="flex items-center gap-1.5 bg-[#1D3566] hover:bg-[#D3AF37] text-white text-xs font-bold px-3 py-2 rounded-xl transition-colors"
             >
               <FileText className="w-3.5 h-3.5" />PDF ICMS
             </button>
@@ -1476,7 +1476,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                   setPrintMultiModo('trigo');
                   setPrintMultiList(lista);
                 }}
-                className="flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-white text-xs font-bold px-3 py-2 rounded-xl transition-colors"
+                className="flex items-center gap-1.5 bg-[#D3AF37] hover:bg-[#D3AF37] text-white text-xs font-bold px-3 py-2 rounded-xl transition-colors"
               >
                 <Wheat className="w-3.5 h-3.5" />PDF Trigo
               </button>
@@ -2532,7 +2532,7 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-[#001F3F] selection:text-white">
+    <div className="min-h-screen bg-[#FBF8F3] text-slate-900 font-sans selection:bg-[#13264F] selection:text-white">
       <div className="print:hidden">
         {/* Premium Loading Overlay */}
       <AnimatePresence>
@@ -2541,7 +2541,7 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-[#001F3F]/95 backdrop-blur-md flex flex-col items-center justify-center gap-8 text-white print:hidden"
+            className="fixed inset-0 z-[100] bg-[#13264F]/95 backdrop-blur-md flex flex-col items-center justify-center gap-8 text-white print:hidden"
           >
             <div className="relative">
               <div className="w-24 h-24 border-4 border-white/10 rounded-full" />
@@ -2565,21 +2565,21 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
       </AnimatePresence>
 
       {/* Header Auditoria */}
-      <header className="bg-[#001F3F] border-b border-[#002d5c] py-4 px-8 flex items-center justify-between sticky top-0 z-10 shadow-lg print:hidden">
+      <header className="bg-[#13264F] border-b border-[#1D3566] py-4 px-8 flex items-center justify-between sticky top-0 z-10 shadow-lg print:hidden">
         <div className="flex items-center gap-4">
           <button
             onClick={voltarDashboard}
             title="Voltar ao Dashboard"
             className="bg-white/10 hover:bg-white/20 p-2.5 rounded-xl border border-white/10 transition-all"
           >
-            <ArrowRightLeft className="text-[#F5C000] w-5 h-5" />
+            <ArrowRightLeft className="text-[#D3AF37] w-5 h-5" />
           </button>
-          <img src="/logo-white.png" alt="Contador de Padarias" className="h-9 w-auto object-contain" />
+          <img src="/marca-branca.png" alt="Contador de Padarias" className="h-9 w-auto object-contain" />
           {clienteAtivo && (
             <div className="border-l border-white/10 pl-4">
               <p className="text-[10px] text-white/40 font-bold uppercase tracking-widest">Auditando</p>
               <p className="text-sm font-black text-white flex items-center gap-1.5">
-                <Building2 className="w-3.5 h-3.5 text-[#F5C000]" />
+                <Building2 className="w-3.5 h-3.5 text-[#D3AF37]" />
                 {clienteAtivo.nome}
                 {clienteAtivo.cnpj && <span className="text-white/30 font-mono text-[10px]">· {clienteAtivo.cnpj}</span>}
               </p>
@@ -2602,13 +2602,13 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
             >
               {/* Hero Section */}
               <div className="text-center space-y-4 mb-8 pt-6">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#001F3F]/5 border border-[#001F3F]/10">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#001F3F]" />
-                  <span className="text-xs font-black text-[#001F3F] uppercase tracking-[0.25em]">Painel do Auditor</span>
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#13264F]/5 border border-[#13264F]/10">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#13264F]" />
+                  <span className="text-xs font-black text-[#13264F] uppercase tracking-[0.25em]">Painel do Auditor</span>
                 </div>
                 <h2 className="text-5xl font-black text-slate-900 tracking-tight leading-tight">
                   Auditoria de<br />
-                  <span className="text-[#001F3F]">Consistência de ICMS</span>
+                  <span className="text-[#13264F]">Consistência de ICMS</span>
                 </h2>
                 <p className="text-slate-400 max-w-xl mx-auto text-base leading-relaxed">
                   Análise com validação automática da{' '}
@@ -2619,17 +2619,17 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
 
               {/* Mode Toggle */}
               <div className="flex items-center justify-center gap-2 mb-6">
-                <div className="flex items-center bg-slate-100 rounded-2xl p-1 gap-1">
+                <div className="flex items-center bg-[#F3EEE7] rounded-2xl p-1 gap-1">
                   <button
                     onClick={() => { setBatchMode(false); }}
-                    className={`flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-black transition-all ${!batchMode ? 'bg-white text-[#001F3F] shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
+                    className={`flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-black transition-all ${!batchMode ? 'bg-white text-[#13264F] shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
                   >
                     <FileSpreadsheet className="w-4 h-4" />
                     Mês Único
                   </button>
                   <button
                     onClick={() => { setBatchMode(true); }}
-                    className={`flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-black transition-all ${batchMode ? 'bg-white text-[#001F3F] shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
+                    className={`flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-black transition-all ${batchMode ? 'bg-white text-[#13264F] shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
                   >
                     <Layers className="w-4 h-4" />
                     Vários Meses
@@ -2641,15 +2641,15 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
               {!batchMode && (
               <div className="flex items-center justify-center gap-3 mb-6">
                 <div className="flex items-center gap-2">
-                  <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${questorTotal ? 'bg-emerald-500 text-white' : 'bg-[#001F3F] text-white'}`}>1</div>
+                  <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${questorTotal ? 'bg-emerald-500 text-white' : 'bg-[#13264F] text-white'}`}>1</div>
                   <span className={`text-sm font-bold ${questorTotal ? 'text-emerald-600' : 'text-slate-700'}`}>Totais Questor</span>
                   {questorTotal && <CheckCircle2 className="w-4 h-4 text-emerald-500" />}
                 </div>
-                <div className="w-12 h-px bg-slate-200" />
+                <div className="w-12 h-px bg-[#E2D9CB]" />
                 <div className="flex items-center gap-2">
-                  <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${pendingFile ? 'bg-[#F5C000] text-[#001F3F]' : 'bg-slate-200 text-slate-500'}`}>2</div>
-                  <span className={`text-sm font-bold ${pendingFile ? 'text-[#001F3F]' : 'text-slate-500'}`}>Planilha de Compras</span>
-                  {pendingFile && <span className="text-[10px] bg-amber-100 text-amber-700 font-black px-2 py-0.5 rounded-full uppercase">Pronto</span>}
+                  <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${pendingFile ? 'bg-[#D3AF37] text-[#13264F]' : 'bg-[#E2D9CB] text-slate-500'}`}>2</div>
+                  <span className={`text-sm font-bold ${pendingFile ? 'text-[#13264F]' : 'text-slate-500'}`}>Planilha de Compras</span>
+                  {pendingFile && <span className="text-[10px] bg-[#F3EAD0] text-[#6F580E] font-black px-2 py-0.5 rounded-full uppercase">Pronto</span>}
                 </div>
               </div>
               )}
@@ -2661,10 +2661,10 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                 <div
                   className={`relative group cursor-pointer bg-white rounded-3xl shadow-sm border transition-all duration-300 min-h-[260px] flex flex-col overflow-hidden ${
                     isDraggingQuestor
-                      ? 'border-amber-400 shadow-amber-100 shadow-lg scale-[1.01]'
+                      ? 'border-[#D3AF37] shadow-[#F3EAD0] shadow-lg scale-[1.01]'
                       : questorTotal
                       ? 'border-emerald-300 shadow-emerald-50 shadow-md'
-                      : 'border-slate-200 hover:border-amber-300 hover:shadow-md'
+                      : 'border-[#E2D9CB] hover:border-[#E0C25E] hover:shadow-md'
                   }`}
                   onClick={() => questorInputRef.current?.click()}
                   onDragOver={(e) => { e.preventDefault(); setIsDraggingQuestor(true); }}
@@ -2672,11 +2672,11 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                   onDrop={(e) => { e.preventDefault(); setIsDraggingQuestor(false); const f = e.dataTransfer.files?.[0]; if (f) parseQuestorImage(f); }}
                 >
                   {/* Top accent */}
-                  <div className={`h-1.5 w-full transition-all ${questorTotal ? 'bg-emerald-400' : 'bg-amber-400'}`} />
+                  <div className={`h-1.5 w-full transition-all ${questorTotal ? 'bg-emerald-400' : 'bg-[#D3AF37]'}`} />
 
                   <div className="flex-1 flex flex-col items-center justify-center p-8 gap-5">
                     <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-2xl shadow-sm transition-all ${
-                      questorTotal ? 'bg-emerald-50 shadow-emerald-100' : 'bg-amber-50 group-hover:bg-amber-100'
+                      questorTotal ? 'bg-emerald-50 shadow-emerald-100' : 'bg-[#FAF5E8] group-hover:bg-[#F3EAD0]'
                     }`}>
                       {isParsingQuestor ? <span className="animate-spin">⚙️</span> : questorTotal ? '✅' : '📷'}
                     </div>
@@ -2685,7 +2685,7 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                       <p className="text-[10px] font-black uppercase tracking-[0.25em] text-slate-400">Passo 1</p>
                       <p className="text-lg font-black text-slate-800">Totais Questor</p>
                       {isParsingQuestor ? (
-                        <p className="text-sm text-amber-600 font-semibold animate-pulse">Lendo com IA...</p>
+                        <p className="text-sm text-[#8C6F12] font-semibold animate-pulse">Lendo com IA...</p>
                       ) : (
                         <p className="text-xs text-slate-400">Envie o print ou digite o valor</p>
                       )}
@@ -2709,7 +2709,7 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                             className={`w-full pl-10 pr-4 py-3 border-2 rounded-2xl text-center font-black text-lg outline-none transition-all placeholder:text-slate-200 placeholder:font-normal ${
                               questorTotal
                                 ? 'border-emerald-300 text-emerald-700 bg-emerald-50 focus:border-emerald-500'
-                                : 'border-slate-200 text-[#001F3F] bg-slate-50 focus:border-amber-400'
+                                : 'border-[#E2D9CB] text-[#13264F] bg-[#FBF8F3] focus:border-[#D3AF37]'
                             }`}
                           />
                         </div>
@@ -2730,10 +2730,10 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                 <div
                   className={`relative group bg-white rounded-3xl shadow-sm border transition-all duration-300 min-h-[260px] flex flex-col overflow-hidden ${
                     pendingFile
-                      ? 'border-[#F5C000] shadow-amber-50 shadow-md cursor-default'
+                      ? 'border-[#D3AF37] shadow-[#FAF5E8] shadow-md cursor-default'
                       : isDragging
-                      ? 'border-[#001F3F] shadow-slate-200 shadow-lg scale-[1.01] cursor-pointer'
-                      : 'border-slate-200 hover:border-[#001F3F] hover:shadow-md cursor-pointer'
+                      ? 'border-[#13264F] shadow-[#E2D9CB] shadow-lg scale-[1.01] cursor-pointer'
+                      : 'border-[#E2D9CB] hover:border-[#13264F] hover:shadow-md cursor-pointer'
                   }`}
                   onClick={() => { if (!pendingFile) fileInputRef.current?.click(); }}
                   onDragOver={onDragOver}
@@ -2741,11 +2741,11 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                   onDrop={onDrop}
                 >
                   {/* Top accent */}
-                  <div className={`h-1.5 w-full transition-all ${pendingFile ? 'bg-[#F5C000]' : isDragging ? 'bg-[#001F3F]' : 'bg-slate-200 group-hover:bg-[#001F3F]'}`} />
+                  <div className={`h-1.5 w-full transition-all ${pendingFile ? 'bg-[#D3AF37]' : isDragging ? 'bg-[#13264F]' : 'bg-[#E2D9CB] group-hover:bg-[#13264F]'}`} />
 
                   <div className="flex-1 flex flex-col items-center justify-center p-8 gap-5">
                     <div className={`w-16 h-16 rounded-2xl flex items-center justify-center shadow-sm transition-all ${
-                      pendingFile ? 'bg-emerald-500' : isDragging ? 'bg-[#001F3F]' : 'bg-slate-100 group-hover:bg-[#001F3F]'
+                      pendingFile ? 'bg-emerald-500' : isDragging ? 'bg-[#13264F]' : 'bg-[#F3EEE7] group-hover:bg-[#13264F]'
                     }`}>
                       {pendingFile
                         ? <CheckCircle2 className="w-7 h-7 text-white" />
@@ -2765,7 +2765,7 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                         </div>
                         <button
                           onClick={(e) => { e.stopPropagation(); processFile(pendingFile); }}
-                          className="w-full bg-[#001F3F] hover:bg-[#002d5c] text-white font-black text-sm py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2.5 transition-all shadow-lg shadow-[#001F3F]/20 hover:-translate-y-0.5"
+                          className="w-full bg-[#13264F] hover:bg-[#1D3566] text-white font-black text-sm py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2.5 transition-all shadow-lg shadow-[#13264F]/20 hover:-translate-y-0.5"
                         >
                           <PlayCircle className="w-5 h-5" />
                           INICIAR ANÁLISE
@@ -2782,7 +2782,7 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                             {isDragging ? '' : 'Clique ou arraste o arquivo .xlsx'}
                           </p>
                         </div>
-                        <div className="flex items-center gap-2 px-4 py-2 bg-slate-50 rounded-xl border border-slate-100">
+                        <div className="flex items-center gap-2 px-4 py-2 bg-[#FBF8F3] rounded-xl border border-[#F3EEE7]">
                           <FileSpreadsheet className="w-4 h-4 text-slate-400" />
                           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">.xlsx / .xls — Mín. 4 abas</span>
                         </div>
@@ -2796,14 +2796,14 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
               {/* BATCH MODE UI */}
               {batchMode && (
                 <div className="space-y-4">
-                  <div className="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                  <div className="bg-white rounded-3xl shadow-sm border border-[#E2D9CB] overflow-hidden">
                     {/* Header */}
-                    <div className="h-1.5 bg-[#001F3F]" />
+                    <div className="h-1.5 bg-[#13264F]" />
                     <div className="p-6">
                       <div className="flex items-center justify-between mb-5">
                         <div>
                           <p className="text-xs font-black uppercase tracking-widest text-slate-400 mb-1">Modo Vários Meses</p>
-                          <p className="text-sm text-slate-500">Cada mês vira um <span className="font-bold text-amber-600">rascunho</span> — você abre depois para fazer a contagem do trigo e finalizar</p>
+                          <p className="text-sm text-slate-500">Cada mês vira um <span className="font-bold text-[#8C6F12]">rascunho</span> — você abre depois para fazer a contagem do trigo e finalizar</p>
                         </div>
                         {batchDone > 0 && !batchRunning && (
                           <span className="text-xs bg-emerald-100 text-emerald-700 font-black px-3 py-1.5 rounded-full">
@@ -2818,21 +2818,21 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                           <div key={entry.id} className={`flex items-center gap-3 p-3 rounded-2xl border transition-all ${
                             entry.status === 'done' ? 'bg-emerald-50 border-emerald-200' :
                             entry.status === 'error' ? 'bg-red-50 border-red-200' :
-                            entry.status === 'processing' ? 'bg-amber-50 border-amber-200 animate-pulse' :
-                            entry.isParsingQuestor ? 'bg-amber-50 border-amber-200' :
-                            'bg-slate-50 border-slate-200'
+                            entry.status === 'processing' ? 'bg-[#FAF5E8] border-[#EADCA8] animate-pulse' :
+                            entry.isParsingQuestor ? 'bg-[#FAF5E8] border-[#EADCA8]' :
+                            'bg-[#FBF8F3] border-[#E2D9CB]'
                           }`}>
                             {/* Row number */}
                             <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black flex-shrink-0 ${
                               entry.status === 'done' ? 'bg-emerald-500 text-white' :
                               entry.status === 'error' ? 'bg-red-400 text-white' :
-                              entry.status === 'processing' ? 'bg-amber-400 text-white' :
-                              'bg-[#001F3F] text-white'
+                              entry.status === 'processing' ? 'bg-[#D3AF37] text-white' :
+                              'bg-[#13264F] text-white'
                             }`}>{idx + 1}</div>
 
                             {/* File selector */}
                             <label className={`flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer flex-shrink-0 min-w-[180px] transition-all ${
-                              entry.file ? 'bg-white border-[#001F3F]/30 text-[#001F3F]' : 'bg-white border-slate-200 text-slate-400 hover:border-[#001F3F]/30'
+                              entry.file ? 'bg-white border-[#13264F]/30 text-[#13264F]' : 'bg-white border-[#E2D9CB] text-slate-400 hover:border-[#13264F]/30'
                             }`}>
                               <FileSpreadsheet className="w-3.5 h-3.5 flex-shrink-0" />
                               <span className="text-[11px] font-bold truncate max-w-[130px]">
@@ -2860,17 +2860,17 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                                     setBatchEntries(prev => prev.map(en => en.id === entry.id ? { ...en, questorVal: val && val > 0 ? val : null, questorImageName: undefined } : en));
                                   }}
                                   className={`pl-7 pr-2 py-2 border rounded-xl text-xs font-bold w-28 bg-white focus:outline-none placeholder:text-slate-300 transition-all ${
-                                    entry.questorVal ? 'border-emerald-300 text-emerald-700' : 'border-slate-200 focus:border-[#001F3F]/40'
+                                    entry.questorVal ? 'border-emerald-300 text-emerald-700' : 'border-[#E2D9CB] focus:border-[#13264F]/40'
                                   } disabled:opacity-50`}
                                 />
                               </div>
                               {/* Ou: enviar foto */}
                               <label title="Enviar print do Questor (IA extrai o valor)" className={`flex items-center justify-center w-8 h-8 rounded-xl border cursor-pointer transition-all flex-shrink-0 ${
                                 entry.isParsingQuestor
-                                  ? 'bg-amber-50 border-amber-200 cursor-wait'
+                                  ? 'bg-[#FAF5E8] border-[#EADCA8] cursor-wait'
                                   : entry.questorImageName && entry.questorVal
                                   ? 'bg-emerald-50 border-emerald-200 text-emerald-600'
-                                  : 'bg-slate-50 border-slate-200 text-slate-400 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-500'
+                                  : 'bg-[#FBF8F3] border-[#E2D9CB] text-slate-400 hover:border-[#E0C25E] hover:bg-[#FAF5E8] hover:text-[#D3AF37]'
                               }`}>
                                 {entry.isParsingQuestor
                                   ? <span className="text-[11px] animate-spin">⚙️</span>
@@ -2900,13 +2900,13 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                                 if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2, 6);
                                 setBatchEntries(prev => prev.map(en => en.id === entry.id ? { ...en, mes: v } : en));
                               }}
-                              className="px-3 py-2 border border-slate-200 rounded-xl text-xs font-bold w-28 bg-white focus:outline-none focus:border-[#001F3F]/40 placeholder:text-slate-300"
+                              className="px-3 py-2 border border-[#E2D9CB] rounded-xl text-xs font-bold w-28 bg-white focus:outline-none focus:border-[#13264F]/40 placeholder:text-slate-300"
                             />
 
                             {/* Status / remove */}
                             {entry.status === 'done' && <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />}
                             {entry.status === 'error' && <span className="text-[10px] text-red-600 font-bold flex-shrink-0">{entry.errorMsg}</span>}
-                            {entry.status === 'processing' && <span className="text-[10px] text-amber-600 font-black animate-pulse flex-shrink-0">⚙️ Planilha + IA trigo...</span>}
+                            {entry.status === 'processing' && <span className="text-[10px] text-[#8C6F12] font-black animate-pulse flex-shrink-0">⚙️ Planilha + IA trigo...</span>}
                             {entry.status === 'idle' && batchEntries.length > 1 && (
                               <button
                                 onClick={() => setBatchEntries(prev => prev.filter(en => en.id !== entry.id))}
@@ -2924,14 +2924,14 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                         <button
                           onClick={() => setBatchEntries(prev => [...prev, { id: `b${Date.now()}`, file: null, questorVal: null, mes: '', status: 'idle' }])}
                           disabled={batchRunning}
-                          className="flex items-center gap-1.5 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold rounded-xl transition-all disabled:opacity-50"
+                          className="flex items-center gap-1.5 px-4 py-2 bg-[#F3EEE7] hover:bg-[#E2D9CB] text-slate-600 text-xs font-bold rounded-xl transition-all disabled:opacity-50"
                         >
                           <Plus className="w-3.5 h-3.5" /> Adicionar mês
                         </button>
                         <button
                           onClick={processBatch}
                           disabled={batchRunning || !batchEntries.some(e => e.file && e.mes.trim())}
-                          className="flex-1 flex items-center justify-center gap-2 py-3 bg-[#001F3F] hover:bg-[#002d5c] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-black rounded-2xl transition-all shadow-md shadow-[#001F3F]/20"
+                          className="flex-1 flex items-center justify-center gap-2 py-3 bg-[#13264F] hover:bg-[#1D3566] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-black rounded-2xl transition-all shadow-md shadow-[#13264F]/20"
                         >
                           {batchRunning ? (
                             <><span className="animate-spin">⚙️</span> Processando...</>
@@ -2993,14 +2993,14 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                   </button>
                   <button
                     onClick={() => setShowModalRascunho(true)}
-                    className="bg-amber-500 hover:bg-amber-600 text-white font-black uppercase tracking-widest text-xs py-3 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-lg hover:-translate-y-0.5"
+                    className="bg-[#D3AF37] hover:bg-[#8C6F12] text-white font-black uppercase tracking-widest text-xs py-3 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-lg hover:-translate-y-0.5"
                   >
                     <Clock className="w-4 h-4" />
                     Salvar Rascunho
                   </button>
                   <button
                     onClick={voltarDashboard}
-                    className="bg-white border-2 border-slate-200 hover:border-[#001F3F] text-[#001F3F] font-black uppercase tracking-widest text-xs py-3 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-lg hover:-translate-y-0.5"
+                    className="bg-white border-2 border-[#E2D9CB] hover:border-[#13264F] text-[#13264F] font-black uppercase tracking-widest text-xs py-3 px-6 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-lg hover:-translate-y-0.5"
                   >
                     <ArrowRightLeft className="w-4 h-4" />
                     Voltar ao Cliente
@@ -3010,13 +3010,13 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
 
               {/* Summary Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-[#001F3F] p-8 rounded-3xl text-white shadow-xl shadow-[#001F3F]/20 relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-sky-400 rounded-full blur-3xl opacity-20 -mr-10 -mt-10" />
-                  <p className="relative text-sky-200 text-[10px] font-bold uppercase tracking-widest mb-2">Economia Total</p>
+                <div className="bg-[#13264F] p-8 rounded-3xl text-white shadow-xl shadow-[#13264F]/20 relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-[#D3AF37] rounded-full blur-3xl opacity-20 -mr-10 -mt-10" />
+                  <p className="relative text-[#C6CCD9] text-[10px] font-bold uppercase tracking-widest mb-2">Economia Total</p>
                   <p className="relative text-4xl font-black tracking-tight drop-shadow-sm">
                     {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(processedData.summary.totalEconomy)}
                   </p>
-                  <p className="relative text-sky-100/70 text-xs mt-4 font-bold tracking-wide italic">Simulação: Normal vs Simples</p>
+                  <p className="relative text-[#F3EEE7]/70 text-xs mt-4 font-bold tracking-wide italic">Simulação: Normal vs Simples</p>
                 </div>
                 
                 <div className="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm flex flex-col justify-between">
@@ -3082,7 +3082,7 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                 </div>
                 <button 
                   onClick={downloadFile}
-                  className="bg-[#001F3F] hover:bg-[#002d5c] text-white font-bold py-4 px-12 rounded-2xl flex items-center gap-3 transition-all transform hover:scale-105 shadow-lg shadow-blue-200 w-full justify-center"
+                  className="bg-[#13264F] hover:bg-[#1D3566] text-white font-bold py-4 px-12 rounded-2xl flex items-center gap-3 transition-all transform hover:scale-105 shadow-lg shadow-blue-200 w-full justify-center"
                 >
                   <Download className="w-6 h-6" />
                   BAIXAR PLANILHA COMPLETA
@@ -3112,13 +3112,13 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
     {processedData && (
       <div className="mt-20 print:mt-0 print:block">
         <div className="max-w-5xl mx-auto px-6 mb-8 flex items-center justify-between print:hidden">
-          <h2 className="text-2xl font-black text-[#001F3F] uppercase tracking-tight">Prévia do Relatório Oficial</h2>
+          <h2 className="text-2xl font-black text-[#13264F] uppercase tracking-tight">Prévia do Relatório Oficial</h2>
           <div className="flex items-center gap-3">
             <button
               onClick={() => setShowRanking(true)}
               disabled={!processedData.rankingIcms}
               title={processedData.rankingIcms ? 'Gera a página de ICMS antecipado por grupo de produtos (não é salva no histórico)' : 'A planilha não tem as colunas de NCM e ICMS antecipado necessárias'}
-              className="bg-white border-2 border-[#001F3F] text-[#001F3F] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed px-6 py-3 rounded-xl flex items-center gap-2 transition-all"
+              className="bg-white border-2 border-[#13264F] text-[#13264F] hover:bg-[#FBF8F3] disabled:opacity-40 disabled:cursor-not-allowed px-6 py-3 rounded-xl flex items-center gap-2 transition-all"
             >
               <BarChart2 className="w-5 h-5" />
               <span className="font-bold uppercase tracking-widest text-[10px]">PDF Ranking ICMS</span>
@@ -3131,7 +3131,7 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
                   setPrintMode('none');
                 }, 500);
               }}
-              className="bg-[#001F3F] hover:bg-[#002d5c] text-white px-6 py-3 rounded-xl flex items-center gap-2 transition-all shadow-lg"
+              className="bg-[#13264F] hover:bg-[#1D3566] text-white px-6 py-3 rounded-xl flex items-center gap-2 transition-all shadow-lg"
             >
               <Printer className="w-5 h-5" />
               <span className="font-bold uppercase tracking-widest text-[10px]">Imprimir Agora</span>
@@ -3224,7 +3224,7 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
     {wheatPrintData && printMode === 'wheat' && (
       <div className="print:block p-10 bg-white min-h-screen text-slate-800">
         <div className="max-w-[210mm] mx-auto">
-          <div className="border-b-4 border-amber-600 pb-6 mb-10 flex items-center gap-4">
+          <div className="border-b-4 border-[#8C6F12] pb-6 mb-10 flex items-center gap-4">
             <span className="text-5xl">🌾</span>
             <div>
               <h1 className="text-4xl font-black text-slate-900 tracking-tight">Validação Técnica - Sistemática de Panificação</h1>
@@ -3232,10 +3232,10 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
             </div>
           </div>
 
-          <div className="bg-slate-50 border border-slate-200 p-8 rounded-2xl mb-12 flex items-center justify-between">
+          <div className="bg-[#FBF8F3] border border-[#E2D9CB] p-8 rounded-2xl mb-12 flex items-center justify-between">
             <div className="space-y-4">
               <p className="text-sm uppercase tracking-widest font-bold text-slate-400">Total Validado</p>
-              <p className="text-4xl font-mono font-black text-amber-600">
+              <p className="text-4xl font-mono font-black text-[#8C6F12]">
                 {new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'}).format(wheatPrintData.selectedTotal)}
               </p>
             </div>
@@ -3259,10 +3259,10 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
             </div>
           </div>
 
-          <h3 className="text-2xl font-bold bg-[#001F3F] text-white p-4 rounded-t-xl uppercase tracking-widest text-center mt-12">Itens Classificados como Panificação (Marcados com ✓)</h3>
-          <table className="w-full text-left text-sm border-collapse border border-slate-200">
+          <h3 className="text-2xl font-bold bg-[#13264F] text-white p-4 rounded-t-xl uppercase tracking-widest text-center mt-12">Itens Classificados como Panificação (Marcados com ✓)</h3>
+          <table className="w-full text-left text-sm border-collapse border border-[#E2D9CB]">
             <thead>
-              <tr className="bg-slate-100 uppercase tracking-widest text-xs font-bold text-slate-500">
+              <tr className="bg-[#F3EEE7] uppercase tracking-widest text-xs font-bold text-slate-500">
                 <th className="p-4 border-b">Descrição do Produto (NCM 1101/1901)</th>
                 <th className="p-4 border-b">Fornecedor</th>
                 <th className="p-4 border-b text-right">Valor Total</th>
@@ -3270,7 +3270,7 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
             </thead>
             <tbody>
               {wheatPrintData.selectedItems.map((item: any, i: number) => (
-                <tr key={i} className="border-b hover:bg-slate-50">
+                <tr key={i} className="border-b hover:bg-[#FBF8F3]">
                   <td className="p-4 font-bold text-slate-800">{item.description} {item.ncm ? <span className="font-normal text-slate-500 text-xs ml-2">NCM: {item.ncm}</span> : ''}</td>
                   <td className="p-4 text-slate-600 text-xs">{item.supplier}</td>
                   <td className="p-4 text-right font-mono font-bold text-slate-900">{new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'}).format(item.value)}</td>

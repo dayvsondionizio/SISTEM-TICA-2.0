@@ -13,10 +13,10 @@ const pctTxt = (v: number) => `${String(v).replace('.', ',')}%`;
 
 const ORIGEM: Record<Origem, { rotulo: string; cor: string }> = {
   cfop: { rotulo: 'CFOP', cor: 'bg-stone-100 text-stone-600' },
-  produto: { rotulo: 'Histórico · produto', cor: 'bg-[#F4EDD3] text-[#7A6110]' },
-  'ncm-fornecedor': { rotulo: 'Histórico · NCM+forn.', cor: 'bg-[#F4EDD3] text-[#7A6110]' },
-  ncm: { rotulo: 'Histórico · NCM', cor: 'bg-[#F4EDD3] text-[#7A6110]' },
-  cst: { rotulo: 'Regra CST', cor: 'bg-sky-50 text-sky-700' },
+  produto: { rotulo: 'Histórico · produto', cor: 'bg-[#F3EAD0] text-[#6F580E]' },
+  'ncm-fornecedor': { rotulo: 'Histórico · NCM+forn.', cor: 'bg-[#F3EAD0] text-[#6F580E]' },
+  ncm: { rotulo: 'Histórico · NCM', cor: 'bg-[#F3EAD0] text-[#6F580E]' },
+  cst: { rotulo: 'Regra CST', cor: 'bg-[#F3EEE7] text-[#13264F]' },
   manual: { rotulo: 'Ajuste da analista', cor: 'bg-violet-50 text-violet-700' },
 };
 
@@ -225,7 +225,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
       { letra: 'Y', titulo: 'BASE DE CALC SISTEMATICA', dir: true, calc: true, celula: (it, d) => so(d, n2(it.valor * 1.25)) },
       { letra: 'Z', titulo: 'BC SISTEMATICA * ALIQ INTERNA', dir: true, calc: true, celula: (it, d) => so(d, <span className="inline-flex items-center gap-1.5">
           <select value={d.aliq} onChange={e => mudarAliq(it, Number(e.target.value))}
-            className={`border rounded px-0.5 text-[11px] ${d.aliq !== 20.5 ? 'border-[#C9A227] bg-[#FBF7EA]' : 'border-[#C8C8C8] bg-white'}`}>
+            className={`border rounded px-0.5 text-[11px] ${d.aliq !== 20.5 ? 'border-[#D3AF37] bg-[#FAF5E8]' : 'border-[#C8C8C8] bg-white'}`}>
             {[...new Set([20.5, 27, d.aliq])].map(v => <option key={v} value={v}>{String(v).replace('.', ',')}%</option>)}
           </select>{n2(it.valor * 1.25 * d.aliq / 100)}</span>) },
       { letra: 'AA', titulo: 'VALOR DO ICMS ANTECIPADO', dir: true, calc: true, celula: (it, d) => so(d, <b>{n2(antecipado(it, d))}</b>) },
@@ -302,18 +302,18 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFBF8] text-[#17150F] font-report">
-      <header className="border-b border-[#E7E2D6] bg-[#17150F] text-white">
+    <div className="min-h-screen bg-[#FBF8F3] text-[#13264F] font-report">
+      <header className="border-b border-[#E2D9CB] bg-[#13264F] text-white">
         <div className="px-4 lg:px-6 py-3 flex items-center gap-4">
           <button onClick={onVoltar} title="Voltar ao cliente" className="bg-white/10 hover:bg-white/20 p-2 rounded-lg border border-white/10">
-            <ArrowLeft className="w-5 h-5 text-[#C9A227]" />
+            <ArrowLeft className="w-5 h-5 text-[#D3AF37]" />
           </button>
           <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#C9A227] font-semibold">{simulacao ? 'Simulação avulsa · nada é gravado' : 'Apuração da Sistemática · em teste'}</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-[#D3AF37] font-semibold">{simulacao ? 'Simulação avulsa · nada é gravado' : 'Apuração da Sistemática · em teste'}</p>
             <h1 className="font-display text-2xl">{clienteNome}</h1>
           </div>
           <button onClick={() => setPainel({ tipo: 'guia' })}
-            className="ml-auto flex items-center gap-1.5 text-xs font-semibold text-[#C9A227] border border-[#C9A227]/50 hover:bg-white/10 px-3 py-1.5 rounded-lg">
+            className="ml-auto flex items-center gap-1.5 text-xs font-semibold text-[#D3AF37] border border-[#D3AF37]/50 hover:bg-white/10 px-3 py-1.5 rounded-lg">
             <HelpCircle className="w-4 h-4" />Como o app apura
           </button>
         </div>
@@ -321,16 +321,16 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
 
       <main className="px-4 lg:px-6 py-4 space-y-4">
         {/* regras do cliente */}
-        <section className="bg-white border border-[#E7E2D6] rounded-xl p-4 flex items-center gap-3">
-          <History className="w-4 h-4 text-[#9A7B12] shrink-0" />
+        <section className="bg-white border border-[#E2D9CB] rounded-xl p-4 flex items-center gap-3">
+          <History className="w-4 h-4 text-[#8C6F12] shrink-0" />
           <div className="text-sm">
             <p className="text-[11px] uppercase tracking-wider text-stone-500 font-semibold">{simulacao ? 'Regras usadas na simulação' : 'Regras deste cliente'}</p>
             {simulacao && (
               <details className="mt-1 mb-1">
-                <summary className="cursor-pointer text-sm border border-[#E7E2D6] rounded-lg px-3 py-1.5 bg-white inline-block">
+                <summary className="cursor-pointer text-sm border border-[#E2D9CB] rounded-lg px-3 py-1.5 bg-white inline-block">
                   {regrasDe.length ? `Regras de ${regrasDe.length} empresa(s): ${regrasDe.map(id => clientesSim.find(c => c.id === id)?.nome ?? id).join(', ')}` : 'Só as regras gerais (CFOP e CST) · clique para escolher empresas'}
                 </summary>
-                <div className="mt-2 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-1 bg-white border border-[#E7E2D6] rounded-lg p-3 max-h-64 overflow-y-auto">
+                <div className="mt-2 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-1 bg-white border border-[#E2D9CB] rounded-lg p-3 max-h-64 overflow-y-auto">
                   {[...clientesSim].sort((a, b) => a.nome.localeCompare(b.nome)).map(c => (
                     <label key={c.id} className="text-xs flex items-center gap-2">
                       <input type="checkbox" checked={regrasDe.includes(c.id)}
@@ -342,7 +342,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
               </details>
             )}
             {estadoRegras === 'carregando' && <p className="text-stone-500 flex items-center gap-1.5"><Loader2 className="w-3.5 h-3.5 animate-spin" />Carregando do banco…</p>}
-            {estadoRegras === 'sem-tabela' && <p className="text-[#9A7B12]">A tabela de regras ainda não foi criada no Supabase. A apuração funciona só com as regras gerais (CFOP e CST) e não dá para finalizar.</p>}
+            {estadoRegras === 'sem-tabela' && <p className="text-[#8C6F12]">A tabela de regras ainda não foi criada no Supabase. A apuração funciona só com as regras gerais (CFOP e CST) e não dá para finalizar.</p>}
             {estadoRegras === 'erro' && <p className="text-red-600">Não foi possível carregar as regras.</p>}
             {estadoRegras === 'ok' && simulacao && !regrasDe.length && <p className="text-stone-500">Sem histórico: o app decide pela Natureza (1102/1910) e pelo CST. Escolha um cliente acima para usar as regras dele.</p>}
             {estadoRegras === 'ok' && (simulacao && !regrasDe.length ? null : mem.meses.length
@@ -352,7 +352,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
         </section>
 
         {(erro || aviso || carregando) && (
-          <div className={`text-sm rounded-lg px-4 py-2.5 border ${erro ? 'bg-red-50 border-red-200 text-red-700' : 'bg-[#FBF7EA] border-[#E9DDB0] text-[#5E4B0C]'}`}>
+          <div className={`text-sm rounded-lg px-4 py-2.5 border ${erro ? 'bg-red-50 border-red-200 text-red-700' : 'bg-[#FAF5E8] border-[#EADCA8] text-[#5A470B]'}`}>
             {carregando || erro || aviso}
           </div>
         )}
@@ -360,8 +360,8 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
         {/* anexar planilha */}
         <div onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); abrirCrua(e.dataTransfer.files[0]); }}
           onClick={() => inputCrua.current?.click()}
-          className="border-2 border-dashed border-[#D9CFAF] rounded-xl bg-white hover:bg-[#FBF7EA] cursor-pointer px-6 py-5 flex items-center gap-4">
-          <Upload className="w-6 h-6 text-[#9A7B12]" />
+          className="border-2 border-dashed border-[#D6CBB8] rounded-xl bg-white hover:bg-[#FAF5E8] cursor-pointer px-6 py-5 flex items-center gap-4">
+          <Upload className="w-6 h-6 text-[#8C6F12]" />
           <div className="flex-1">
             <p className="font-semibold text-sm">{arquivo ? `${arquivo.nome} — trocar planilha` : 'Anexar a planilha crua do Questor'}</p>
             <p className="text-xs text-stone-500">Arraste ou clique. Se anexar uma apuração já feita pela analista, o app compara o resultado com o dela.</p>
@@ -370,7 +370,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
             <label onClick={e => e.stopPropagation()} className="text-xs text-stone-600 flex items-center gap-2">
               Mês da apuração
               <input value={mes} onChange={e => setMes(e.target.value)} placeholder="MM/AAAA"
-                className={`w-24 border rounded px-2 py-1 text-sm ${/^\d{2}\/\d{4}$/.test(mes) ? 'border-[#E7E2D6]' : 'border-red-300 bg-red-50'}`} />
+                className={`w-24 border rounded px-2 py-1 text-sm ${/^\d{2}\/\d{4}$/.test(mes) ? 'border-[#E2D9CB]' : 'border-red-300 bg-red-50'}`} />
             </label>
           )}
           <input ref={inputCrua} type="file" accept=".xlsx" hidden onChange={e => { abrirCrua(e.target.files?.[0]); e.target.value = ''; }} />
@@ -379,7 +379,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
         {pendente && (
           <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setPendente(null)}>
             <div className="bg-white rounded-xl max-w-lg w-full p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
-              <p className="text-[11px] uppercase tracking-wider text-[#9A7B12] font-semibold flex items-center gap-1.5"><AlertTriangle className="w-3.5 h-3.5" />Mudança na regra do produto</p>
+              <p className="text-[11px] uppercase tracking-wider text-[#8C6F12] font-semibold flex items-center gap-1.5"><AlertTriangle className="w-3.5 h-3.5" />Mudança na regra do produto</p>
               <p className="font-display text-xl mt-2">{pendente.it.descricao}</p>
               <p className="text-xs text-stone-500 mt-0.5">{pendente.it.razao} · cód. {pendente.it.produto} · NCM {pendente.it.ncm}</p>
               <div className="mt-4 text-sm space-y-1.5">
@@ -388,9 +388,9 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
                 <p className="pt-1">Agora ficará <b>{pendente.depois}</b>. Confirmando, ao finalizar esta apuração a nova regra passa a valer daqui para frente.</p>
               </div>
               <div className="flex justify-end gap-2 mt-6">
-                <button onClick={() => setPendente(null)} className="text-xs font-semibold px-4 py-2 rounded-lg border border-[#E7E2D6] hover:bg-stone-50">Cancelar</button>
+                <button onClick={() => setPendente(null)} className="text-xs font-semibold px-4 py-2 rounded-lg border border-[#E2D9CB] hover:bg-stone-50">Cancelar</button>
                 <button onClick={() => { aplicar(pendente.it, pendente.incluir, pendente.aliq, true); setPendente(null); }}
-                  className="text-xs font-semibold px-4 py-2 rounded-lg bg-[#17150F] text-white hover:bg-black">Confirmar mudança</button>
+                  className="text-xs font-semibold px-4 py-2 rounded-lg bg-[#13264F] text-white hover:bg-black">Confirmar mudança</button>
               </div>
             </div>
           </div>
@@ -426,7 +426,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
                   <span><span className="inline-block w-2.5 h-2.5 align-middle bg-[#217346] rounded-sm mr-1" />✓ verde = entra na apuração</span>
                   <span><span className="inline-block w-2.5 h-2.5 align-middle bg-[#EDEDED] border border-[#C8C8C8] rounded-sm mr-1" />linha cinza = fora da apuração</span>
                   <span><span className="inline-block w-2.5 h-2.5 align-middle bg-[#FFF2CC] rounded-sm mr-1" />colunas amarelas = cálculo da sistemática (T a AA)</span>
-                  <span><span className="inline-block w-2.5 h-2.5 align-middle bg-[#FBF7EA] border border-[#C9A227] rounded-sm mr-1" />alíquota em dourado = diferente de 20,5%</span>
+                  <span><span className="inline-block w-2.5 h-2.5 align-middle bg-[#FAF5E8] border border-[#D3AF37] rounded-sm mr-1" />alíquota em dourado = diferente de 20,5%</span>
                   <span>⚠ no selo = item para conferir · clique no selo para ver o passo a passo</span>
                 </p>
                 <div className="ml-auto flex items-center gap-2">
@@ -470,7 +470,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
                         <th className="border border-[#D4D4D4] font-normal px-1">Por quê</th>
                         {ana && <th className="border border-[#D4D4D4] font-normal px-1">Analista</th>}
                       </tr>
-                      <tr className="bg-[#FFFFFF] text-[#17150F]">
+                      <tr className="bg-[#FFFFFF] text-[#13264F]">
                         <th className="sticky left-0 z-20 bg-[#F3F3F3] border border-[#D4D4D4] text-[#666] font-normal">1</th>
                         <th className="border border-[#D4D4D4] bg-white px-0.5">{botaoFiltro('status', 'Na apuração')}</th>
                         {colunas.map(c => (
@@ -478,7 +478,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
                             <span className="inline-flex items-center gap-1">{c.titulo}{(!c.calc || c.letra === 'Z') && botaoFiltro(c.letra, c.titulo)}</span>
                           </th>
                         ))}
-                        {aba === 'revisar' && <th className="border border-[#D4D4D4] bg-[#FBF7EA] px-1.5 text-left font-bold">O que conferir</th>}
+                        {aba === 'revisar' && <th className="border border-[#D4D4D4] bg-[#FAF5E8] px-1.5 text-left font-bold">O que conferir</th>}
                         <th className="border border-[#D4D4D4] bg-white px-1.5 text-left font-bold whitespace-nowrap"><span className="inline-flex items-center gap-1">Por quê{botaoFiltro('porque', 'Por quê')}</span></th>
                         {ana && <th className="border border-[#D4D4D4] bg-white"></th>}
                       </tr>
@@ -507,7 +507,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
                                 <p className="text-[11px] text-stone-700 leading-snug"><Selo incluido={d.incluir} /> {destacar(motivoRevisao(it, d) ?? '')}</p>
                                 <div className="flex gap-1.5 mt-1">
                                   <button onClick={() => aplicar(it, d.incluir, d.aliq, true)} title={`Confirma: continua ${d.incluir ? 'incluído' : 'excluído'}`}
-                                    className="text-[10px] font-semibold px-2.5 py-0.5 rounded bg-[#17150F] text-white hover:bg-black">Manter</button>
+                                    className="text-[10px] font-semibold px-2.5 py-0.5 rounded bg-[#13264F] text-white hover:bg-black">Manter</button>
                                   <button onClick={() => alternar(it)} title={`Passa a ficar ${d.incluir ? 'excluído' : 'incluído'}`}
                                     className="text-[10px] font-semibold px-2.5 py-0.5 rounded border border-[#C8C8C8] bg-white text-stone-700 hover:border-stone-500">Trocar</button>
                                 </div>
@@ -557,7 +557,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
                   ...(ana ? [['divergencias', 'Diferente da analista', listas.divergencias.length]] : []),
                 ] as [Aba, string, number][]).map(([id, rot, n]) => (
                   <button key={id} onClick={() => { setAba(id); setLimite(150); }}
-                    className={`text-[12px] px-4 py-1.5 whitespace-nowrap border-x border-t flex items-center gap-1.5 ${aba === id ? 'bg-white text-[#9A7B12] font-bold border-[#D4D4D4] border-b-2 border-b-[#C9A227] -mb-px' : 'text-[#7A6110] border-transparent hover:bg-[#EFE8D2]'}`}>
+                    className={`text-[12px] px-4 py-1.5 whitespace-nowrap border-x border-t flex items-center gap-1.5 ${aba === id ? 'bg-white text-[#8C6F12] font-bold border-[#D4D4D4] border-b-2 border-b-[#D3AF37] -mb-px' : 'text-[#6F580E] border-transparent hover:bg-[#EFE6CC]'}`}>
                     <AlertTriangle className="w-3 h-3" />{rot}<span className="text-[10px] opacity-70 font-normal">{n}</span>
                   </button>
                 ))}
@@ -567,17 +567,17 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
             {/* rodapé de ações */}
             <section className="flex flex-wrap items-center justify-end gap-2">
               <button onClick={() => exportarExcel(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, itens, decisoes)}
-                className="flex items-center gap-1.5 border border-[#17150F] text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-stone-50">
+                className="flex items-center gap-1.5 border border-[#13264F] text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-stone-50">
                 <Download className="w-4 h-4" />Baixar Excel no layout da analista
               </button>
               {!simulacao && <button onClick={finalizar} disabled={gravando || estadoRegras !== 'ok'}
                 title={estadoRegras === 'ok' ? 'Grava as decisões deste mês nas regras do cliente' : 'As regras do banco não estão disponíveis'}
-                className="flex items-center gap-1.5 bg-[#17150F] text-white text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-black disabled:opacity-30">
+                className="flex items-center gap-1.5 bg-[#13264F] text-white text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-black disabled:opacity-30">
                 {gravando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}{arquivoFinal ? 'Finalizar de novo' : 'Finalizar apuração'}
               </button>}
               {!simulacao && onContinuar && arquivoFinal && (
                 <button onClick={() => onContinuar(arquivoFinal)} title="Abre a Nova Apuração com esta planilha já anexada"
-                  className="flex items-center gap-1.5 bg-[#C9A227] text-[#17150F] text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-[#B8921C]">
+                  className="flex items-center gap-1.5 bg-[#D3AF37] text-[#13264F] text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-[#BF9D2E]">
                   Continuar para o relatório (trigo, ranking, salvar) <ArrowRight className="w-4 h-4" />
                 </button>
               )}
@@ -603,7 +603,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
       {painel && (
         <div className="fixed inset-0 z-40 bg-black/30" onClick={() => setPainel(null)}>
           <aside className="absolute right-0 top-0 h-full w-full max-w-[460px] bg-white shadow-2xl overflow-y-auto" onClick={e => e.stopPropagation()}>
-            <div className="sticky top-0 bg-[#17150F] text-white px-5 py-4 flex items-center justify-between">
+            <div className="sticky top-0 bg-[#13264F] text-white px-5 py-4 flex items-center justify-between">
               <p className="font-display text-lg">{painel.tipo === 'guia' ? 'Como o app apura' : 'Passo a passo deste item'}</p>
               <button onClick={() => setPainel(null)} className="text-white/60 hover:text-white"><X className="w-5 h-5" /></button>
             </div>
@@ -622,7 +622,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
 // ─── destaque visual de incluído / excluído ──────────────────────────────────
 function Selo({ incluido }: { incluido: boolean }) {
   return (
-    <span className="inline-flex items-center gap-1 bg-[#F1F0EC] border border-[#E2DFD6] rounded px-1.5 py-px mr-1 align-middle text-[9.5px] font-bold tracking-wide text-[#17150F] whitespace-nowrap">
+    <span className="inline-flex items-center gap-1 bg-[#F1F0EC] border border-[#E2DFD6] rounded px-1.5 py-px mr-1 align-middle text-[9.5px] font-bold tracking-wide text-[#13264F] whitespace-nowrap">
       <span className={`w-1.5 h-1.5 rounded-full ${incluido ? 'bg-[#217346]' : 'bg-[#B42318]'}`} />HOJE: {incluido ? 'INCLUÍDO' : 'EXCLUÍDO'}
     </span>
   );
@@ -678,7 +678,7 @@ function PopoverFiltro({ titulo, x, y, valores, selecionados, onAplicar, onFecha
 function Passo({ n, titulo, children }: { n: number; titulo: string; children: React.ReactNode }) {
   return (
     <div className="flex gap-3 pb-4">
-      <span className="w-6 h-6 shrink-0 rounded-full bg-[#F4EDD3] text-[#7A6110] text-xs font-bold flex items-center justify-center">{n}</span>
+      <span className="w-6 h-6 shrink-0 rounded-full bg-[#F3EAD0] text-[#6F580E] text-xs font-bold flex items-center justify-center">{n}</span>
       <div className="flex-1"><p className="font-semibold">{titulo}</p><div className="text-stone-600 mt-0.5">{children}</div></div>
     </div>
   );
@@ -693,7 +693,7 @@ function PassoItem({ it, d, historico, temAjuste }: { it: Item; d: Decisao; hist
       <p className={`mt-3 inline-block text-xs font-bold px-2 py-1 rounded ${d.incluir ? 'bg-[#E8F3EC] text-[#217346]' : 'bg-stone-100 text-stone-500'}`}>
         {d.incluir ? `Entra na apuração · ICMS antecipado ${brl(antecipado(it, d))}` : 'Fora da apuração'}
       </p>
-      {d.conflito && <p className="mt-2 text-xs text-[#7A6110] bg-[#FBF7EA] border border-[#E9DDB0] rounded px-2 py-1.5">Está em "A revisar": confira a decisão abaixo antes de finalizar.</p>}
+      {d.conflito && <p className="mt-2 text-xs text-[#6F580E] bg-[#FAF5E8] border border-[#EADCA8] rounded px-2 py-1.5">Está em "A revisar": confira a decisão abaixo antes de finalizar.</p>}
       <div className="mt-5">
         <Passo n={1} titulo={`Natureza (CFOP) ${it.cfop}`}>
           {cfopApurado(it) ? `É compra para comercialização ou bonificação (${CFOPS_APURADOS.join(' ou ')}), então o item é analisado.`
@@ -741,7 +741,7 @@ function PassoItem({ it, d, historico, temAjuste }: { it: Item; d: Decisao; hist
 
 // ─── guia geral da lógica ────────────────────────────────────────────────────
 function Titulo({ children }: { children: React.ReactNode }) {
-  return <p className="font-semibold text-[#17150F] mt-5 mb-1">{children}</p>;
+  return <p className="font-semibold text-[#13264F] mt-5 mb-1">{children}</p>;
 }
 function GuiaApuracao() {
   return (
@@ -777,8 +777,8 @@ function GuiaApuracao() {
 
 function Kpi({ rotulo, valor, sub, destaque, alerta }: { rotulo: string; valor: string; sub?: string; destaque?: boolean; alerta?: boolean }) {
   return (
-    <div className={`rounded-xl p-4 border ${destaque ? 'bg-[#17150F] text-white border-[#17150F]' : alerta ? 'bg-[#FBF7EA] border-[#E9DDB0]' : 'bg-white border-[#E7E2D6]'}`}>
-      <p className={`text-[10px] uppercase tracking-wider font-semibold ${destaque ? 'text-[#C9A227]' : 'text-stone-500'}`}>{rotulo}</p>
+    <div className={`rounded-xl p-4 border ${destaque ? 'bg-[#13264F] text-white border-[#13264F]' : alerta ? 'bg-[#FAF5E8] border-[#EADCA8]' : 'bg-white border-[#E2D9CB]'}`}>
+      <p className={`text-[10px] uppercase tracking-wider font-semibold ${destaque ? 'text-[#D3AF37]' : 'text-stone-500'}`}>{rotulo}</p>
       <p className="font-display text-2xl mt-1 tabular-nums">{valor}</p>
       {sub && <p className={`text-[11px] mt-0.5 ${destaque ? 'text-white/60' : 'text-stone-500'}`}>{sub}</p>}
     </div>

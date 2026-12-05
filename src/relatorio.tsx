@@ -55,15 +55,15 @@ const round = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 // ─── PADRÃO VISUAL · CONTADOR DE PADARIAS ────────────────────────────────────
 // Paleta: papel off-white, tinta quase-preta, dourado de destaque, bloco escuro.
 // Tipografia: Newsreader (serif, títulos/números) + IBM Plex Sans (corpo/tabelas).
-const INK = '#17150F';
-const GOLD = '#9A7B12';
-const GOLD_LIGHT = '#E7C453';
+const INK = '#13264F';
+const GOLD = '#8C6F12';
+const GOLD_LIGHT = '#E0C25E';
 const POSITIVE = '#3F6B4A';
 const NEGATIVE = '#A33B3B';
 
-const thCls = 'py-3 pr-3 text-left text-[10px] uppercase tracking-wider text-[#78736A] font-medium';
-const thClsRight = 'py-3 pl-3 text-right text-[10px] uppercase tracking-wider text-[#78736A] font-medium';
-const rowCls = (idx: number) => `border-b border-[#EFEBE3] ${idx % 2 === 0 ? 'bg-[#F7F5EF]' : 'bg-transparent'}`;
+const thCls = 'py-3 pr-3 text-left text-[10px] uppercase tracking-wider text-[#646C7D] font-medium';
+const thClsRight = 'py-3 pl-3 text-right text-[10px] uppercase tracking-wider text-[#646C7D] font-medium';
+const rowCls = (idx: number) => `border-b border-[#EFE8DC] ${idx % 2 === 0 ? 'bg-[#F8F5F0]' : 'bg-transparent'}`;
 
 // ─── RELATÓRIO ICMS (idêntico ao PrintableReport de App.tsx) ─────────────────
 interface IcmsReportProps {
@@ -99,41 +99,41 @@ export function PrintableIcmsReport({ data, summaryTable, fileName, mes, wheatPr
     : 0;
 
   return (
-    <div className="bg-[#EDEAE2] py-12 print:p-0 print:bg-white text-[#17150F] font-report">
+    <div className="bg-[#EAE3D8] py-12 print:p-0 print:bg-white text-[#13264F] font-report">
       <div className="max-w-[210mm] mx-auto space-y-12 print:space-y-0 shadow-2xl print:shadow-none">
 
         {/* Página 1: Capa */}
-        <div className="min-h-[297mm] bg-[#17150F] text-[#FCFBF8] flex flex-col justify-between p-16 break-after-page">
+        <div className="min-h-[297mm] bg-[#13264F] text-[#FBF8F3] flex flex-col justify-between p-16 break-after-page">
           <div className="flex items-start justify-between">
-            <img src="/logo-white.png" alt="Contador de Padarias" className="h-10 w-auto" />
-            <p className="text-[10px] tracking-[0.3em] uppercase text-[#CFC9BE]">Relatório Estratégico Tributário</p>
+            <img src="/marca-branca.png" alt="Contador de Padarias" className="h-10 w-auto" />
+            <p className="text-[10px] tracking-[0.3em] uppercase text-[#D6CBB8]">Relatório Estratégico Tributário</p>
           </div>
           <div className="space-y-4 max-w-2xl">
             <h1 className="font-display text-[56px] leading-[1.05]">Impacto</h1>
             <h1 className="font-display text-[56px] leading-[1.05]">Tributário</h1>
-            <p className="font-display italic text-xl text-[#E7C453] mt-6 pb-4 border-b border-white/15 inline-block max-w-lg leading-snug">
+            <p className="font-display italic text-xl text-[#E0C25E] mt-6 pb-4 border-b border-white/15 inline-block max-w-lg leading-snug">
               nas Compras de Fornecedores do Simples Nacional
             </p>
           </div>
           <div className="text-right">
-            <p className="text-lg font-medium text-[#CFC9BE]">
-              Análise estratégica para empresa <span className="text-[#FCFBF8] font-semibold">{companyName}</span>
+            <p className="text-lg font-medium text-[#D6CBB8]">
+              Análise estratégica para empresa <span className="text-[#FBF8F3] font-semibold">{companyName}</span>
             </p>
-            {cnpj && <p className="text-sm font-medium text-[#CFC9BE] mt-1">CNPJ {cnpj}</p>}
-            {mes && <p className="text-base font-medium text-[#E7C453] mt-1">{mes}</p>}
+            {cnpj && <p className="text-sm font-medium text-[#D6CBB8] mt-1">CNPJ {cnpj}</p>}
+            {mes && <p className="text-base font-medium text-[#E0C25E] mt-1">{mes}</p>}
           </div>
         </div>
 
         {/* Página 2: Introdução */}
-        <div className="min-h-[297mm] bg-[#FCFBF8] p-16 flex flex-col justify-center break-after-page">
-          <p className="font-display italic text-2xl text-[#5E594F] mb-10">Prezado(a) cliente,</p>
-          <div className="space-y-7 text-[15px] leading-[1.8] text-[#5E594F] max-w-2xl">
+        <div className="min-h-[297mm] bg-[#FBF8F3] p-16 flex flex-col justify-center break-after-page">
+          <p className="font-display italic text-2xl text-[#4A556B] mb-10">Prezado(a) cliente,</p>
+          <div className="space-y-7 text-[15px] leading-[1.8] text-[#4A556B] max-w-2xl">
             <p>
               Gostaríamos de compartilhar algumas informações importantes relacionadas aos fornecedores que você está adquirindo insumos ou mercadorias para revenda, os quais são optantes pelo regime tributário do Simples Nacional.
             </p>
             <p>
               Conforme mencionado anteriormente, quando sua empresa adquire produtos tributados de ICMS de fornecedores do Simples Nacional no estado de Pernambuco, a carga tributária média do ICMS aumenta de{' '}
-              <span className="font-semibold text-[#17150F]">5,5% para 25,5%</span>, devido à sistemática de panificação à qual sua empresa é optante.
+              <span className="font-semibold text-[#13264F]">5,5% para 25,5%</span>, devido à sistemática de panificação à qual sua empresa é optante.
             </p>
             <p>
               Com base nessa informação, preparamos uma planilha contendo a lista dos fornecedores do Simples Nacional e os respectivos produtos tributados de ICMS que você está adquirindo. É importante ressaltar que o objetivo dessa lista é proporcionar uma maior transparência e auxiliá-lo(a) na análise das condições comerciais oferecidas pelos fornecedores.
@@ -145,11 +145,11 @@ export function PrintableIcmsReport({ data, summaryTable, fileName, mes, wheatPr
         {ranking && <PaginaRankingIcms ranking={ranking} nomeEmpresa={companyName} cnpj={cnpj} mes={mes} quebra />}
 
         {/* Página 3+: Tabela */}
-        <div className="min-h-[297mm] bg-[#FCFBF8] p-14 break-after-page">
-          <h2 className="font-display text-2xl text-[#17150F] mb-6">Fornecedores do Simples Nacional</h2>
+        <div className="min-h-[297mm] bg-[#FBF8F3] p-14 break-after-page">
+          <h2 className="font-display text-2xl text-[#13264F] mb-6">Fornecedores do Simples Nacional</h2>
           <table className="w-full border-collapse text-[11px]">
             <thead>
-              <tr className="border-b border-[#17150F]">
+              <tr className="border-b border-[#13264F]">
                 <th className={thCls}>Nome do Fornec do Simples Nacional</th>
                 <th className={thCls}>Nome do Produto</th>
                 <th className={thClsRight}>Valor Total Prod Período</th>
@@ -161,19 +161,19 @@ export function PrintableIcmsReport({ data, summaryTable, fileName, mes, wheatPr
             <tbody>
               {data.map((item, idx) => (
                 <tr key={idx} className={rowCls(idx)}>
-                  <td className="py-3 pr-3 font-medium text-[#17150F]">{item.name}</td>
-                  <td className="py-3 pr-3 text-[#5E594F]">{item.productName}</td>
-                  <td className="py-3 pr-3 text-right tabular-nums text-[#5E594F]">{fmtBRL(item.productTotal)}</td>
-                  <td className="py-3 pr-3 text-right tabular-nums font-medium text-[#17150F]">{fmtBRL(item.originalValue)}</td>
-                  <td className="py-3 pr-3 text-right tabular-nums font-medium text-[#9A7B12]">{fmtBRL(item.newValue)}</td>
-                  <td className="py-3 pl-3 text-right tabular-nums font-semibold text-[#17150F]">{fmtBRL(item.economy)}</td>
+                  <td className="py-3 pr-3 font-medium text-[#13264F]">{item.name}</td>
+                  <td className="py-3 pr-3 text-[#4A556B]">{item.productName}</td>
+                  <td className="py-3 pr-3 text-right tabular-nums text-[#4A556B]">{fmtBRL(item.productTotal)}</td>
+                  <td className="py-3 pr-3 text-right tabular-nums font-medium text-[#13264F]">{fmtBRL(item.originalValue)}</td>
+                  <td className="py-3 pr-3 text-right tabular-nums font-medium text-[#8C6F12]">{fmtBRL(item.newValue)}</td>
+                  <td className="py-3 pl-3 text-right tabular-nums font-semibold text-[#13264F]">{fmtBRL(item.economy)}</td>
                 </tr>
               ))}
-              <tr className="border-t-2 border-[#17150F] font-semibold text-[12px]">
-                <td colSpan={2} className="py-4 pr-3 text-right uppercase tracking-wide text-[10px] text-[#5E594F]">Total</td>
+              <tr className="border-t-2 border-[#13264F] font-semibold text-[12px]">
+                <td colSpan={2} className="py-4 pr-3 text-right uppercase tracking-wide text-[10px] text-[#4A556B]">Total</td>
                 <td className="py-4 pr-3 text-right tabular-nums">{fmtBRL(data.reduce((a, b) => a + b.productTotal, 0))}</td>
                 <td className="py-4 pr-3 text-right tabular-nums">{fmtBRL(data.reduce((a, b) => a + b.originalValue, 0))}</td>
-                <td className="py-4 pr-3 text-right tabular-nums text-[#9A7B12]">{fmtBRL(data.reduce((a, b) => a + b.newValue, 0))}</td>
+                <td className="py-4 pr-3 text-right tabular-nums text-[#8C6F12]">{fmtBRL(data.reduce((a, b) => a + b.newValue, 0))}</td>
                 <td className="py-4 pl-3 text-right tabular-nums">{fmtBRL(data.reduce((a, b) => a + b.economy, 0))}</td>
               </tr>
             </tbody>
@@ -181,30 +181,30 @@ export function PrintableIcmsReport({ data, summaryTable, fileName, mes, wheatPr
         </div>
 
         {/* Página: Conclusão */}
-        <div className="min-h-[297mm] bg-[#FCFBF8] px-16 py-14 flex flex-col justify-center break-after-page">
-          <div className="space-y-6 text-[15px] leading-[1.8] text-[#5E594F] max-w-2xl">
+        <div className="min-h-[297mm] bg-[#FBF8F3] px-16 py-14 flex flex-col justify-center break-after-page">
+          <div className="space-y-6 text-[15px] leading-[1.8] text-[#4A556B] max-w-2xl">
             <p>
               Ao adquirir produtos tributados de ICMS de fornecedores enquadrados no Simples Nacional (conforme tabela), o valor total de ICMS gerado foi de{' '}
-              <span className="font-semibold text-[#17150F]">{fmtBRL(totalSimples)}</span>.
+              <span className="font-semibold text-[#13264F]">{fmtBRL(totalSimples)}</span>.
             </p>
             <p>
               No entanto, se tivéssemos adquirido os mesmos produtos de fornecedores do Regime Normal de apuração, o ICMS seria de apenas{' '}
-              <span className="font-semibold text-[#17150F]">{fmtBRL(totalProjected)}</span>.
+              <span className="font-semibold text-[#13264F]">{fmtBRL(totalProjected)}</span>.
             </p>
             <p className="font-display italic text-[28px] leading-snug" style={{ color: NEGATIVE }}>
               Isso destaca uma diferença notável de {fmtBRL(totalDiff)}.
             </p>
             <p>
               Considerando o cenário global da empresa, o valor total pago de ICMS (Normal + Simples Nacional) foi de{' '}
-              <span className="font-semibold text-[#17150F]">{fmtBRL(totalPagoReal)}</span>, enquanto o valor ideal projetado seria de{' '}
-              <span className="font-semibold text-[#17150F]">{fmtBRL(totalProjetadoIdeal)}</span>.
+              <span className="font-semibold text-[#13264F]">{fmtBRL(totalPagoReal)}</span>, enquanto o valor ideal projetado seria de{' '}
+              <span className="font-semibold text-[#13264F]">{fmtBRL(totalProjetadoIdeal)}</span>.
             </p>
 
             {wheatPrintData?.isConfirmed && (
-              <p className="border-l-2 border-[#C9A227] pl-6 py-1 text-[#5E594F] break-inside-avoid">
+              <p className="border-l-2 border-[#D3AF37] pl-6 py-1 text-[#4A556B] break-inside-avoid">
                 A título de Validação Técnica da Sistemática de Panificação, registramos um montante total de compras para comercialização de{' '}
-                <span className="font-semibold whitespace-nowrap text-[#17150F]">{fmtBRL(wheatPrintData.questorTotal || 0)}</span>, no qual identificamos{' '}
-                <span className="font-semibold whitespace-nowrap text-[#17150F]">{fmtBRL(wheatPrintData.selectedTotal)}</span> em aquisições validadas pelo analista como insumos de panificação (trigo/pré-misturas), alcançando o índice de{' '}
+                <span className="font-semibold whitespace-nowrap text-[#13264F]">{fmtBRL(wheatPrintData.questorTotal || 0)}</span>, no qual identificamos{' '}
+                <span className="font-semibold whitespace-nowrap text-[#13264F]">{fmtBRL(wheatPrintData.selectedTotal)}</span> em aquisições validadas pelo analista como insumos de panificação (trigo/pré-misturas), alcançando o índice de{' '}
                 <span className="font-display italic font-semibold ml-2" style={{ color: GOLD, fontSize: '1.4em' }}>
                   {wheatPrintData.percentage ? wheatPrintData.percentage.toFixed(2).replace('.', ',') : '0,00'}%
                 </span>{' '}
@@ -224,8 +224,8 @@ export function PrintableIcmsReport({ data, summaryTable, fileName, mes, wheatPr
         </div>
 
         {/* Página: Encerramento */}
-        <div className="min-h-[297mm] bg-[#FCFBF8] p-16 flex flex-col justify-center">
-          <div className="space-y-8 text-[15px] leading-[1.8] text-[#5E594F] max-w-2xl">
+        <div className="min-h-[297mm] bg-[#FBF8F3] p-16 flex flex-col justify-center">
+          <div className="space-y-8 text-[15px] leading-[1.8] text-[#4A556B] max-w-2xl">
             <p>
               Caso necessite de suporte adicional para entender os aspectos tributários e as possibilidades de negociação, estamos à disposição para fornecer orientações personalizadas e auxiliá-lo(a) na busca por soluções que otimizem sua gestão financeira.
             </p>
@@ -233,8 +233,8 @@ export function PrintableIcmsReport({ data, summaryTable, fileName, mes, wheatPr
               Agradecemos pela confiança em nossos serviços e estamos comprometidos em ajudá-lo(a) a alcançar a eficiência tributária e a lucratividade sustentável em seu negócio.
             </p>
             <div className="pt-16 break-inside-avoid flex items-center gap-4">
-              <img src="/logo-black.png" alt="Contador de Padarias" className="h-7 w-auto" />
-              <p className="font-display italic text-lg text-[#17150F]">Atenciosamente,</p>
+              <img src="/marca-azul.png" alt="Contador de Padarias" className="h-7 w-auto" />
+              <p className="font-display italic text-lg text-[#13264F]">Atenciosamente,</p>
             </div>
           </div>
         </div>
@@ -268,37 +268,37 @@ export function PrintableTrigoReport({ nomeEmpresa, cnpj, mesReferencia, wheatPr
     : Math.max(0, round(questorTotal * 0.07 - wheatPrintData.selectedTotal));
 
   return (
-    <div className="print:block p-14 bg-[#FCFBF8] min-h-screen text-[#17150F] font-report">
+    <div className="print:block p-14 bg-[#FBF8F3] min-h-screen text-[#13264F] font-report">
       <div className="max-w-[210mm] mx-auto">
 
-        <div className="flex items-center justify-between border-b border-[#17150F] pb-6 mb-10">
+        <div className="flex items-center justify-between border-b border-[#13264F] pb-6 mb-10">
           <div>
-            <h1 className="font-display text-[30px] text-[#17150F] leading-tight">
-              Validação Técnica <span className="text-[#A29C92]">–</span>{' '}
+            <h1 className="font-display text-[30px] text-[#13264F] leading-tight">
+              Validação Técnica <span className="text-[#959BA8]">–</span>{' '}
               <span className="italic" style={{ color: GOLD }}>Sistemática de Panificação</span>
             </h1>
-            <p className="text-[14px] text-[#5E594F] font-medium mt-1">Relatório de auditoria e verificação da regra dos 7%</p>
+            <p className="text-[14px] text-[#4A556B] font-medium mt-1">Relatório de auditoria e verificação da regra dos 7%</p>
             {nomeEmpresa && (
-              <p className="text-[15px] font-semibold text-[#17150F] mt-3">
+              <p className="text-[15px] font-semibold text-[#13264F] mt-3">
                 {nomeEmpresa}
-                {cnpj && <span className="text-[13px] font-normal text-[#78736A] ml-2">CNPJ {cnpj}</span>}
+                {cnpj && <span className="text-[13px] font-normal text-[#646C7D] ml-2">CNPJ {cnpj}</span>}
               </p>
             )}
-            {mesReferencia && <p className="text-[12px] text-[#78736A] mt-0.5">Período de referência: {mesReferencia}</p>}
+            {mesReferencia && <p className="text-[12px] text-[#646C7D] mt-0.5">Período de referência: {mesReferencia}</p>}
           </div>
-          <img src="/logo-black.png" alt="Contador de Padarias" className="h-8 w-auto shrink-0" />
+          <img src="/marca-azul.png" alt="Contador de Padarias" className="h-8 w-auto shrink-0" />
         </div>
 
-        <div className="grid grid-cols-2 gap-10 mb-12 pb-10 border-b border-[#E5E0D6]">
+        <div className="grid grid-cols-2 gap-10 mb-12 pb-10 border-b border-[#E2D9CB]">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#78736A] font-medium mb-2">Total Validado</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-[#646C7D] font-medium mb-2">Total Validado</p>
             <p className="font-display text-[38px] leading-none tabular-nums" style={{ color: GOLD }}>
               {fmtBRL(wheatPrintData.selectedTotal)}
             </p>
           </div>
           <div className="text-right">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#78736A] font-medium mb-2">Total Compras Comercialização</p>
-            <p className="font-display text-[38px] text-[#17150F] leading-none tabular-nums">
+            <p className="text-[10px] uppercase tracking-[0.2em] text-[#646C7D] font-medium mb-2">Total Compras Comercialização</p>
+            <p className="font-display text-[38px] text-[#13264F] leading-none tabular-nums">
               {wheatPrintData.questorTotal ? fmtBRL(wheatPrintData.questorTotal) : 'Não informado'}
             </p>
           </div>
@@ -306,18 +306,18 @@ export function PrintableTrigoReport({ nomeEmpresa, cnpj, mesReferencia, wheatPr
 
         <div className="flex items-start justify-between gap-10 mb-8">
           <div>
-            <p className="text-lg font-medium text-[#17150F] mb-2">% Trigo Apurado no Mês:</p>
+            <p className="text-lg font-medium text-[#13264F] mb-2">% Trigo Apurado no Mês:</p>
             <p className="font-display font-semibold text-[42px] leading-none tabular-nums" style={{ color: wheatPrintData.isOk ? POSITIVE : NEGATIVE }}>
               {wheatPrintData.percentage ? `${wheatPrintData.percentage.toFixed(2).replace('.', ',')}%` : '0,00%'}
             </p>
           </div>
           <div className="text-right shrink-0">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#78736A] font-medium mb-2">Meta de Referência</p>
-            <p className="font-display text-[28px] text-[#17150F] leading-none tabular-nums">7,00%</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-[#646C7D] font-medium mb-2">Meta de Referência</p>
+            <p className="font-display text-[28px] text-[#13264F] leading-none tabular-nums">7,00%</p>
           </div>
         </div>
 
-        <p className="text-[12px] text-[#5E594F] leading-relaxed mb-14">
+        <p className="text-[12px] text-[#4A556B] leading-relaxed mb-14">
           {wheatPrintData.isOk
             ? 'Resultado parcial do mês. O enquadramento definitivo na sistemática de panificação é apurado ao final do semestre.'
             : <>
@@ -330,12 +330,12 @@ export function PrintableTrigoReport({ nomeEmpresa, cnpj, mesReferencia, wheatPr
               </>}
         </p>
 
-        <h3 className="text-[11px] uppercase tracking-[0.2em] text-[#78736A] font-medium mb-4 pb-3 border-b border-[#17150F]">
+        <h3 className="text-[11px] uppercase tracking-[0.2em] text-[#646C7D] font-medium mb-4 pb-3 border-b border-[#13264F]">
           Itens Classificados como Panificação (Marcados com ✓)
         </h3>
         <table className="w-full text-left text-[12px] border-collapse">
           <thead>
-            <tr className="border-b border-[#17150F]">
+            <tr className="border-b border-[#13264F]">
               <th className={thCls}>Descrição do Produto (NCM 1101/1901)</th>
               <th className={thCls}>Fornecedor</th>
               <th className={thClsRight}>Valor Total</th>
@@ -344,17 +344,17 @@ export function PrintableTrigoReport({ nomeEmpresa, cnpj, mesReferencia, wheatPr
           <tbody>
             {wheatPrintData.selectedItems.map((item, i) => (
               <tr key={i} className={rowCls(i)}>
-                <td className="py-3 pr-3 font-medium text-[#17150F]">
+                <td className="py-3 pr-3 font-medium text-[#13264F]">
                   {item.description}
-                  {item.ncm && <span className="font-normal text-[#A29C92] text-[11px] ml-2">NCM: {item.ncm}</span>}
+                  {item.ncm && <span className="font-normal text-[#959BA8] text-[11px] ml-2">NCM: {item.ncm}</span>}
                 </td>
-                <td className="py-3 pr-3 text-[#5E594F]">{item.supplier}</td>
-                <td className="py-3 pl-3 text-right tabular-nums font-medium text-[#17150F]">{fmtBRL(item.value)}</td>
+                <td className="py-3 pr-3 text-[#4A556B]">{item.supplier}</td>
+                <td className="py-3 pl-3 text-right tabular-nums font-medium text-[#13264F]">{fmtBRL(item.value)}</td>
               </tr>
             ))}
             {wheatPrintData.selectedItems.length === 0 && (
               <tr>
-                <td colSpan={3} className="py-10 text-center text-[#A29C92] font-medium">Nenhum item marcado pelo analista.</td>
+                <td colSpan={3} className="py-10 text-center text-[#959BA8] font-medium">Nenhum item marcado pelo analista.</td>
               </tr>
             )}
           </tbody>
@@ -471,67 +471,67 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
   }, []);
 
   const contentIcms = (
-    <div className="bg-[#EDEAE2] py-12 print:p-0 print:bg-white text-[#17150F] font-report">
+    <div className="bg-[#EAE3D8] py-12 print:p-0 print:bg-white text-[#13264F] font-report">
       <div className="max-w-[210mm] mx-auto space-y-12 print:space-y-0 shadow-2xl print:shadow-none">
 
         {/* Capa */}
-        <div className="min-h-[297mm] bg-[#17150F] text-[#FCFBF8] flex flex-col justify-between p-16 break-after-page">
+        <div className="min-h-[297mm] bg-[#13264F] text-[#FBF8F3] flex flex-col justify-between p-16 break-after-page">
           <div className="flex items-start justify-between">
-            <img src="/logo-white.png" alt="Contador de Padarias" className="h-10 w-auto" />
-            <p className="text-[10px] tracking-[0.3em] uppercase text-[#CFC9BE]">Relatório Estratégico Tributário Consolidado</p>
+            <img src="/marca-branca.png" alt="Contador de Padarias" className="h-10 w-auto" />
+            <p className="text-[10px] tracking-[0.3em] uppercase text-[#D6CBB8]">Relatório Estratégico Tributário Consolidado</p>
           </div>
           <div className="space-y-3 max-w-2xl">
             <h1 className="font-display text-[46px] leading-[1.08]">Impacto</h1>
             <h1 className="font-display text-[46px] leading-[1.08]">Tributário</h1>
             <h1 className="font-display italic text-[46px] leading-[1.08]" style={{ color: GOLD_LIGHT }}>Consolidado</h1>
-            <p className="font-display italic text-xl text-[#E7C453] mt-6 pb-4 border-b border-white/15 inline-block max-w-lg leading-snug">
+            <p className="font-display italic text-xl text-[#E0C25E] mt-6 pb-4 border-b border-white/15 inline-block max-w-lg leading-snug">
               nas Compras de Fornecedores do Simples Nacional
             </p>
-            <p className="text-base text-[#CFC9BE] font-medium mt-2">Período: {periodo}</p>
+            <p className="text-base text-[#D6CBB8] font-medium mt-2">Período: {periodo}</p>
           </div>
           <div className="text-right">
-            <p className="text-lg font-medium text-[#CFC9BE]">
-              Análise estratégica para empresa <span className="text-[#FCFBF8] font-semibold">{empresa}</span>
+            <p className="text-lg font-medium text-[#D6CBB8]">
+              Análise estratégica para empresa <span className="text-[#FBF8F3] font-semibold">{empresa}</span>
             </p>
-            {cnpjEmpresa && <p className="text-sm font-medium text-[#CFC9BE] mt-1">CNPJ {cnpjEmpresa}</p>}
+            {cnpjEmpresa && <p className="text-sm font-medium text-[#D6CBB8] mt-1">CNPJ {cnpjEmpresa}</p>}
           </div>
         </div>
 
         {/* Introdução */}
-        <div className="min-h-[297mm] bg-[#FCFBF8] p-16 flex flex-col justify-center break-after-page">
-          <p className="font-display italic text-2xl text-[#5E594F] mb-10">Prezado(a) cliente,</p>
-          <div className="space-y-7 text-[15px] leading-[1.8] text-[#5E594F] max-w-2xl">
+        <div className="min-h-[297mm] bg-[#FBF8F3] p-16 flex flex-col justify-center break-after-page">
+          <p className="font-display italic text-2xl text-[#4A556B] mb-10">Prezado(a) cliente,</p>
+          <div className="space-y-7 text-[15px] leading-[1.8] text-[#4A556B] max-w-2xl">
             <p>
-              Apresentamos o relatório consolidado referente ao período de <span className="font-semibold text-[#17150F]">{periodo}</span>, contemplando {sorted.length} {sorted.length === 1 ? 'mês' : 'meses'} de apuração.
+              Apresentamos o relatório consolidado referente ao período de <span className="font-semibold text-[#13264F]">{periodo}</span>, contemplando {sorted.length} {sorted.length === 1 ? 'mês' : 'meses'} de apuração.
             </p>
             <p>
               Quando sua empresa adquire produtos tributados de ICMS de fornecedores do Simples Nacional no estado de Pernambuco, a carga tributária média do ICMS aumenta de{' '}
-              <span className="font-semibold text-[#17150F]">5,5% para 25,5%</span>, devido à sistemática de panificação à qual sua empresa é optante.
+              <span className="font-semibold text-[#13264F]">5,5% para 25,5%</span>, devido à sistemática de panificação à qual sua empresa é optante.
             </p>
             <p>
               No período analisado, o total de ICMS gerado pelas compras do Simples Nacional foi de{' '}
-              <span className="font-semibold text-[#17150F]">{fmtBRL(totalSimples)}</span>, enquanto o valor projetado caso fossem fornecedores do Regime Normal seria de apenas{' '}
-              <span className="font-semibold text-[#17150F]">{fmtBRL(totalProjetado)}</span>.
+              <span className="font-semibold text-[#13264F]">{fmtBRL(totalSimples)}</span>, enquanto o valor projetado caso fossem fornecedores do Regime Normal seria de apenas{' '}
+              <span className="font-semibold text-[#13264F]">{fmtBRL(totalProjetado)}</span>.
             </p>
-            <div className="bg-[#17150F] p-8 max-w-md">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#CFC9BE] mb-2">Economia potencial total</p>
+            <div className="bg-[#13264F] p-8 max-w-md">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#D6CBB8] mb-2">Economia potencial total</p>
               <p className="font-display italic text-[32px] leading-none" style={{ color: GOLD_LIGHT }}>{fmtBRL(totalDiff)}</p>
-              <p className="text-[13px] text-[#CFC9BE] mt-3">{sorted.length} meses analisados</p>
+              <p className="text-[13px] text-[#D6CBB8] mt-3">{sorted.length} meses analisados</p>
             </div>
           </div>
         </div>
 
         {/* Resumo por mês */}
-        <div className="min-h-[297mm] bg-[#FCFBF8] p-14 break-after-page">
-          <h2 className="font-display text-2xl text-[#17150F] mb-6">Resumo por Mês</h2>
+        <div className="min-h-[297mm] bg-[#FBF8F3] p-14 break-after-page">
+          <h2 className="font-display text-2xl text-[#13264F] mb-6">Resumo por Mês</h2>
           <table className="w-full border-collapse text-[12px]">
             <thead>
-              <tr className="border-b border-[#17150F]">
+              <tr className="border-b border-[#13264F]">
                 <th className={thCls}>Mês</th>
                 <th className={thClsRight}>ICMS Pago (Simples)</th>
                 <th className={thClsRight}>ICMS Projetado</th>
                 <th className={thClsRight}>Teria Economizado</th>
-                <th className="py-3 pl-3 text-center text-[10px] uppercase tracking-wider text-[#78736A] font-medium">% Trigo</th>
+                <th className="py-3 pl-3 text-center text-[10px] uppercase tracking-wider text-[#646C7D] font-medium">% Trigo</th>
               </tr>
             </thead>
             <tbody>
@@ -543,22 +543,22 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
                 const pct = a.percentualSistematica;
                 return (
                   <tr key={a.id} className={rowCls(idx)}>
-                    <td className="py-3 pr-3 font-medium text-[#17150F]">{a.mesReferencia}</td>
-                    <td className="py-3 pr-3 text-right tabular-nums text-[#17150F]">{fmtBRL(pago)}</td>
-                    <td className="py-3 pr-3 text-right tabular-nums text-[#5E594F]">{fmtBRL(proj)}</td>
+                    <td className="py-3 pr-3 font-medium text-[#13264F]">{a.mesReferencia}</td>
+                    <td className="py-3 pr-3 text-right tabular-nums text-[#13264F]">{fmtBRL(pago)}</td>
+                    <td className="py-3 pr-3 text-right tabular-nums text-[#4A556B]">{fmtBRL(proj)}</td>
                     <td className="py-3 pr-3 text-right tabular-nums font-semibold" style={{ color: GOLD }}>{fmtBRL(eco)}</td>
                     <td className="py-3 pl-3 text-center tabular-nums">
                       {pct !== null && pct !== undefined
                         ? <span className="font-bold" style={{ color: pct >= 7 ? POSITIVE : NEGATIVE }}>{pct.toFixed(2).replace('.', ',')}%</span>
-                        : <span className="text-[#A29C92]">—</span>}
+                        : <span className="text-[#959BA8]">—</span>}
                     </td>
                   </tr>
                 );
               })}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-[#17150F] font-semibold text-[12px]">
-                <td className="py-4 pr-3 uppercase tracking-wide text-[10px] text-[#5E594F]">TOTAL / MÉDIA</td>
+              <tr className="border-t-2 border-[#13264F] font-semibold text-[12px]">
+                <td className="py-4 pr-3 uppercase tracking-wide text-[10px] text-[#4A556B]">TOTAL / MÉDIA</td>
                 <td className="py-4 pr-3 text-right tabular-nums">{fmtBRL(totalSimples)}</td>
                 <td className="py-4 pr-3 text-right tabular-nums">{fmtBRL(totalProjetado)}</td>
                 <td className="py-4 pr-3 text-right tabular-nums" style={{ color: GOLD }}>{fmtBRL(totalEconomia)}</td>
@@ -566,7 +566,7 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
                   {(() => {
                     const totalQuestorAll = sorted.reduce((acc, a) => acc + (a.trigoQuestorTotal ?? 0), 0);
                     const totalSelectedAll = sorted.reduce((acc, a) => acc + (a.trigoSelectedTotal ?? 0), 0);
-                    if (!totalQuestorAll) return <span className="text-[#A29C92]">—</span>;
+                    if (!totalQuestorAll) return <span className="text-[#959BA8]">—</span>;
                     const media = rnd((totalSelectedAll / totalQuestorAll) * 100);
                     return <span className="font-bold" style={{ color: media >= 7 ? POSITIVE : NEGATIVE }}>{media.toFixed(2).replace('.', ',')}%</span>;
                   })()}
@@ -584,10 +584,10 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
             originalValue: f.icmsPago, newValue: f.icmsProjetado, economy: f.economia,
           }));
           return (
-            <div key={a.id} className="bg-[#FCFBF8] p-14 break-after-page">
-              <div className="flex items-baseline gap-3 mb-5 pb-4 border-b border-[#17150F]">
-                <h2 className="font-display text-xl text-[#17150F]">{a.mesReferencia}</h2>
-                <span className="text-[13px] text-[#78736A]">Fornecedores do Simples Nacional</span>
+            <div key={a.id} className="bg-[#FBF8F3] p-14 break-after-page">
+              <div className="flex items-baseline gap-3 mb-5 pb-4 border-b border-[#13264F]">
+                <h2 className="font-display text-xl text-[#13264F]">{a.mesReferencia}</h2>
+                <span className="text-[13px] text-[#646C7D]">Fornecedores do Simples Nacional</span>
                 {a.percentualSistematica !== null && a.percentualSistematica !== undefined && (
                   <span
                     className="ml-auto text-[13px] font-bold"
@@ -599,7 +599,7 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
               </div>
               <table className="w-full border-collapse text-[11px]">
                 <thead>
-                  <tr className="border-b border-[#17150F]">
+                  <tr className="border-b border-[#13264F]">
                     <th className={thCls}>Fornecedor</th>
                     <th className={thCls}>Produto</th>
                     <th className={thClsRight}>Valor Total</th>
@@ -611,16 +611,16 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
                 <tbody>
                   {data.map((item, idx) => (
                     <tr key={idx} className={rowCls(idx)}>
-                      <td className="py-2 pr-3 font-medium text-[#17150F]">{item.name}</td>
-                      <td className="py-2 pr-3 text-[#5E594F]">{item.productName}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums text-[#5E594F]">{fmtBRL(item.productTotal)}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums font-medium text-[#17150F]">{fmtBRL(item.originalValue)}</td>
+                      <td className="py-2 pr-3 font-medium text-[#13264F]">{item.name}</td>
+                      <td className="py-2 pr-3 text-[#4A556B]">{item.productName}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums text-[#4A556B]">{fmtBRL(item.productTotal)}</td>
+                      <td className="py-2 pr-3 text-right tabular-nums font-medium text-[#13264F]">{fmtBRL(item.originalValue)}</td>
                       <td className="py-2 pr-3 text-right tabular-nums font-medium" style={{ color: GOLD }}>{fmtBRL(item.newValue)}</td>
-                      <td className="py-2 pl-3 text-right tabular-nums font-semibold text-[#17150F]">{fmtBRL(item.economy)}</td>
+                      <td className="py-2 pl-3 text-right tabular-nums font-semibold text-[#13264F]">{fmtBRL(item.economy)}</td>
                     </tr>
                   ))}
-                  <tr className="border-t-2 border-[#17150F] font-semibold text-[11px]">
-                    <td colSpan={2} className="py-3 pr-3 text-right uppercase tracking-wide text-[10px] text-[#5E594F]">Total {a.mesReferencia}</td>
+                  <tr className="border-t-2 border-[#13264F] font-semibold text-[11px]">
+                    <td colSpan={2} className="py-3 pr-3 text-right uppercase tracking-wide text-[10px] text-[#4A556B]">Total {a.mesReferencia}</td>
                     <td className="py-3 pr-3 text-right tabular-nums">{fmtBRL(data.reduce((s,i)=>s+i.productTotal,0))}</td>
                     <td className="py-3 pr-3 text-right tabular-nums">{fmtBRL(data.reduce((s,i)=>s+i.originalValue,0))}</td>
                     <td className="py-3 pr-3 text-right tabular-nums" style={{ color: GOLD }}>{fmtBRL(data.reduce((s,i)=>s+i.newValue,0))}</td>
@@ -633,26 +633,26 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
         })}
 
         {/* Conclusão consolidada */}
-        <div className="min-h-[297mm] bg-[#FCFBF8] px-16 py-14 flex flex-col justify-center break-after-page">
-          <h2 className="font-display text-2xl text-[#17150F] mb-8">Conclusão do Período</h2>
-          <div className="space-y-6 text-[15px] leading-[1.8] text-[#5E594F] max-w-2xl">
+        <div className="min-h-[297mm] bg-[#FBF8F3] px-16 py-14 flex flex-col justify-center break-after-page">
+          <h2 className="font-display text-2xl text-[#13264F] mb-8">Conclusão do Período</h2>
+          <div className="space-y-6 text-[15px] leading-[1.8] text-[#4A556B] max-w-2xl">
             <p>
-              No período de <span className="font-semibold text-[#17150F]">{periodo}</span>, o ICMS gerado exclusivamente pelas compras de fornecedores do <span className="font-semibold text-[#17150F]">Simples Nacional</span> foi de{' '}
-              <span className="font-semibold text-[#17150F]">{fmtBRL(totalSimples)}</span>.
+              No período de <span className="font-semibold text-[#13264F]">{periodo}</span>, o ICMS gerado exclusivamente pelas compras de fornecedores do <span className="font-semibold text-[#13264F]">Simples Nacional</span> foi de{' '}
+              <span className="font-semibold text-[#13264F]">{fmtBRL(totalSimples)}</span>.
             </p>
             <p>
-              Se esses mesmos produtos tivessem sido adquiridos de fornecedores do <span className="font-semibold text-[#17150F]">Regime Normal</span>, o ICMS projetado seria de apenas{' '}
-              <span className="font-semibold text-[#17150F]">{fmtBRL(totalProjetado)}</span>.
+              Se esses mesmos produtos tivessem sido adquiridos de fornecedores do <span className="font-semibold text-[#13264F]">Regime Normal</span>, o ICMS projetado seria de apenas{' '}
+              <span className="font-semibold text-[#13264F]">{fmtBRL(totalProjetado)}</span>.
             </p>
-            <div className="bg-[#17150F] p-8 max-w-md">
-              <p className="text-[10px] uppercase tracking-[0.2em] text-[#CFC9BE] mb-2">Diferença acumulada no período</p>
+            <div className="bg-[#13264F] p-8 max-w-md">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#D6CBB8] mb-2">Diferença acumulada no período</p>
               <p className="font-display italic text-[32px] leading-none" style={{ color: GOLD_LIGHT }}>{fmtBRL(totalDiff)}</p>
-              <p className="text-[13px] text-[#CFC9BE] mt-3">{sorted.length} {sorted.length === 1 ? 'mês analisado' : 'meses analisados'}</p>
+              <p className="text-[13px] text-[#D6CBB8] mt-3">{sorted.length} {sorted.length === 1 ? 'mês analisado' : 'meses analisados'}</p>
             </div>
             <p>
               Considerando o cenário global da empresa, o valor total pago de ICMS (Normal + Simples Nacional) foi de{' '}
-              <span className="font-semibold text-[#17150F]">{fmtBRL(totalPagoReal)}</span>, enquanto o valor ideal projetado seria de{' '}
-              <span className="font-semibold text-[#17150F]">{fmtBRL(totalProjetadoIdeal)}</span>.
+              <span className="font-semibold text-[#13264F]">{fmtBRL(totalPagoReal)}</span>, enquanto o valor ideal projetado seria de{' '}
+              <span className="font-semibold text-[#13264F]">{fmtBRL(totalProjetadoIdeal)}</span>.
             </p>
             <p>
               Recomendamos a análise dos fornecedores listados e a busca por condições comerciais mais favoráveis, como descontos financeiros ou migração para fornecedores do Regime Normal.
@@ -661,13 +661,13 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
         </div>
 
         {/* Encerramento */}
-        <div className="min-h-[297mm] bg-[#FCFBF8] p-16 flex flex-col justify-center">
-          <div className="space-y-8 text-[15px] leading-[1.8] text-[#5E594F] max-w-2xl">
+        <div className="min-h-[297mm] bg-[#FBF8F3] p-16 flex flex-col justify-center">
+          <div className="space-y-8 text-[15px] leading-[1.8] text-[#4A556B] max-w-2xl">
             <p>Caso necessite de suporte adicional, estamos à disposição para fornecer orientações personalizadas e auxiliá-lo(a) na busca por soluções que otimizem sua gestão financeira.</p>
             <p>Agradecemos pela confiança em nossos serviços e estamos comprometidos em ajudá-lo(a) a alcançar a eficiência tributária e a lucratividade sustentável em seu negócio.</p>
             <div className="pt-16 flex items-center gap-4">
-              <img src="/logo-black.png" alt="Contador de Padarias" className="h-7 w-auto" />
-              <p className="font-display italic text-lg text-[#17150F]">Atenciosamente,</p>
+              <img src="/marca-azul.png" alt="Contador de Padarias" className="h-7 w-auto" />
+              <p className="font-display italic text-lg text-[#13264F]">Atenciosamente,</p>
             </div>
           </div>
         </div>
@@ -677,30 +677,30 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
   );
 
   const contentTrigo = (
-    <div className="print:block p-14 bg-[#FCFBF8] min-h-screen text-[#17150F] font-report">
+    <div className="print:block p-14 bg-[#FBF8F3] min-h-screen text-[#13264F] font-report">
       <div className="max-w-[210mm] mx-auto space-y-16">
 
         {/* Cabeçalho */}
-        <div className="flex items-center justify-between border-b border-[#17150F] pb-6">
+        <div className="flex items-center justify-between border-b border-[#13264F] pb-6">
           <div>
-            <h1 className="font-display text-[28px] text-[#17150F] leading-tight">
-              Validação Técnica <span className="text-[#A29C92]">—</span>{' '}
+            <h1 className="font-display text-[28px] text-[#13264F] leading-tight">
+              Validação Técnica <span className="text-[#959BA8]">—</span>{' '}
               <span className="italic" style={{ color: GOLD }}>Sistemática de Panificação</span>
             </h1>
-            <p className="text-[15px] font-semibold text-[#17150F] mt-1">
+            <p className="text-[15px] font-semibold text-[#13264F] mt-1">
               {empresa}
-              {cnpjEmpresa && <span className="text-[13px] font-normal text-[#78736A] ml-2">CNPJ {cnpjEmpresa}</span>}
+              {cnpjEmpresa && <span className="text-[13px] font-normal text-[#646C7D] ml-2">CNPJ {cnpjEmpresa}</span>}
             </p>
-            <p className="text-[13px] text-[#5E594F] font-medium">Relatório consolidado · Período: {periodo} · {sorted.length} meses</p>
+            <p className="text-[13px] text-[#4A556B] font-medium">Relatório consolidado · Período: {periodo} · {sorted.length} meses</p>
           </div>
-          <img src="/logo-black.png" alt="Contador de Padarias" className="h-8 w-auto shrink-0" />
+          <img src="/marca-azul.png" alt="Contador de Padarias" className="h-8 w-auto shrink-0" />
         </div>
 
         {/* Resultado do período — veredito real só quando é um semestre fechado */}
-        <div className="pb-10 border-b border-[#E5E0D6]">
+        <div className="pb-10 border-b border-[#E2D9CB]">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-lg font-medium text-[#17150F] mb-2">
+              <p className="text-lg font-medium text-[#13264F] mb-2">
                 {isSemestreCompleto ? 'Resultado da Regra dos 7% no Semestre:' : '% Trigo Apurado no Período Selecionado:'}
               </p>
               <p className="font-display font-semibold text-[42px] leading-none tabular-nums" style={{ color: totalPctTrigo === null ? INK : totalOkTrigo ? POSITIVE : NEGATIVE }}>
@@ -715,22 +715,22 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
               )}
               {!isSemestreCompleto && (
                 <>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#78736A] font-medium mb-2">Meta de Referência</p>
-                  <p className="font-display text-[28px] text-[#17150F] leading-none tabular-nums">7,00%</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#646C7D] font-medium mb-2">Meta de Referência</p>
+                  <p className="font-display text-[28px] text-[#13264F] leading-none tabular-nums">7,00%</p>
                 </>
               )}
             </div>
           </div>
           {isSemestreCompleto ? (
             !totalOkTrigo && faltaPontosTotal > 0 && (
-              <p className="text-[12px] text-[#5E594F] leading-relaxed mt-4">
+              <p className="text-[12px] text-[#4A556B] leading-relaxed mt-4">
                 Faltaram <span className="font-semibold" style={{ color: NEGATIVE }}>{faltaPontosTotal.toFixed(2).replace('.', ',')} pontos percentuais</span> para atingir os 7% no semestre — o equivalente a aproximadamente{' '}
                 <span className="font-semibold" style={{ color: NEGATIVE }}>{fmtBRL(rnd(totalQuestorTrigo * 0.07 - totalSelectedTrigo))}</span>{' '}
                 a mais em compras de insumos de panificação, mantida a mesma base de compras do período.
               </p>
             )
           ) : (
-            <p className="text-[12px] text-[#5E594F] leading-relaxed mt-4">
+            <p className="text-[12px] text-[#4A556B] leading-relaxed mt-4">
               Resultado parcial do período selecionado ({sorted.length} {sorted.length === 1 ? 'mês' : 'meses'}). O enquadramento definitivo na sistemática de panificação é apurado ao final do semestre completo.
               {!totalOkTrigo && faltaPontosTotal > 0 && (
                 <> Faltaram <span className="font-semibold" style={{ color: NEGATIVE }}>{faltaPontosTotal.toFixed(2).replace('.', ',')} pontos percentuais</span> para atingir os 7% neste período — o equivalente a aproximadamente{' '}
@@ -743,10 +743,10 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
 
         {/* Tabela resumo por mês */}
         <div>
-          <h2 className="font-display text-xl text-[#17150F] mb-5">Resumo por Mês</h2>
+          <h2 className="font-display text-xl text-[#13264F] mb-5">Resumo por Mês</h2>
           <table className="w-full border-collapse text-[12px]">
             <thead>
-              <tr className="border-b border-[#17150F]">
+              <tr className="border-b border-[#13264F]">
                 <th className={thCls}>Mês</th>
                 <th className={thClsRight}>Total Compras</th>
                 <th className={thClsRight}>Trigo Validado</th>
@@ -761,45 +761,45 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
                 const faltaPontosMes = pct !== null && pct !== undefined && pct < 7 ? round(7 - pct) : 0;
                 return (
                   <tr key={a.id} className={rowCls(idx)}>
-                    <td className="py-3 pr-3 font-medium text-[#17150F]">{a.mesReferencia}</td>
-                    <td className="py-3 pr-3 text-right tabular-nums text-[#5E594F]">
-                      {a.trigoQuestorTotal ? fmtBRL(a.trigoQuestorTotal) : <span className="text-[#A29C92]">—</span>}
+                    <td className="py-3 pr-3 font-medium text-[#13264F]">{a.mesReferencia}</td>
+                    <td className="py-3 pr-3 text-right tabular-nums text-[#4A556B]">
+                      {a.trigoQuestorTotal ? fmtBRL(a.trigoQuestorTotal) : <span className="text-[#959BA8]">—</span>}
                     </td>
                     <td className="py-3 pr-3 text-right tabular-nums font-medium" style={{ color: GOLD }}>
-                      {temTrigo ? fmtBRL(a.trigoSelectedTotal ?? 0) : <span className="text-[#A29C92]">—</span>}
+                      {temTrigo ? fmtBRL(a.trigoSelectedTotal ?? 0) : <span className="text-[#959BA8]">—</span>}
                     </td>
                     <td className="py-3 pr-3 text-right tabular-nums">
                       {pct !== null && pct !== undefined
                         ? <span className="font-bold" style={{ color: pct >= 7 ? POSITIVE : NEGATIVE }}>{pct.toFixed(2).replace('.', ',')}%</span>
-                        : <span className="text-[#A29C92]">—</span>}
+                        : <span className="text-[#959BA8]">—</span>}
                     </td>
                     <td className="py-3 pl-3 text-right tabular-nums">
                       {pct === null || pct === undefined
-                        ? <span className="text-[#A29C92]">—</span>
+                        ? <span className="text-[#959BA8]">—</span>
                         : faltaPontosMes > 0
                           ? <span className="font-medium" style={{ color: NEGATIVE }}>{faltaPontosMes.toFixed(2).replace('.', ',')} p.p.</span>
-                          : <span className="text-[#A29C92]">—</span>}
+                          : <span className="text-[#959BA8]">—</span>}
                     </td>
                   </tr>
                 );
               })}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-[#17150F] font-semibold text-[12px]">
-                <td className="py-4 pr-3 uppercase tracking-wide text-[10px] text-[#5E594F]">TOTAL</td>
-                <td className="py-4 pr-3 text-right tabular-nums">{totalQuestorTrigo > 0 ? fmtBRL(totalQuestorTrigo) : <span className="text-[#A29C92]">—</span>}</td>
-                <td className="py-4 pr-3 text-right tabular-nums" style={{ color: GOLD }}>{totalSelectedTrigo > 0 ? fmtBRL(totalSelectedTrigo) : <span className="text-[#A29C92]">—</span>}</td>
+              <tr className="border-t-2 border-[#13264F] font-semibold text-[12px]">
+                <td className="py-4 pr-3 uppercase tracking-wide text-[10px] text-[#4A556B]">TOTAL</td>
+                <td className="py-4 pr-3 text-right tabular-nums">{totalQuestorTrigo > 0 ? fmtBRL(totalQuestorTrigo) : <span className="text-[#959BA8]">—</span>}</td>
+                <td className="py-4 pr-3 text-right tabular-nums" style={{ color: GOLD }}>{totalSelectedTrigo > 0 ? fmtBRL(totalSelectedTrigo) : <span className="text-[#959BA8]">—</span>}</td>
                 <td className="py-4 pr-3 text-right tabular-nums">
                   {totalPctTrigo !== null
                     ? <span className="font-bold" style={{ color: totalOkTrigo ? POSITIVE : NEGATIVE }}>{totalPctTrigo.toFixed(2).replace('.', ',')}%</span>
-                    : <span className="text-[#A29C92]">—</span>}
+                    : <span className="text-[#959BA8]">—</span>}
                 </td>
                 <td className="py-4 pl-3 text-right tabular-nums">
                   {totalPctTrigo === null
-                    ? <span className="text-[#A29C92]">—</span>
+                    ? <span className="text-[#959BA8]">—</span>
                     : faltaPontosTotal > 0
                       ? <span className="font-bold" style={{ color: NEGATIVE }}>{faltaPontosTotal.toFixed(2).replace('.', ',')} p.p.</span>
-                      : <span className="text-[#A29C92]">—</span>}
+                      : <span className="text-[#959BA8]">—</span>}
                 </td>
               </tr>
             </tfoot>
@@ -812,8 +812,8 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
           const semItens = itens.length === 0;
           return (
             <div key={a.id} className="break-inside-avoid">
-              <div className={`flex items-baseline gap-3 pb-3 border-b border-[#E5E0D6] ${semItens ? 'mb-5' : 'mb-4'}`}>
-                <h3 className="font-display text-lg text-[#17150F]">{a.mesReferencia}</h3>
+              <div className={`flex items-baseline gap-3 pb-3 border-b border-[#E2D9CB] ${semItens ? 'mb-5' : 'mb-4'}`}>
+                <h3 className="font-display text-lg text-[#13264F]">{a.mesReferencia}</h3>
                 {a.percentualSistematica !== null && a.percentualSistematica !== undefined && (
                   <span className="text-[13px] font-bold" style={{ color: a.regra7pctAtendida ? POSITIVE : NEGATIVE }}>
                     {a.percentualSistematica.toFixed(2).replace('.', ',')}%
@@ -822,15 +822,15 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
               </div>
               {semItens ? (
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#78736A] font-medium mb-1">Total Compras</p>
-                  <p className="font-display text-xl text-[#17150F] tabular-nums">{a.trigoQuestorTotal ? fmtBRL(a.trigoQuestorTotal) : '—'}</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#646C7D] font-medium mb-1">Total Compras</p>
+                  <p className="font-display text-xl text-[#13264F] tabular-nums">{a.trigoQuestorTotal ? fmtBRL(a.trigoQuestorTotal) : '—'}</p>
                 </div>
               ) : (
                 <>
                   <div className="flex gap-10 mb-5">
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#78736A] font-medium mb-1">Total Compras</p>
-                      <p className="font-display text-xl text-[#17150F] tabular-nums">{a.trigoQuestorTotal ? fmtBRL(a.trigoQuestorTotal) : '—'}</p>
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#646C7D] font-medium mb-1">Total Compras</p>
+                      <p className="font-display text-xl text-[#13264F] tabular-nums">{a.trigoQuestorTotal ? fmtBRL(a.trigoQuestorTotal) : '—'}</p>
                     </div>
                     <div>
                       <p className="text-[10px] uppercase tracking-[0.2em] font-medium mb-1" style={{ color: GOLD }}>Trigo Validado</p>
@@ -839,7 +839,7 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
                   </div>
                   <table className="w-full text-left text-[11px] border-collapse">
                     <thead>
-                      <tr className="border-b border-[#17150F]">
+                      <tr className="border-b border-[#13264F]">
                         <th className={thCls}>Produto</th>
                         <th className={thCls}>Fornecedor</th>
                         <th className={thClsRight}>Valor</th>
@@ -847,13 +847,13 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
                     </thead>
                     <tbody>
                       {itens.map((item, i) => (
-                        <tr key={i} className="border-b border-[#EFEBE3]">
-                          <td className="py-2 pr-3 font-medium text-[#17150F]">
+                        <tr key={i} className="border-b border-[#EFE8DC]">
+                          <td className="py-2 pr-3 font-medium text-[#13264F]">
                             {item.description}
-                            {item.ncm && <span className="font-normal text-[#A29C92] ml-2">NCM: {item.ncm}</span>}
+                            {item.ncm && <span className="font-normal text-[#959BA8] ml-2">NCM: {item.ncm}</span>}
                           </td>
-                          <td className="py-2 pr-3 text-[#5E594F]">{item.supplier}</td>
-                          <td className="py-2 pl-3 text-right tabular-nums font-medium text-[#17150F]">{fmtBRL(item.value)}</td>
+                          <td className="py-2 pr-3 text-[#4A556B]">{item.supplier}</td>
+                          <td className="py-2 pl-3 text-right tabular-nums font-medium text-[#13264F]">{fmtBRL(item.value)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -880,7 +880,7 @@ export function PrintOverlayMulti({ auditorias, modo, onDone }: PrintOverlayMult
         <button
           onClick={onDone}
           className="print:hidden font-report"
-          style={{ position: 'fixed', top: 16, right: 16, zIndex: 10000, background: INK, color: '#FCFBF8', fontSize: 12, fontWeight: 600, padding: '8px 16px', borderRadius: 4, border: 'none', cursor: 'pointer', letterSpacing: '0.02em' }}
+          style={{ position: 'fixed', top: 16, right: 16, zIndex: 10000, background: INK, color: '#FBF8F3', fontSize: 12, fontWeight: 600, padding: '8px 16px', borderRadius: 4, border: 'none', cursor: 'pointer', letterSpacing: '0.02em' }}
         >
           ✕ Fechar prévia
         </button>
@@ -1006,7 +1006,7 @@ export function PrintOverlay({ auditoria, modo, onDone, incluirTrigo = true, inc
           className="print:hidden font-report"
           style={{
             position: 'fixed', top: 16, right: 16, zIndex: 10000,
-            background: INK, color: '#FCFBF8', fontSize: 12,
+            background: INK, color: '#FBF8F3', fontSize: 12,
             fontWeight: 600, padding: '8px 16px', borderRadius: 4,
             border: 'none', cursor: 'pointer', letterSpacing: '0.02em',
           }}
@@ -1062,53 +1062,53 @@ export function PaginaRankingIcms({ ranking, nomeEmpresa, cnpj, mes, quebra }: {
   const doisMaiores = grupos.length >= 2 ? pctTotal(grupos[0].icms + grupos[1].icms) : null;
 
   return (
-        <div className={`min-h-[297mm] print:h-[296mm] print:min-h-0 print:overflow-hidden bg-[#FCFBF8] px-14 py-10${quebra ? ' break-after-page' : ''}`}>
+        <div className={`min-h-[297mm] print:h-[296mm] print:min-h-0 print:overflow-hidden bg-[#FBF8F3] px-14 py-10${quebra ? ' break-after-page' : ''}`}>
 
-          <div className="flex items-start justify-between border-b border-[#17150F] pb-5 mb-5">
+          <div className="flex items-start justify-between border-b border-[#13264F] pb-5 mb-5">
             <div>
               <h1 className="font-display text-[30px] leading-tight">
                 ICMS antecipado por <span className="italic" style={{ color: GOLD }}>grupo de produtos</span>
               </h1>
-              <p className="text-[13px] text-[#5E594F] font-medium mt-2">
+              <p className="text-[13px] text-[#4A556B] font-medium mt-2">
                 {nomeEmpresa}
-                {cnpj && <span className="font-normal text-[#78736A] ml-2">CNPJ {cnpj}</span>}
+                {cnpj && <span className="font-normal text-[#646C7D] ml-2">CNPJ {cnpj}</span>}
                 {mes ? ` · ${mes}` : ''}
               </p>
             </div>
-            <img src="/logo-black.png" alt="Contador de Padarias" className="h-8 w-auto shrink-0" />
+            <img src="/marca-azul.png" alt="Contador de Padarias" className="h-8 w-auto shrink-0" />
           </div>
 
-          <p className="text-[13px] leading-relaxed text-[#5E594F] mb-4">
-            Os {grupos.length} grupos abaixo concentram <span className="font-semibold text-[#17150F]">{fmtPct1(pctTotal(top10Icms))}</span> do ICMS antecipado das compras do mês,
-            de um total de <span className="font-semibold text-[#17150F]">{fmtBRL(totalIcms)}</span>. Os três maiores estão abertos por tipo de produto.
+          <p className="text-[13px] leading-relaxed text-[#4A556B] mb-4">
+            Os {grupos.length} grupos abaixo concentram <span className="font-semibold text-[#13264F]">{fmtPct1(pctTotal(top10Icms))}</span> do ICMS antecipado das compras do mês,
+            de um total de <span className="font-semibold text-[#13264F]">{fmtBRL(totalIcms)}</span>. Os três maiores estão abertos por tipo de produto.
           </p>
 
           <table className="w-full border-collapse text-[11px]">
             <thead>
-              <tr className="border-b border-[#17150F]">
-                <th className="py-2 pr-2 text-center text-[9px] uppercase tracking-wider text-[#78736A] font-medium w-7">#</th>
-                <th className="py-2 pr-3 text-left text-[9px] uppercase tracking-wider text-[#78736A] font-medium">Grupo de produtos</th>
-                <th className="py-2 pl-3 text-right text-[9px] uppercase tracking-wider text-[#78736A] font-medium">Compras (R$)</th>
-                <th className="py-2 pl-3 text-right text-[9px] uppercase tracking-wider text-[#78736A] font-medium">ICMS (R$)</th>
-                <th className="py-2 pl-3 text-right text-[9px] uppercase tracking-wider text-[#78736A] font-medium">% do total</th>
+              <tr className="border-b border-[#13264F]">
+                <th className="py-2 pr-2 text-center text-[9px] uppercase tracking-wider text-[#646C7D] font-medium w-7">#</th>
+                <th className="py-2 pr-3 text-left text-[9px] uppercase tracking-wider text-[#646C7D] font-medium">Grupo de produtos</th>
+                <th className="py-2 pl-3 text-right text-[9px] uppercase tracking-wider text-[#646C7D] font-medium">Compras (R$)</th>
+                <th className="py-2 pl-3 text-right text-[9px] uppercase tracking-wider text-[#646C7D] font-medium">ICMS (R$)</th>
+                <th className="py-2 pl-3 text-right text-[9px] uppercase tracking-wider text-[#646C7D] font-medium">% do total</th>
                 <th className="py-2 pl-3 w-16" />
               </tr>
             </thead>
             <tbody>
               {grupos.map((g, i) => (
                 <React.Fragment key={g.codigo}>
-                  <tr className="border-b border-[#EFEBE3]">
-                    <td className="py-[5px] pr-2 text-center text-[#78736A]">{i + 1}</td>
+                  <tr className="border-b border-[#EFE8DC]">
+                    <td className="py-[5px] pr-2 text-center text-[#646C7D]">{i + 1}</td>
                     <td className="py-[5px] pr-3 font-medium">{g.nome}</td>
                     <td className="py-[5px] pl-3 text-right tabular-nums">{fmtBRL(g.compras)}</td>
                     <td className="py-[5px] pl-3 text-right tabular-nums font-semibold">{fmtBRL(g.icms)}</td>
                     <td className="py-[5px] pl-3 text-right tabular-nums">{fmtPct1(pctTotal(g.icms))}</td>
                     <td className="py-[5px] pl-3">
-                      <div className="h-[5px] w-full bg-[#EFEBE3]"><div className="h-full" style={{ width: `${Math.max(2, (g.icms / maxIcms) * 100)}%`, background: '#C9A227' }} /></div>
+                      <div className="h-[5px] w-full bg-[#EFE8DC]"><div className="h-full" style={{ width: `${Math.max(2, (g.icms / maxIcms) * 100)}%`, background: '#D3AF37' }} /></div>
                     </td>
                   </tr>
                   {g.subgrupos.map(s => (
-                    <tr key={g.codigo + s.codigo} className="border-b border-[#F5F2EB] text-[#78736A]">
+                    <tr key={g.codigo + s.codigo} className="border-b border-[#F3EEE7] text-[#646C7D]">
                       <td />
                       <td className="py-[2px] pr-3 pl-4 text-[10px]"><span style={{ color: GOLD }}>›</span>&nbsp;&nbsp;{s.nome}</td>
                       <td className="py-[2px] pl-3 text-right tabular-nums text-[10px]">{fmtBRL(s.compras)}</td>
@@ -1120,16 +1120,16 @@ export function PaginaRankingIcms({ ranking, nomeEmpresa, cnpj, mes, quebra }: {
                 </React.Fragment>
               ))}
               {ranking.demaisQtd > 0 && (
-                <tr className="border-b border-[#EFEBE3]">
+                <tr className="border-b border-[#EFE8DC]">
                   <td />
-                  <td className="py-[5px] pr-3 text-[#5E594F]">Demais {ranking.demaisQtd} grupos</td>
+                  <td className="py-[5px] pr-3 text-[#4A556B]">Demais {ranking.demaisQtd} grupos</td>
                   <td className="py-[5px] pl-3 text-right tabular-nums">{fmtBRL(ranking.demaisCompras)}</td>
                   <td className="py-[5px] pl-3 text-right tabular-nums">{fmtBRL(ranking.demaisIcms)}</td>
                   <td className="py-[5px] pl-3 text-right tabular-nums">{fmtPct1(pctTotal(ranking.demaisIcms))}</td>
                   <td />
                 </tr>
               )}
-              <tr className="border-t-2 border-[#17150F] font-semibold">
+              <tr className="border-t-2 border-[#13264F] font-semibold">
                 <td />
                 <td className="py-[7px] pr-3">Total</td>
                 <td className="py-[7px] pl-3 text-right tabular-nums">{fmtBRL(totalCompras)}</td>
@@ -1141,8 +1141,8 @@ export function PaginaRankingIcms({ ranking, nomeEmpresa, cnpj, mes, quebra }: {
           </table>
 
           {doisMaiores !== null && (
-            <div className="mt-5 bg-[#17150F] text-[#FCFBF8] px-6 py-4 break-inside-avoid">
-              <p className="text-[9px] uppercase tracking-[0.25em] text-[#A29C92] mb-2">Onde está o imposto</p>
+            <div className="mt-5 bg-[#13264F] text-[#FBF8F3] px-6 py-4 break-inside-avoid">
+              <p className="text-[9px] uppercase tracking-[0.25em] text-[#959BA8] mb-2">Onde está o imposto</p>
               <p className="text-[13px] leading-relaxed">
                 {grupos[0].nome} ({fmtPct1(pctTotal(grupos[0].icms))}) e {grupos[1].nome} ({fmtPct1(pctTotal(grupos[1].icms))}) respondem por {fmtPct1(doisMaiores)} do ICMS antecipado.
                 {maior && outras.length > 0 && (
@@ -1152,7 +1152,7 @@ export function PaginaRankingIcms({ ranking, nomeEmpresa, cnpj, mes, quebra }: {
             </div>
           )}
 
-          <p className="mt-3 text-[10px] italic leading-relaxed text-[#A29C92]">
+          <p className="mt-3 text-[10px] italic leading-relaxed text-[#959BA8]">
             Valores da coluna "Valor do ICMS antecipado" da planilha, somando todas as compras do mês (fornecedores do regime Normal e do Simples Nacional).
             Os grupos seguem o NCM informado na nota fiscal; a soma de todos os {ranking.totalGrupos} grupos fecha no total acima.
           </p>
@@ -1162,7 +1162,7 @@ export function PaginaRankingIcms({ ranking, nomeEmpresa, cnpj, mes, quebra }: {
 
 export function PrintableRankingIcms({ ranking, nomeEmpresa, cnpj, mes }: { ranking: RankingIcms; nomeEmpresa: string; cnpj?: string; mes?: string }) {
   return (
-    <div className="bg-[#EDEAE2] py-12 print:p-0 print:bg-white text-[#17150F] font-report">
+    <div className="bg-[#EAE3D8] py-12 print:p-0 print:bg-white text-[#13264F] font-report">
       <div className="max-w-[210mm] mx-auto shadow-2xl print:shadow-none">
         <PaginaRankingIcms ranking={ranking} nomeEmpresa={nomeEmpresa} cnpj={cnpj} mes={mes} />
       </div>
@@ -1196,7 +1196,7 @@ export function PrintOverlayRanking({ ranking, nomeEmpresa, mes, onDone }: { ran
         <button
           onClick={onDone}
           className="print:hidden font-report"
-          style={{ position: 'fixed', top: 16, right: 16, zIndex: 10000, background: INK, color: '#FCFBF8', fontSize: 12, fontWeight: 600, padding: '8px 16px', borderRadius: 4, border: 'none', cursor: 'pointer', letterSpacing: '0.02em' }}
+          style={{ position: 'fixed', top: 16, right: 16, zIndex: 10000, background: INK, color: '#FBF8F3', fontSize: 12, fontWeight: 600, padding: '8px 16px', borderRadius: 4, border: 'none', cursor: 'pointer', letterSpacing: '0.02em' }}
         >
           ✕ Fechar prévia
         </button>

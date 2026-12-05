@@ -11,8 +11,8 @@ function Root() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#001F3F] flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#F5C000] border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#13264F] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-[#D3AF37] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
