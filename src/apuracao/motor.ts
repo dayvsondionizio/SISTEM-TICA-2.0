@@ -195,7 +195,12 @@ export function regraDoItem(it: Item, idx: Indice): RegraProduto | undefined {
 }
 
 export function decidir(it: Item, idx: Indice): Decisao {
-  const rp = regraDoItem(it, idx);
+  const rp0 = regraDoItem(it, idx);
+  // último passo de todos, inclusive quando a analista confirmou um item que veio com CFOP fora (ex.: 1403 = fica fora)
+  const uTodos = rp0 ? ultimo(rp0) : undefined;
+  // para decidir o produto em compras normais, só contam os meses em que ele veio com CFOP da apuração
+  const hAp = rp0 ? rp0.h.filter(p => !p[6] || CFOPS_APURADOS.includes(p[6])) : [];
+  const rp = rp0 && hAp.length ? (hAp.length === rp0.h.length ? rp0 : { ...rp0, h: hAp }) : undefined;
   const anf = idx.ncmForn.get(`${it.cnpj}|${it.ncm}`), an = idx.ncm.get(it.ncm);
   const u = rp ? ultimo(rp) : undefined;
   const aliq = (u && u[1] ? u[2] : null) ?? anf?.aliq ?? an?.aliq ?? aliqGeral(it);
@@ -212,6 +217,9 @@ export function decidir(it: Item, idx: Indice): Decisao {
   if (!cfopApurado(it)) {
     // CFOP 14xx (compra com ST) fica fora. Se o produto já entrou na apuração antes, avisa: pode ser lançamento a corrigir,
     // mas quem inclui é a analista (incluir sozinho errava casos como Pringles 1403 em out/2026).
+    // a analista já confirmou que, vindo com CFOP 14xx, este produto fica fora: não pergunta de novo
+    if (uTodos && !uTodos[1] && uTodos[3] && uTodos[6]?.startsWith('14'))
+      return { ...base, incluir: false, origem: 'cfop', motivo: `CFOP ${it.cfop} fora da apuração (a analista confirmou em ${uTodos[0]} que, vindo com CFOP ${uTodos[6]}, este produto fica fora)` };
     if (u?.[1] && it.cfop.startsWith('14')) return { ...base, incluir: false, origem: 'cfop', conflito: true,
       motivo: `CFOP ${it.cfop} no Questor: fica fora. Mas este produto já entrou na apuração antes (${resumoHistorico(rp!).texto}).` };
     return { ...base, incluir: false, origem: 'cfop', motivo: `CFOP ${it.cfop} fora da apuração` };
@@ -243,7 +251,8 @@ export function aprender(mem: Memoria, itens: Item[], decisao: (it: Item) => { i
   const porProduto = new Map<string, { it: Item; inc: number; exc: number; aliq: number | null; conf: boolean; notas: Map<string, number> }>();
   itens.forEach(it => {
     const d = decisao(it);
-    if (!cfopApurado(it) && !d.incluir) return;
+    // itens com CFOP fora só entram no histórico quando a analista incluiu ou confirmou a decisão
+    if (!cfopApurado(it) && !d.incluir && !d.confirmado) return;
     const k = kProd(it.cnpj, it.produto);
     const a = porProduto.get(k) ?? { it, inc: 0, exc: 0, aliq: null, conf: false, notas: new Map() };
     if (d.incluir) { a.inc++; if (d.aliq) a.aliq = d.aliq; } else a.exc++;
