@@ -58,6 +58,8 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
   const [carregando, setCarregando] = useState('');
   const [gravando, setGravando] = useState(false);
   const [arquivoFinal, setArquivoFinal] = useState<File | null>(null);
+  // houve ajuste depois da última finalização? (decide entre "Finalizar e ir para o trigo" e "Ir para o trigo")
+  const [alterado, setAlterado] = useState(false);
   // rascunho: compras para comercialização (print do Questor ou digitado) e lista dos rascunhos salvos
   const [compras, setCompras] = useState<number | null>(null);
   const [comprasTxt, setComprasTxt] = useState('');
@@ -260,6 +262,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
 
   /** Aplica a mudança no produto inteiro (todas as notas do mês). */
   function aplicar(it: Item, incluir: boolean, aliq: number, confirmado: boolean) {
+    setAlterado(true);
     const m = new Map<number, Ajuste>(manuais);
     itens.filter(o => mesmoProduto(o, it)).forEach(o => m.set(o.id, {
       ...(m.get(o.id) ?? {}), incluir, aliq, origem: 'manual', confirmado: confirmado || m.get(o.id)?.confirmado,
@@ -287,7 +290,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
     setErro(''); setAviso(''); setCarregando(`Lendo ${file.name}…`);
     try {
       const a = await lerArquivo(file);
-      setArquivo(a); setMes(a.mes); setManuais(new Map()); setArquivoFinal(null); definirCompras(null, null); setAba(a.analista ? 'divergencias' : 'sistematica'); setLimite(150);
+      setArquivo(a); setMes(a.mes); setManuais(new Map()); setArquivoFinal(null); setAlterado(false); definirCompras(null, null); setAba(a.analista ? 'divergencias' : 'sistematica'); setLimite(150);
       if (a.mes && mem.meses.includes(a.mes)) setAviso(`${a.mes} já foi finalizado antes para ${clienteNome}. Ao finalizar de novo, as decisões deste mês serão substituídas.`);
     } catch (e) { setErro((e as Error).message); }
     setCarregando('');
@@ -321,7 +324,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
     try {
       const r = await carregarRascunho(id);
       setArquivo(arquivoDeLinhas(r.nomeArquivo, r.cabecalho, r.linhas, r.mes));
-      setMes(r.mes); setArquivoFinal(null); setAba('revisar'); setLimite(150);
+      setMes(r.mes); setArquivoFinal(null); setAlterado(false); setAba('revisar'); setLimite(150);
       setManuais(new Map(r.ajustes.map(([i, a]) => [i, a as Ajuste])));
       definirCompras(r.comprasTotal, r.comprasOrigem);
       setAviso(`Rascunho de ${r.mes} aberto (salvo em ${new Date(r.atualizadoEm).toLocaleString('pt-BR')}${r.atualizadoPor ? ` por ${r.atualizadoPor}` : ''}).`);
@@ -334,18 +337,20 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
     try { await excluirRascunho(id); atualizarRascunhos(); } catch (e) { setErro((e as Error).message); }
   }
 
-  async function finalizar() {
-    if (!arquivo) return;
-    if (!/^\d{2}\/\d{4}$/.test(mes)) { setErro('Informe o mês da apuração no formato MM/AAAA.'); return; }
-    if (mem.meses.includes(mes) && !confirm(`${mes} já está gravado para ${clienteNome}. Substituir as decisões deste mês?`)) return;
+  async function finalizar(): Promise<File | null> {
+    if (!arquivo) return null;
+    if (!/^\d{2}\/\d{4}$/.test(mes)) { setErro('Informe o mês da apuração no formato MM/AAAA.'); return null; }
+    if (mem.meses.includes(mes) && !confirm(`${mes} já está gravado para ${clienteNome}. Substituir as decisões deste mês?`)) return null;
     setErro(''); setGravando(true);
+    let pronto: File | null = null;
     try {
       const nova = aprender(mem, arquivo.itens, it => {
         const d = decisoes.get(it.id)!; return { incluir: d.incluir, aliq: d.aliq, confirmado: !!manuais.get(it.id)?.confirmado };
       }, mes);
       await salvarRegras(clienteId, nova);
       // planilha pronta (com as decisões deste momento) para seguir à Nova Apuração
-      setArquivoFinal(gerarArquivo(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, arquivo.itens, decisoes));
+      pronto = gerarArquivo(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, arquivo.itens, decisoes);
+      setArquivoFinal(pronto); setAlterado(false);
       setMem(nova); setManuais(new Map()); setEstadoRegras('ok');
       // a planilha e as compras continuam guardadas no rascunho até o relatório do mês ser salvo na Nova Apuração
       if (!semTabelaRasc) {
@@ -356,9 +361,19 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
         atualizarRascunhos();
       }
       setInfoRegras(`Atualizadas agora`);
-      setAviso(`Apuração de ${mes} finalizada. As decisões foram gravadas nas regras de ${clienteNome}.${onContinuar ? ' Agora clique em "Continuar para o relatório" para revisar o trigo, o ranking e salvar. Se sair antes, a planilha e as compras ficam guardadas no rascunho até o relatório ser salvo.' : ''}`);
-    } catch (e) { setErro((e as Error).message); }
+      setAviso(`Apuração de ${mes} finalizada. As decisões foram gravadas nas regras de ${clienteNome}. A planilha e as compras ficam guardadas no rascunho até o relatório do trigo ser salvo.`);
+    } catch (e) { setErro((e as Error).message); pronto = null; }
     setGravando(false);
+    return pronto;
+  }
+
+  /** Mês já finalizado e sem ajustes depois disso: basta ir para o trigo. */
+  const jaFinalizado = !simulacao && !!arquivo && mem.meses.includes(mes) && !alterado;
+  async function finalizarEIrParaTrigo() {
+    if (!arquivo || !onContinuar) return;
+    if (jaFinalizado) { onContinuar(gerarArquivo(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, itens, decisoes), compras); return; }
+    const pronto = await finalizar();
+    if (pronto) onContinuar(pronto, compras);
   }
 
   const qtdProdutos = Object.keys(mem.produtos).length;
@@ -390,6 +405,26 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
           </button>
         </div>
       </header>
+
+      {!simulacao && arquivo && (
+        <div className="bg-white border-b border-[#E2D9CB] px-4 lg:px-6 py-2 flex flex-wrap items-center gap-2 text-xs">
+          {[
+            { n: 1, t: 'Sistemática', d: 'revisar os itens', feito: jaFinalizado, atual: !jaFinalizado },
+            { n: 2, t: 'Trigo e relatório', d: 'na Nova Apuração', feito: false, atual: jaFinalizado },
+            { n: 3, t: 'Salvo', d: 'apuração concluída', feito: false, atual: false },
+          ].map((e, i) => (
+            <React.Fragment key={e.n}>
+              {i > 0 && <span className="text-stone-300">→</span>}
+              <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full ${e.atual ? 'bg-[#13264F] text-white' : e.feito ? 'bg-[#E8F3EC] text-[#3F6B4A]' : 'text-stone-400'}`}>
+                <b>{e.feito ? '✓' : e.n}</b> {e.t}<span className={e.atual ? 'text-white/60' : 'opacity-70'}> · {e.d}</span>
+              </span>
+            </React.Fragment>
+          ))}
+          <span className="ml-auto text-stone-500">
+            {jaFinalizado ? 'Sistemática finalizada. Clique em "Ir para o trigo".' : 'Pode parar a qualquer momento com "Salvar rascunho".'}
+          </span>
+        </div>
+      )}
 
       <main className="px-4 lg:px-6 py-4 space-y-4">
         {/* regras do cliente */}
@@ -678,28 +713,33 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
             </section>
 
             {/* rodapé de ações */}
-            <section className="flex flex-wrap items-center justify-end gap-2">
+            <section className="flex flex-wrap items-center gap-2">
               <button onClick={() => exportarExcel(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, itens, decisoes)}
-                className="flex items-center gap-1.5 border border-[#13264F] text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-stone-50">
-                <Download className="w-4 h-4" />Baixar Excel no layout da analista
+                className={simulacao
+                  ? 'ml-auto flex items-center gap-1.5 border border-[#13264F] text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-stone-50'
+                  : 'flex items-center gap-1.5 text-xs text-stone-500 hover:text-[#13264F] underline underline-offset-2'}>
+                <Download className="w-3.5 h-3.5" />Baixar Excel no layout da analista
               </button>
               {!simulacao && (
-                <button onClick={salvarComoRascunho} disabled={salvandoRasc || semTabelaRasc}
-                  title={semTabelaRasc ? 'Falta criar a tabela de rascunhos no Supabase' : 'Guarda a planilha, os ajustes e o valor de compras para continuar depois'}
-                  className="flex items-center gap-1.5 border border-[#D3AF37] text-[#6F580E] bg-white text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-[#FAF5E8] disabled:opacity-40">
-                  {salvandoRasc ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}Salvar rascunho
-                </button>
-              )}
-              {!simulacao && <button onClick={finalizar} disabled={gravando || estadoRegras !== 'ok'}
-                title={estadoRegras === 'ok' ? 'Grava as decisões deste mês nas regras do cliente' : 'As regras do banco não estão disponíveis'}
-                className="flex items-center gap-1.5 bg-[#13264F] text-white text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-black disabled:opacity-30">
-                {gravando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}{arquivoFinal ? 'Finalizar de novo' : 'Finalizar apuração'}
-              </button>}
-              {!simulacao && onContinuar && (arquivoFinal || mem.meses.includes(mes)) && (
-                <button onClick={() => onContinuar(gerarArquivo(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, itens, decisoes), compras)} title="Abre a Nova Apuração com esta planilha já anexada"
-                  className="flex items-center gap-1.5 bg-[#D3AF37] text-[#13264F] text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-[#BF9D2E]">
-                  Continuar para o relatório (trigo, ranking, salvar) <ArrowRight className="w-4 h-4" />
-                </button>
+                <div className="ml-auto flex flex-wrap items-center gap-2">
+                  <button onClick={salvarComoRascunho} disabled={salvandoRasc || semTabelaRasc}
+                    title={semTabelaRasc ? 'Falta criar a tabela de rascunhos no Supabase' : 'Para aqui: guarda a planilha, os ajustes e as compras para continuar depois'}
+                    className="flex items-center gap-1.5 border border-[#13264F] text-[#13264F] bg-white text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-[#F3EEE7] disabled:opacity-40">
+                    {salvandoRasc ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}Salvar rascunho
+                  </button>
+                  {onContinuar ? (
+                    <button onClick={finalizarEIrParaTrigo} disabled={gravando || estadoRegras !== 'ok'}
+                      title={jaFinalizado ? 'A sistemática deste mês já está finalizada: abre a Nova Apuração para o trigo' : 'Grava as decisões nas regras do cliente e abre a Nova Apuração para o trigo, o ranking e salvar'}
+                      className="flex items-center gap-1.5 bg-[#D3AF37] text-[#13264F] text-sm font-bold px-5 py-2.5 rounded-lg hover:bg-[#BF9D2E] disabled:opacity-40">
+                      {gravando ? <Loader2 className="w-4 h-4 animate-spin" /> : null}{jaFinalizado ? 'Ir para o trigo' : 'Finalizar e ir para o trigo'} <ArrowRight className="w-4 h-4" />
+                    </button>
+                  ) : (
+                    <button onClick={() => { finalizar(); }} disabled={gravando || estadoRegras !== 'ok'}
+                      className="flex items-center gap-1.5 bg-[#13264F] text-white text-xs font-semibold px-4 py-2.5 rounded-lg disabled:opacity-30">
+                      {gravando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}Finalizar apuração
+                    </button>
+                  )}
+                </div>
               )}
             </section>
           </>
