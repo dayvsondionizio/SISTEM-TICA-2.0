@@ -63,6 +63,11 @@ function linhasDaAba(ws: XLSX.WorkSheet): unknown[][] {
   return XLSX.utils.sheet_to_json<unknown[]>(ws, { header: 1, raw: true, defval: null });
 }
 
+/** Reconstrói a planilha a partir das linhas guardadas num rascunho. */
+export function arquivoDeLinhas(nome: string, cabecalho: unknown[], linhas: unknown[][], mes: string): ArquivoLido {
+  return { nome, mes, cabecalho, itens: paraItens(linhas) };
+}
+
 export async function lerArquivo(file: File): Promise<ArquivoLido> {
   const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', dense: false });
   const crua = linhasDaAba(wb.Sheets[wb.SheetNames[0]]);

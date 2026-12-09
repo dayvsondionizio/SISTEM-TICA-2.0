@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Upload, History, Check, X, Download, Save, AlertTriangle, Search, RotateCcw, ArrowLeft, Loader2, Filter, HelpCircle, ArrowRight } from 'lucide-react';
 import {
-  lerArquivo, decidir, aprender, antecipado, exportarExcel, gerarArquivo, cfopApurado, memoriaVazia, indexar, regraDoItem, resumoHistorico, ALIQ_PADRAO, PERC_SISTEMATICA, CFOPS_APURADOS,
+  lerArquivo, arquivoDeLinhas, decidir, aprender, antecipado, exportarExcel, gerarArquivo, cfopApurado, memoriaVazia, indexar, regraDoItem, resumoHistorico, ALIQ_PADRAO, PERC_SISTEMATICA, CFOPS_APURADOS,
   descreverNota, type ArquivoLido, type Decisao, type Item, type Memoria, type Origem, type Passo, type RegraProduto,
 } from './motor';
 import { carregarRegras, salvarRegras } from './regrasBanco';
+import { listarRascunhos, carregarRascunho, salvarRascunho, excluirRascunho, lerComprasDoPrint, TabelaRascunhoFalta, type ResumoRascunho } from './rascunhosApuracao';
 import { carregarClientes, type Cliente } from '../storage';
 
 const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -32,7 +33,7 @@ interface Pendente { it: Item; incluir: boolean; aliq: number; antes: string; de
 export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulacao = false, onContinuar }: {
   clienteId: string; clienteNome: string; onVoltar: () => void; simulacao?: boolean;
   /** Depois de finalizar: leva a planilha pronta para a "Nova Apuração" (trigo, ranking, relatórios e salvar). */
-  onContinuar?: (arquivo: File) => void;
+  onContinuar?: (arquivo: File, comprasTotal: number | null) => void;
 }) {
   const [regrasDe, setRegrasDe] = useState<string[]>(clienteId ? [clienteId] : []);
   const [clientesSim, setClientesSim] = useState<Cliente[]>([]);
@@ -55,6 +56,25 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
   const [carregando, setCarregando] = useState('');
   const [gravando, setGravando] = useState(false);
   const [arquivoFinal, setArquivoFinal] = useState<File | null>(null);
+  // rascunho: compras para comercialização (print do Questor ou digitado) e lista dos rascunhos salvos
+  const [compras, setCompras] = useState<number | null>(null);
+  const [comprasTxt, setComprasTxt] = useState('');
+  const [comprasOrigem, setComprasOrigem] = useState<string | null>(null);
+  const [lendoPrint, setLendoPrint] = useState(false);
+  const [rascunhos, setRascunhos] = useState<ResumoRascunho[]>([]);
+  const [semTabelaRasc, setSemTabelaRasc] = useState(false);
+  const [salvandoRasc, setSalvandoRasc] = useState(false);
+  const inputPrint = useRef<HTMLInputElement>(null);
+  const atualizarRascunhos = () => {
+    if (simulacao || !clienteId) return;
+    listarRascunhos(clienteId).then(l => { setRascunhos(l); setSemTabelaRasc(false); })
+      .catch(e => { if (e instanceof TabelaRascunhoFalta) setSemTabelaRasc(true); });
+  };
+  useEffect(atualizarRascunhos, [clienteId, simulacao]);
+  const definirCompras = (v: number | null, origem: string | null) => {
+    setCompras(v); setComprasOrigem(origem);
+    setComprasTxt(v === null ? '' : v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+  };
   const inputCrua = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -264,10 +284,51 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
     setErro(''); setAviso(''); setCarregando(`Lendo ${file.name}…`);
     try {
       const a = await lerArquivo(file);
-      setArquivo(a); setMes(a.mes); setManuais(new Map()); setArquivoFinal(null); setAba(a.analista ? 'divergencias' : 'sistematica'); setLimite(150);
+      setArquivo(a); setMes(a.mes); setManuais(new Map()); setArquivoFinal(null); definirCompras(null, null); setAba(a.analista ? 'divergencias' : 'sistematica'); setLimite(150);
       if (a.mes && mem.meses.includes(a.mes)) setAviso(`${a.mes} já foi finalizado antes para ${clienteNome}. Ao finalizar de novo, as decisões deste mês serão substituídas.`);
     } catch (e) { setErro((e as Error).message); }
     setCarregando('');
+  }
+
+  async function lerPrint(file: File | undefined) {
+    if (!file) return;
+    setLendoPrint(true); setErro('');
+    try { definirCompras(await lerComprasDoPrint(file), `print: ${file.name}`); }
+    catch (e) { setErro(`Não consegui ler o print: ${(e as Error).message}. Digite o valor.`); }
+    setLendoPrint(false);
+  }
+
+  async function salvarComoRascunho() {
+    if (!arquivo) return;
+    if (!/^\d{2}\/\d{4}$/.test(mes)) { setErro('Informe o mês da apuração no formato MM/AAAA.'); return; }
+    setErro(''); setSalvandoRasc(true);
+    try {
+      await salvarRascunho({
+        clienteId, mes, nomeArquivo: arquivo.nome, cabecalho: arquivo.cabecalho, linhas: arquivo.itens.map(i => i.linha),
+        ajustes: [...manuais.entries()].map(([id, a]) => [id, a as Record<string, unknown>]), comprasTotal: compras, comprasOrigem,
+      });
+      setAviso(`Rascunho de ${mes} salvo. Qualquer pessoa pode abrir depois em "Rascunhos em aberto", nesta tela, e continuar de onde parou.`);
+      atualizarRascunhos();
+    } catch (e) { setErro((e as Error).message); }
+    setSalvandoRasc(false);
+  }
+
+  async function abrirRascunho(id: string) {
+    setErro(''); setAviso(''); setCarregando('Abrindo rascunho…');
+    try {
+      const r = await carregarRascunho(id);
+      setArquivo(arquivoDeLinhas(r.nomeArquivo, r.cabecalho, r.linhas, r.mes));
+      setMes(r.mes); setArquivoFinal(null); setAba('revisar'); setLimite(150);
+      setManuais(new Map(r.ajustes.map(([i, a]) => [i, a as Ajuste])));
+      definirCompras(r.comprasTotal, r.comprasOrigem);
+      setAviso(`Rascunho de ${r.mes} aberto (salvo em ${new Date(r.atualizadoEm).toLocaleString('pt-BR')}${r.atualizadoPor ? ` por ${r.atualizadoPor}` : ''}).`);
+    } catch (e) { setErro((e as Error).message); }
+    setCarregando('');
+  }
+
+  async function apagarRascunho(id: string, m: string) {
+    if (!confirm(`Excluir o rascunho de ${m}? As regras do cliente não são afetadas.`)) return;
+    try { await excluirRascunho(id); atualizarRascunhos(); } catch (e) { setErro((e as Error).message); }
   }
 
   async function finalizar() {
@@ -283,6 +344,8 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
       // planilha pronta (com as decisões deste momento) para seguir à Nova Apuração
       setArquivoFinal(gerarArquivo(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, arquivo.itens, decisoes));
       setMem(nova); setManuais(new Map()); setEstadoRegras('ok');
+      // o mês foi finalizado: o rascunho dele sai da lista
+      if (rascunhos.some(r => r.mes === mes)) { await excluirRascunho(`${clienteId}|${mes}`).catch(() => {}); atualizarRascunhos(); }
       setInfoRegras(`Atualizadas agora`);
       setAviso(`Apuração de ${mes} finalizada. As decisões foram gravadas nas regras de ${clienteNome}.${onContinuar ? ' Agora clique em "Continuar para o relatório" para revisar o trigo, o ranking e salvar.' : ''}`);
     } catch (e) { setErro((e as Error).message); }
@@ -351,6 +414,27 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
           </div>
         </section>
 
+        {!simulacao && rascunhos.length > 0 && (
+          <section className="bg-white border border-[#EADCA8] rounded-xl p-4">
+            <p className="text-[11px] uppercase tracking-wider text-[#8C6F12] font-semibold mb-2">Rascunhos em aberto</p>
+            <div className="space-y-1.5">
+              {rascunhos.map(r => (
+                <div key={r.id} className="flex flex-wrap items-center gap-3 text-sm border-t border-[#F3EEE7] first:border-t-0 pt-1.5 first:pt-0">
+                  <b className="w-20">{r.mes}</b>
+                  <span className="text-stone-500 text-xs flex-1 min-w-[240px]">
+                    {r.nomeArquivo} · {r.qtdAjustes} ajuste(s) · compras {r.comprasTotal !== null ? brl(r.comprasTotal) : 'não informadas'} · salvo em {new Date(r.atualizadoEm).toLocaleString('pt-BR')}{r.atualizadoPor ? ` por ${r.atualizadoPor}` : ''}
+                  </span>
+                  <button onClick={() => abrirRascunho(r.id)} className="text-xs font-semibold px-3 py-1 rounded bg-[#13264F] text-white hover:bg-[#1D3566]">Abrir</button>
+                  <button onClick={() => apagarRascunho(r.id, r.mes)} className="text-xs text-stone-400 hover:text-red-600">Excluir</button>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+        {!simulacao && semTabelaRasc && arquivo && (
+          <p className="text-xs text-[#8C6F12]">Para salvar rascunhos, falta criar a tabela de rascunhos da apuração no Supabase.</p>
+        )}
+
         {(erro || aviso || carregando) && (
           <div className={`text-sm rounded-lg px-4 py-2.5 border ${erro ? 'bg-red-50 border-red-200 text-red-700' : 'bg-[#FAF5E8] border-[#EADCA8] text-[#5A470B]'}`}>
             {carregando || erro || aviso}
@@ -375,6 +459,25 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
           )}
           <input ref={inputCrua} type="file" accept=".xlsx" hidden onChange={e => { abrirCrua(e.target.files?.[0]); e.target.value = ''; }} />
         </div>
+
+        {arquivo && !simulacao && (
+          <section className="bg-white border border-[#E2D9CB] rounded-xl px-5 py-3 flex flex-wrap items-center gap-3 text-sm">
+            <span className="font-semibold">Compras para comercialização (Questor)</span>
+            <span className="text-xs text-stone-500">usado no % do trigo</span>
+            <input value={comprasTxt} placeholder="0,00"
+              onChange={e => setComprasTxt(e.target.value)}
+              onBlur={() => { const t = comprasTxt.trim(); if (!t) { definirCompras(null, null); return; }
+                const v = Number(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t); definirCompras(Number.isFinite(v) && v > 0 ? v : null, 'digitado'); }}
+              className="w-40 border border-[#E2D9CB] rounded px-2 py-1 text-right" />
+            <span className="text-xs text-stone-400">ou</span>
+            <button onClick={() => inputPrint.current?.click()} disabled={lendoPrint}
+              className="flex items-center gap-1.5 text-xs font-semibold border border-[#D3AF37] text-[#6F580E] px-3 py-1.5 rounded-lg hover:bg-[#FAF5E8] disabled:opacity-50">
+              {lendoPrint ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}{lendoPrint ? 'Lendo o print…' : 'Anexar print das entradas'}
+            </button>
+            <input ref={inputPrint} type="file" accept="image/*" hidden onChange={e => { lerPrint(e.target.files?.[0]); e.target.value = ''; }} />
+            {compras !== null && <span className="text-xs text-[#3F6B4A]">✓ {brl(compras)}{comprasOrigem ? ` (${comprasOrigem})` : ''}</span>}
+          </section>
+        )}
 
         {pendente && (
           <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setPendente(null)}>
@@ -570,13 +673,20 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
                 className="flex items-center gap-1.5 border border-[#13264F] text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-stone-50">
                 <Download className="w-4 h-4" />Baixar Excel no layout da analista
               </button>
+              {!simulacao && (
+                <button onClick={salvarComoRascunho} disabled={salvandoRasc || semTabelaRasc}
+                  title={semTabelaRasc ? 'Falta criar a tabela de rascunhos no Supabase' : 'Guarda a planilha, os ajustes e o valor de compras para continuar depois'}
+                  className="flex items-center gap-1.5 border border-[#D3AF37] text-[#6F580E] bg-white text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-[#FAF5E8] disabled:opacity-40">
+                  {salvandoRasc ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}Salvar rascunho
+                </button>
+              )}
               {!simulacao && <button onClick={finalizar} disabled={gravando || estadoRegras !== 'ok'}
                 title={estadoRegras === 'ok' ? 'Grava as decisões deste mês nas regras do cliente' : 'As regras do banco não estão disponíveis'}
                 className="flex items-center gap-1.5 bg-[#13264F] text-white text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-black disabled:opacity-30">
                 {gravando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}{arquivoFinal ? 'Finalizar de novo' : 'Finalizar apuração'}
               </button>}
               {!simulacao && onContinuar && arquivoFinal && (
-                <button onClick={() => onContinuar(arquivoFinal)} title="Abre a Nova Apuração com esta planilha já anexada"
+                <button onClick={() => onContinuar(arquivoFinal, compras)} title="Abre a Nova Apuração com esta planilha já anexada"
                   className="flex items-center gap-1.5 bg-[#D3AF37] text-[#13264F] text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-[#BF9D2E]">
                   Continuar para o relatório (trigo, ranking, salvar) <ArrowRight className="w-4 h-4" />
                 </button>
