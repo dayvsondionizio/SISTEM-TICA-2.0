@@ -42,7 +42,8 @@ import { PrintOverlay, PrintOverlayMulti, PrintOverlayRanking } from './relatori
 import { calcularRankingIcms, type RankingIcms } from './rankingIcms';
 import { ModalOpcoesPdfIcms } from './opcoesPdf';
 import ApuracaoApp from './apuracao/ApuracaoApp';
-import { listarRascunhos as listarRascunhosApuracao, clientesComRascunho, type ResumoRascunho } from './apuracao/rascunhosApuracao';
+import { listarRascunhos as listarRascunhosApuracao, clientesComRascunho, excluirRascunho as excluirRascunhoApuracao, type ResumoRascunho } from './apuracao/rascunhosApuracao';
+import { carregarRegras } from './apuracao/regrasBanco';
 import { ModalMensagemCliente } from './mensagemCliente';
 import { salvarAuditoria, carregarClientes, carregarHistorico, excluirAuditoria, salvarRascunho, carregarRascunhos, excluirRascunho, type Cliente, type RascunhoAuditoria, type BakeryItemSalvo } from './storage';
 import { groqChat } from './groqClient';
@@ -1045,7 +1046,16 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
   const [auditorias, setAuditorias] = useState<AuditoriaSalva[]>([]);
   const [rascunhos, setRascunhos] = useState<RascunhoAuditoria[]>([]);
   const [rascApuracao, setRascApuracao] = useState<ResumoRascunho[]>([]);
+  const [mesesFinalizados, setMesesFinalizados] = useState<string[]>([]);
   React.useEffect(() => { listarRascunhosApuracao(String(cliente.id)).then(setRascApuracao).catch(() => setRascApuracao([])); }, [cliente.id]);
+  React.useEffect(() => { carregarRegras(String(cliente.id)).then(r => setMesesFinalizados(r.mem.meses)).catch(() => setMesesFinalizados([])); }, [cliente.id]);
+  // rascunho de mês já finalizado e com relatório salvo na Nova Apuração DEPOIS do rascunho: já cumpriu o papel, sai da lista
+  React.useEffect(() => {
+    const concluidos = rascApuracao.filter(r => mesesFinalizados.includes(r.mes) && auditorias.some(a => a.mesReferencia === r.mes && new Date(a.criadoEm) > new Date(r.atualizadoEm)));
+    if (!concluidos.length) return;
+    Promise.all(concluidos.map(r => excluirRascunhoApuracao(r.id).catch(() => {})))
+      .then(() => setRascApuracao(l => l.filter(r => !concluidos.some(c => c.id === r.id))));
+  }, [rascApuracao, mesesFinalizados, auditorias]);
   React.useEffect(() => {
     carregarHistorico().then(all => setAuditorias(all.filter(a => a.nomeEmpresa === cliente.nome)));
     carregarRascunhos().then(all => setRascunhos(all.filter(r => r.nomeEmpresa === cliente.nome)));
@@ -1241,7 +1251,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                     <p className="font-black text-[#13264F]">{r.mes.split('/')[0]}</p>
                   </div>
                   <div className="flex-1 min-w-[220px]">
-                    <p className="font-bold text-[#13264F] text-sm">Apuração de {r.mes} · rascunho</p>
+                    <p className="font-bold text-[#13264F] text-sm">Apuração de {r.mes} · {mesesFinalizados.includes(r.mes) ? 'finalizada, falta o relatório do trigo' : 'rascunho'}</p>
                     <p className="text-xs text-slate-400">{r.nomeArquivo} · {r.qtdAjustes} ajuste(s) · compras {r.comprasTotal !== null ? r.comprasTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'não informadas'} · salvo em {new Date(r.atualizadoEm).toLocaleString('pt-BR')}{r.atualizadoPor ? ` por ${r.atualizadoPor}` : ''}</p>
                   </div>
                   <button onClick={() => onApurarQuestor(r.id)} className="flex items-center gap-1 bg-[#13264F] hover:bg-[#1D3566] text-white text-xs font-bold px-4 py-2 rounded-xl">

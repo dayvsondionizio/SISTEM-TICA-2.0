@@ -347,10 +347,16 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
       // planilha pronta (com as decisões deste momento) para seguir à Nova Apuração
       setArquivoFinal(gerarArquivo(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, arquivo.itens, decisoes));
       setMem(nova); setManuais(new Map()); setEstadoRegras('ok');
-      // o mês foi finalizado: o rascunho dele sai da lista
-      if (rascunhos.some(r => r.mes === mes)) { await excluirRascunho(`${clienteId}|${mes}`).catch(() => {}); atualizarRascunhos(); }
+      // a planilha e as compras continuam guardadas no rascunho até o relatório do mês ser salvo na Nova Apuração
+      if (!semTabelaRasc) {
+        await salvarRascunho({
+          clienteId, mes, nomeArquivo: arquivo.nome, cabecalho: arquivo.cabecalho, linhas: arquivo.itens.map(i => i.linha),
+          ajustes: [...manuais.entries()].map(([id, a]) => [id, a as Record<string, unknown>]), comprasTotal: compras, comprasOrigem,
+        }).catch(() => {});
+        atualizarRascunhos();
+      }
       setInfoRegras(`Atualizadas agora`);
-      setAviso(`Apuração de ${mes} finalizada. As decisões foram gravadas nas regras de ${clienteNome}.${onContinuar ? ' Agora clique em "Continuar para o relatório" para revisar o trigo, o ranking e salvar.' : ''}`);
+      setAviso(`Apuração de ${mes} finalizada. As decisões foram gravadas nas regras de ${clienteNome}.${onContinuar ? ' Agora clique em "Continuar para o relatório" para revisar o trigo, o ranking e salvar. Se sair antes, a planilha e as compras ficam guardadas no rascunho até o relatório ser salvo.' : ''}`);
     } catch (e) { setErro((e as Error).message); }
     setGravando(false);
   }
@@ -424,6 +430,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
               {rascunhos.map(r => (
                 <div key={r.id} className="flex flex-wrap items-center gap-3 text-sm border-t border-[#F3EEE7] first:border-t-0 pt-1.5 first:pt-0">
                   <b className="w-20">{r.mes}</b>
+                  {mem.meses.includes(r.mes) && <span className="text-[10px] font-bold uppercase tracking-wide bg-[#E8F3EC] text-[#3F6B4A] px-2 py-0.5 rounded">Finalizada · falta o relatório do trigo</span>}
                   <span className="text-stone-500 text-xs flex-1 min-w-[240px]">
                     {r.nomeArquivo} · {r.qtdAjustes} ajuste(s) · compras {r.comprasTotal !== null ? brl(r.comprasTotal) : 'não informadas'} · salvo em {new Date(r.atualizadoEm).toLocaleString('pt-BR')}{r.atualizadoPor ? ` por ${r.atualizadoPor}` : ''}
                   </span>
@@ -688,8 +695,8 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
                 className="flex items-center gap-1.5 bg-[#13264F] text-white text-xs font-semibold px-4 py-2.5 rounded-lg hover:bg-black disabled:opacity-30">
                 {gravando ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}{arquivoFinal ? 'Finalizar de novo' : 'Finalizar apuração'}
               </button>}
-              {!simulacao && onContinuar && arquivoFinal && (
-                <button onClick={() => onContinuar(arquivoFinal, compras)} title="Abre a Nova Apuração com esta planilha já anexada"
+              {!simulacao && onContinuar && (arquivoFinal || mem.meses.includes(mes)) && (
+                <button onClick={() => onContinuar(gerarArquivo(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, itens, decisoes), compras)} title="Abre a Nova Apuração com esta planilha já anexada"
                   className="flex items-center gap-1.5 bg-[#D3AF37] text-[#13264F] text-xs font-bold px-4 py-2.5 rounded-lg hover:bg-[#BF9D2E]">
                   Continuar para o relatório (trigo, ranking, salvar) <ArrowRight className="w-4 h-4" />
                 </button>
