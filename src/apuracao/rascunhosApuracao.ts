@@ -22,6 +22,15 @@ export async function listarRascunhos(clienteId: string): Promise<ResumoRascunho
   }));
 }
 
+/** Clientes que têm rascunho da Fazer Apuração (id do cliente → meses), para sinalizar na tela inicial. Sem a tabela, volta vazio. */
+export async function clientesComRascunho(): Promise<Map<string, string[]>> {
+  const { data, error } = await supabase.from(TABELA).select('cliente_id, mes');
+  const m = new Map<string, string[]>();
+  if (error) return m;
+  (data ?? []).forEach(r => m.set(r.cliente_id, [...(m.get(r.cliente_id) ?? []), r.mes]));
+  return m;
+}
+
 export async function carregarRascunho(id: string): Promise<RascunhoCompleto> {
   const { data, error } = await supabase.from(TABELA).select('*').eq('id', id).single();
   if (error) throw new Error(error.message);

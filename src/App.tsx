@@ -42,6 +42,7 @@ import { PrintOverlay, PrintOverlayMulti, PrintOverlayRanking } from './relatori
 import { calcularRankingIcms, type RankingIcms } from './rankingIcms';
 import { ModalOpcoesPdfIcms } from './opcoesPdf';
 import ApuracaoApp from './apuracao/ApuracaoApp';
+import { listarRascunhos as listarRascunhosApuracao, clientesComRascunho, type ResumoRascunho } from './apuracao/rascunhosApuracao';
 import { ModalMensagemCliente } from './mensagemCliente';
 import { salvarAuditoria, carregarClientes, carregarHistorico, excluirAuditoria, salvarRascunho, carregarRascunhos, excluirRascunho, type Cliente, type RascunhoAuditoria, type BakeryItemSalvo } from './storage';
 import { groqChat } from './groqClient';
@@ -819,6 +820,8 @@ function TelaHome({ onSelectCliente, onOpenClientes, onOpenHistorico, onOpenPain
 }) {
   const [clientes, setClientes] = useState<Cliente[]>([]);
   const [rascunhosNomes, setRascunhosNomes] = useState<Set<string>>(new Set());
+  const [rascunhosApuracao, setRascunhosApuracao] = useState<Map<string, string[]>>(new Map());
+  React.useEffect(() => { clientesComRascunho().then(setRascunhosApuracao); }, [reloadKey]);
   const [editandoId, setEditandoId] = useState<string | null>(null);
   const [editNome, setEditNome] = useState('');
   const [editCnpj, setEditCnpj] = useState('');
@@ -967,8 +970,9 @@ function TelaHome({ onSelectCliente, onOpenClientes, onOpenHistorico, onOpenPain
                           <div className="bg-white/10 group-hover:bg-[#D3AF37] p-3 rounded-xl transition-all duration-200">
                             <Building2 className="w-5 h-5 text-white group-hover:text-[#13264F] transition-colors duration-200" />
                           </div>
-                          {rascunhosNomes.has(c.nome) && (
-                            <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#D3AF37] rounded-full border-2 border-[#13264F] shadow-lg shadow-[#D3AF37]/50 animate-pulse" title="Rascunho pendente" />
+                          {(rascunhosNomes.has(c.nome) || rascunhosApuracao.has(String(c.id))) && (
+                            <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-[#D3AF37] rounded-full border-2 border-[#13264F] shadow-lg shadow-[#D3AF37]/50 animate-pulse"
+                              title={[rascunhosNomes.has(c.nome) ? 'Rascunho da Nova Apuração pendente' : '', rascunhosApuracao.has(String(c.id)) ? `Rascunho da Fazer Apuração: ${rascunhosApuracao.get(String(c.id))!.join(', ')}` : ''].filter(Boolean).join(' · ')} />
                           )}
                         </div>
                         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -1032,7 +1036,7 @@ function TelaHome({ onSelectCliente, onOpenClientes, onOpenHistorico, onOpenPain
 
 // ─── DASHBOARD DO CLIENTE ─────────────────────────────────────────────────────
 function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, onFinalizarRascunho }: {
-  onApurarQuestor: () => void;
+  onApurarQuestor: (rascunhoId?: string) => void;
   cliente: Cliente;
   onNovaApuracao: () => void;
   onVoltar: () => void;
@@ -1040,6 +1044,8 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
 }) {
   const [auditorias, setAuditorias] = useState<AuditoriaSalva[]>([]);
   const [rascunhos, setRascunhos] = useState<RascunhoAuditoria[]>([]);
+  const [rascApuracao, setRascApuracao] = useState<ResumoRascunho[]>([]);
+  React.useEffect(() => { listarRascunhosApuracao(String(cliente.id)).then(setRascApuracao).catch(() => setRascApuracao([])); }, [cliente.id]);
   React.useEffect(() => {
     carregarHistorico().then(all => setAuditorias(all.filter(a => a.nomeEmpresa === cliente.nome)));
     carregarRascunhos().then(all => setRascunhos(all.filter(r => r.nomeEmpresa === cliente.nome)));
@@ -1200,7 +1206,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
             </div>
           </button>
           <button
-            onClick={onApurarQuestor}
+            onClick={() => onApurarQuestor()}
             className="group bg-white hover:bg-[#13264F] border-2 border-dashed border-[#D3AF37]/60 hover:border-[#13264F] rounded-3xl p-7 flex flex-col items-start justify-between transition-all duration-200 shadow-sm hover:shadow-xl relative"
           >
             <span className="absolute top-4 right-4 text-[9px] font-black uppercase tracking-widest bg-[#D3AF37] text-[#13264F] px-2 py-0.5 rounded-full">Em teste</span>
@@ -1210,9 +1216,42 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
             <div>
               <p className="font-black text-[#13264F] group-hover:text-white text-lg mt-4 transition-colors">Fazer Apuração</p>
               <p className="text-xs text-slate-400 group-hover:text-white/60 transition-colors mt-0.5">A partir da planilha crua do Questor</p>
+              {rascApuracao.length > 0 && (
+                <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#6F580E] bg-[#F3EAD0] group-hover:bg-[#D3AF37] group-hover:text-[#13264F] px-2 py-0.5 rounded-full">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D3AF37] group-hover:bg-[#13264F] animate-pulse" />
+                  {rascApuracao.length === 1 ? `Rascunho em aberto: ${rascApuracao[0].mes}` : `${rascApuracao.length} rascunhos em aberto`}
+                </p>
+              )}
             </div>
           </button>
         </div>
+
+        {/* Rascunhos da Fazer Apuração */}
+        {rascApuracao.length > 0 && (
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <h3 className="text-lg font-black text-[#8C6F12] uppercase tracking-tight">Rascunhos da Fazer Apuração</h3>
+              <span className="text-xs bg-[#F3EAD0] text-[#6F580E] font-bold px-3 py-1 rounded-full">{rascApuracao.length}</span>
+            </div>
+            <div className="space-y-2">
+              {rascApuracao.map(r => (
+                <div key={r.id} className="bg-white border border-[#EADCA8] rounded-2xl px-5 py-4 flex flex-wrap items-center gap-4">
+                  <div className="bg-[#F3EAD0] rounded-xl px-3 py-2 text-center min-w-[70px]">
+                    <p className="text-[10px] font-bold text-[#8C6F12]">{r.mes.split('/')[1]}</p>
+                    <p className="font-black text-[#13264F]">{r.mes.split('/')[0]}</p>
+                  </div>
+                  <div className="flex-1 min-w-[220px]">
+                    <p className="font-bold text-[#13264F] text-sm">Apuração de {r.mes} · rascunho</p>
+                    <p className="text-xs text-slate-400">{r.nomeArquivo} · {r.qtdAjustes} ajuste(s) · compras {r.comprasTotal !== null ? r.comprasTotal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'não informadas'} · salvo em {new Date(r.atualizadoEm).toLocaleString('pt-BR')}{r.atualizadoPor ? ` por ${r.atualizadoPor}` : ''}</p>
+                  </div>
+                  <button onClick={() => onApurarQuestor(r.id)} className="flex items-center gap-1 bg-[#13264F] hover:bg-[#1D3566] text-white text-xs font-bold px-4 py-2 rounded-xl">
+                    Continuar <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Rascunhos em aberto */}
         {rascunhos.length > 0 && (
@@ -1603,6 +1642,7 @@ export default function App() {
   const { signOut } = useAuth();
   // Navegação: 'home' | 'dashboard' | 'auditoria'
   const [tela, setTela] = useState<'home' | 'dashboard' | 'auditoria' | 'apuracao' | 'simulacao'>('home');
+  const [rascunhoApuracaoInicial, setRascunhoApuracaoInicial] = useState<string | undefined>();
   const [clienteAtivo, setClienteAtivo] = useState<Cliente | null>(null);
 
   const [isProcessing, setIsProcessing] = useState(false);
@@ -1734,7 +1774,7 @@ export default function App() {
 
   // Apuração a partir da planilha crua do Questor (em teste; regras guardadas por cliente no navegador)
   if (tela === 'apuracao' && clienteAtivo) {
-    return <ApuracaoApp clienteId={String(clienteAtivo.id)} clienteNome={clienteAtivo.nome} onVoltar={voltarDashboard}
+    return <ApuracaoApp clienteId={String(clienteAtivo.id)} clienteNome={clienteAtivo.nome} onVoltar={voltarDashboard} rascunhoInicial={rascunhoApuracaoInicial}
       onContinuar={(arquivo, compras) => { resetUploadState(); setPendingFile(arquivo); if (compras) { setQuestorTotal(compras); setQuestorFileName('informado na Fazer Apuração'); } setTela('auditoria'); }} />;
   }
 
@@ -1744,7 +1784,7 @@ export default function App() {
       <DashboardCliente
         cliente={clienteAtivo}
         onNovaApuracao={() => setTela('auditoria')}
-        onApurarQuestor={() => setTela('apuracao')}
+        onApurarQuestor={(id) => { setRascunhoApuracaoInicial(id); setTela('apuracao'); }}
         onVoltar={voltarHome}
         onFinalizarRascunho={(r) => {
           setRascunhoParaFinalizar(r);

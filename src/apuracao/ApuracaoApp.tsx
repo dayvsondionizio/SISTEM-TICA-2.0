@@ -30,10 +30,12 @@ interface Pendente { it: Item; incluir: boolean; aliq: number; antes: string; de
  * `simulacao`: apuração avulsa (empresa fora da sistemática). Escolhe de qual cliente usar as regras
  * (ou só as regras gerais) e nada é gravado no banco.
  */
-export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulacao = false, onContinuar }: {
+export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulacao = false, onContinuar, rascunhoInicial }: {
   clienteId: string; clienteNome: string; onVoltar: () => void; simulacao?: boolean;
   /** Depois de finalizar: leva a planilha pronta para a "Nova Apuração" (trigo, ranking, relatórios e salvar). */
   onContinuar?: (arquivo: File, comprasTotal: number | null) => void;
+  /** Abre direto este rascunho (vindo do botão "Continuar" na tela do cliente). */
+  rascunhoInicial?: string;
 }) {
   const [regrasDe, setRegrasDe] = useState<string[]>(clienteId ? [clienteId] : []);
   const [clientesSim, setClientesSim] = useState<Cliente[]>([]);
@@ -71,6 +73,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
       .catch(e => { if (e instanceof TabelaRascunhoFalta) setSemTabelaRasc(true); });
   };
   useEffect(atualizarRascunhos, [clienteId, simulacao]);
+  useEffect(() => { if (rascunhoInicial) abrirRascunho(rascunhoInicial); }, [rascunhoInicial]);
   const definirCompras = (v: number | null, origem: string | null) => {
     setCompras(v); setComprasOrigem(origem);
     setComprasTxt(v === null ? '' : v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
