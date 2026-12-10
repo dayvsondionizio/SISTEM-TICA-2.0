@@ -25,10 +25,12 @@ interface ModalRascunhoProps {
   onClose: () => void;
 }
 
-export function ModalSalvarRascunho({ nomeCliente, rascunhoExistente, onConfirm, onClose }: ModalRascunhoProps) {
+export function ModalSalvarRascunho({ nomeCliente, rascunhoExistente, onConfirm, onClose, mesSugerido }: ModalRascunhoProps & { mesSugerido?: string }) {
   const [mes, setMes] = useState(() => {
     if (rascunhoExistente) return rascunhoExistente.mesReferencia;
-    const d = new Date();
+    if (mesSugerido) return mesSugerido;
+    // a apuração é sempre do mês anterior ao atual (em dezembro, sugere novembro)
+    const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);
     return `${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
   });
   const [obs, setObs] = useState(rascunhoExistente?.observacao ?? '');

@@ -33,7 +33,7 @@ interface Pendente { it: Item; incluir: boolean; aliq: number; antes: string; de
 export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulacao = false, onContinuar, rascunhoInicial }: {
   clienteId: string; clienteNome: string; onVoltar: () => void; simulacao?: boolean;
   /** Depois de finalizar: leva a planilha pronta para a "Nova Apuração" (trigo, ranking, relatórios e salvar). */
-  onContinuar?: (arquivo: File, comprasTotal: number | null) => void;
+  onContinuar?: (arquivo: File, comprasTotal: number | null, mes: string) => void;
   /** Abre direto este rascunho (vindo do botão "Continuar" na tela do cliente). */
   rascunhoInicial?: string;
 }) {
@@ -371,9 +371,9 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
   const jaFinalizado = !simulacao && !!arquivo && mem.meses.includes(mes) && !alterado;
   async function finalizarEIrParaTrigo() {
     if (!arquivo || !onContinuar) return;
-    if (jaFinalizado) { onContinuar(gerarArquivo(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, itens, decisoes), compras); return; }
+    if (jaFinalizado) { onContinuar(gerarArquivo(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, itens, decisoes), compras, mes); return; }
     const pronto = await finalizar();
-    if (pronto) onContinuar(pronto, compras);
+    if (pronto) onContinuar(pronto, compras, mes);
   }
 
   const qtdProdutos = Object.keys(mem.produtos).length;
@@ -802,13 +802,18 @@ function PopoverFiltro({ titulo, x, y, valores, selecionados, onAplicar, onFecha
   const [q, setQ] = useState('');
   const lista = valores.filter(([v]) => v.toUpperCase().includes(q.toUpperCase()));
   const todos = lista.every(([v]) => marc.has(v));
+  // como no Excel: com algo pesquisado, o OK aplica só os valores encontrados (e marcados)
+  const confirmar = () => {
+    const sel = q.trim() ? new Set(lista.map(([v]) => v).filter(v => marc.has(v))) : marc;
+    onAplicar(sel.size === valores.length ? null : sel);
+  };
   const esq = Math.min(x, window.innerWidth - 300);
   return (
     <div className="fixed inset-0 z-50" onClick={onFechar}>
       <div className="absolute w-72 bg-white border border-[#C8C8C8] rounded-lg shadow-xl text-xs" style={{ left: esq, top: Math.min(y, window.innerHeight - 380) }} onClick={e => e.stopPropagation()}>
         <div className="px-3 pt-3 pb-2 border-b border-[#EEE]">
           <p className="font-semibold mb-2">Filtrar: {titulo}</p>
-          <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Pesquisar…" className="w-full border border-[#C8C8C8] rounded px-2 py-1" />
+          <input autoFocus value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') confirmar(); }} placeholder="Pesquisar…" className="w-full border border-[#C8C8C8] rounded px-2 py-1" />
         </div>
         <div className="max-h-60 overflow-y-auto px-3 py-2 space-y-1">
           <label className="flex items-center gap-2 font-semibold">
@@ -826,7 +831,7 @@ function PopoverFiltro({ titulo, x, y, valores, selecionados, onAplicar, onFecha
           <button onClick={() => onAplicar(null)} className="text-stone-500 hover:text-stone-800">Limpar filtro</button>
           <div className="flex gap-2">
             <button onClick={onFechar} className="px-3 py-1 rounded border border-[#C8C8C8]">Cancelar</button>
-            <button onClick={() => onAplicar(marc.size === valores.length ? null : marc)} className="px-3 py-1 rounded bg-[#217346] text-white font-semibold">OK</button>
+            <button onClick={confirmar} className="px-3 py-1 rounded bg-[#217346] text-white font-semibold">OK</button>
           </div>
         </div>
       </div>

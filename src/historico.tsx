@@ -26,12 +26,15 @@ interface ModalSalvarProps {
   economiaTotal: number;
   nomeCliente: string;
   mesInicial?: string; // quando já definido (ex: rascunho), pula a pergunta
+  mesSugerido?: string; // sugestão editável (ex: mês da Fazer Apuração)
 }
 
-export function ModalSalvar({ onConfirm, onClose, economiaTotal, nomeCliente, mesInicial }: ModalSalvarProps) {
+export function ModalSalvar({ onConfirm, onClose, economiaTotal, nomeCliente, mesInicial, mesSugerido }: ModalSalvarProps) {
   const [mes, setMes] = useState(() => {
     if (mesInicial) return mesInicial;
-    const d = new Date();
+    if (mesSugerido) return mesSugerido;
+    // a apuração é sempre do mês anterior ao atual (em dezembro, sugere novembro)
+    const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1);
     return `${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
   });
   const [confirmando, setConfirmando] = useState(false);

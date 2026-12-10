@@ -1653,6 +1653,8 @@ export default function App() {
   // Navegação: 'home' | 'dashboard' | 'auditoria'
   const [tela, setTela] = useState<'home' | 'dashboard' | 'auditoria' | 'apuracao' | 'simulacao'>('home');
   const [rascunhoApuracaoInicial, setRascunhoApuracaoInicial] = useState<string | undefined>();
+  // mês da Fazer Apuração que abriu a Nova Apuração (sugestão ao salvar no histórico)
+  const [mesDaApuracao, setMesDaApuracao] = useState<string | undefined>();
   const [clienteAtivo, setClienteAtivo] = useState<Cliente | null>(null);
 
   const [isProcessing, setIsProcessing] = useState(false);
@@ -1785,7 +1787,7 @@ export default function App() {
   // Apuração a partir da planilha crua do Questor (em teste; regras guardadas por cliente no navegador)
   if (tela === 'apuracao' && clienteAtivo) {
     return <ApuracaoApp clienteId={String(clienteAtivo.id)} clienteNome={clienteAtivo.nome} onVoltar={voltarDashboard} rascunhoInicial={rascunhoApuracaoInicial}
-      onContinuar={(arquivo, compras) => { resetUploadState(); setPendingFile(arquivo); if (compras) { setQuestorTotal(compras); setQuestorFileName('informado na Fazer Apuração'); } setTela('auditoria'); }} />;
+      onContinuar={(arquivo, compras, mesAp) => { resetUploadState(); setMesDaApuracao(mesAp); setPendingFile(arquivo); if (compras) { setQuestorTotal(compras); setQuestorFileName('informado na Fazer Apuração'); } setTela('auditoria'); }} />;
   }
 
   // Tela Dashboard do Cliente
@@ -1793,7 +1795,7 @@ export default function App() {
     return (
       <DashboardCliente
         cliente={clienteAtivo}
-        onNovaApuracao={() => setTela('auditoria')}
+        onNovaApuracao={() => { setMesDaApuracao(undefined); setTela('auditoria'); }}
         onApurarQuestor={(id) => { setRascunhoApuracaoInicial(id); setTela('apuracao'); }}
         onVoltar={voltarHome}
         onFinalizarRascunho={(r) => {
@@ -3215,6 +3217,7 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
       <ModalSalvar
         economiaTotal={processedData.summary.totalEconomy}
         nomeCliente={clienteAtivo.nome}
+        mesSugerido={mesDaApuracao}
         onConfirm={handleSalvarHistorico}
         onClose={() => setShowModalSalvar(false)}
       />
@@ -3224,6 +3227,7 @@ NENHUMA PALAVRA OU EXPLICAÇÃO DEVE SER ESCRITA NA RESPOSTA ALÉM DO ARRAY JSON
     {showModalRascunho && processedData && clienteAtivo && (
       <ModalSalvarRascunho
         nomeCliente={clienteAtivo.nome}
+        mesSugerido={mesDaApuracao}
         onConfirm={(mes, obs) => {
           const rascunho: RascunhoAuditoria = {
             id: `rascunho_${Date.now()}`,
