@@ -54,11 +54,14 @@ export async function carregarRascunho(id: string): Promise<RascunhoCompleto> {
 
 export async function salvarRascunho(r: { clienteId: string; mes: string; nomeArquivo: string; cabecalho: unknown[]; linhas: unknown[][]; ajustes: [number, Record<string, unknown>][]; comprasTotal: number | null; comprasOrigem: string | null }) {
   const { data: u } = await supabase.auth.getUser();
-  const { error } = await supabase.from(TABELA).upsert({
+  const linha = {
     id: `${r.clienteId}|${r.mes}`, cliente_id: r.clienteId, mes: r.mes, nome_arquivo: r.nomeArquivo,
     cabecalho: r.cabecalho, linhas: r.linhas, ajustes: r.ajustes, compras_total: r.comprasTotal, compras_origem: r.comprasOrigem,
     atualizado_em: new Date().toISOString(), atualizado_por: u.user?.email ?? null,
-  }, { onConflict: 'id' });
+  };
+  // salvar de novo reabre o rascunho: se o mês já tinha sido concluído antes, volta a aparecer nas listas
+  let { error } = await supabase.from(TABELA).upsert({ ...linha, concluido_em: null }, { onConflict: 'id' });
+  if (faltaColuna(error)) ({ error } = await supabase.from(TABELA).upsert(linha, { onConflict: 'id' }));
   if (error) throw new Error(faltaTabela(error) ? 'A tabela de rascunhos da apuração ainda não existe no Supabase.' : `Não foi possível salvar o rascunho: ${error.message}`);
 }
 

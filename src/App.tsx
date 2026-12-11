@@ -1050,7 +1050,8 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
   React.useEffect(() => { listarRascunhosApuracao(String(cliente.id)).then(setRascApuracao).catch(() => setRascApuracao([])); }, [cliente.id]);
   React.useEffect(() => { carregarRegras(String(cliente.id)).then(r => setMesesFinalizados(r.mem.meses)).catch(() => setMesesFinalizados([])); }, [cliente.id]);
   // mês finalizado e com relatório salvo depois: sai da lista de rascunhos, mas fica guardado para baixar a planilha da sistemática
-  const concluidoApuracao = (r: ResumoRascunho) => !!r.concluidoEm || mesesFinalizados.includes(r.mes) && auditorias.some(a => a.mesReferencia === r.mes && new Date(a.criadoEm) > new Date(r.atualizadoEm));
+  // concluído só enquanto existir a apuração salva daquele mês (se ela for excluída, o rascunho volta a aparecer)
+  const concluidoApuracao = (r: ResumoRascunho) => !!r.concluidoEm && auditorias.some(a => a.mesReferencia === r.mes) || mesesFinalizados.includes(r.mes) && auditorias.some(a => a.mesReferencia === r.mes && new Date(a.criadoEm) > new Date(r.atualizadoEm));
   const rascAbertos = rascApuracao.filter(r => !concluidoApuracao(r));
   const planilhaDoMes = (mes: string) => rascApuracao.find(r => r.mes === mes);
   const [baixandoPlanilha, setBaixandoPlanilha] = useState<string | null>(null);
