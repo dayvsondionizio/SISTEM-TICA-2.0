@@ -42,7 +42,7 @@ import { PrintOverlay, PrintOverlayMulti, PrintOverlayRanking } from './relatori
 import { calcularRankingIcms, type RankingIcms } from './rankingIcms';
 import { ModalOpcoesPdfIcms } from './opcoesPdf';
 import ApuracaoApp from './apuracao/ApuracaoApp';
-import { listarRascunhos as listarRascunhosApuracao, clientesComRascunho, excluirRascunho as excluirRascunhoApuracao, type ResumoRascunho } from './apuracao/rascunhosApuracao';
+import { listarRascunhos as listarRascunhosApuracao, clientesComRascunho, baixarPlanilhaDoRascunho, marcarRascunhoConcluido, type ResumoRascunho } from './apuracao/rascunhosApuracao';
 import { carregarRegras } from './apuracao/regrasBanco';
 import { ModalMensagemCliente } from './mensagemCliente';
 import { salvarAuditoria, carregarClientes, carregarHistorico, excluirAuditoria, salvarRascunho, carregarRascunhos, excluirRascunho, type Cliente, type RascunhoAuditoria, type BakeryItemSalvo } from './storage';
@@ -1049,13 +1049,17 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
   const [mesesFinalizados, setMesesFinalizados] = useState<string[]>([]);
   React.useEffect(() => { listarRascunhosApuracao(String(cliente.id)).then(setRascApuracao).catch(() => setRascApuracao([])); }, [cliente.id]);
   React.useEffect(() => { carregarRegras(String(cliente.id)).then(r => setMesesFinalizados(r.mem.meses)).catch(() => setMesesFinalizados([])); }, [cliente.id]);
-  // rascunho de mês já finalizado e com relatório salvo na Nova Apuração DEPOIS do rascunho: já cumpriu o papel, sai da lista
-  React.useEffect(() => {
-    const concluidos = rascApuracao.filter(r => mesesFinalizados.includes(r.mes) && auditorias.some(a => a.mesReferencia === r.mes && new Date(a.criadoEm) > new Date(r.atualizadoEm)));
-    if (!concluidos.length) return;
-    Promise.all(concluidos.map(r => excluirRascunhoApuracao(r.id).catch(() => {})))
-      .then(() => setRascApuracao(l => l.filter(r => !concluidos.some(c => c.id === r.id))));
-  }, [rascApuracao, mesesFinalizados, auditorias]);
+  // mês finalizado e com relatório salvo depois: sai da lista de rascunhos, mas fica guardado para baixar a planilha da sistemática
+  const concluidoApuracao = (r: ResumoRascunho) => !!r.concluidoEm || mesesFinalizados.includes(r.mes) && auditorias.some(a => a.mesReferencia === r.mes && new Date(a.criadoEm) > new Date(r.atualizadoEm));
+  const rascAbertos = rascApuracao.filter(r => !concluidoApuracao(r));
+  const planilhaDoMes = (mes: string) => rascApuracao.find(r => r.mes === mes && mesesFinalizados.includes(r.mes));
+  const [baixandoPlanilha, setBaixandoPlanilha] = useState<string | null>(null);
+  const baixarPlanilhaSistematica = async (r: ResumoRascunho) => {
+    setBaixandoPlanilha(r.id);
+    try { await baixarPlanilhaDoRascunho(r.id, String(cliente.id), cliente.nome); }
+    catch (e) { alert(`Não foi possível baixar a planilha: ${(e as Error).message}`); }
+    setBaixandoPlanilha(null);
+  };
   React.useEffect(() => {
     carregarHistorico().then(all => setAuditorias(all.filter(a => a.nomeEmpresa === cliente.nome)));
     carregarRascunhos().then(all => setRascunhos(all.filter(r => r.nomeEmpresa === cliente.nome)));
@@ -1226,10 +1230,10 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
             <div>
               <p className="font-black text-[#13264F] group-hover:text-white text-lg mt-4 transition-colors">Fazer Apuração</p>
               <p className="text-xs text-slate-400 group-hover:text-white/60 transition-colors mt-0.5">A partir da planilha crua do Questor</p>
-              {rascApuracao.length > 0 && (
+              {rascAbertos.length > 0 && (
                 <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#6F580E] bg-[#F3EAD0] group-hover:bg-[#D3AF37] group-hover:text-[#13264F] px-2 py-0.5 rounded-full">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#D3AF37] group-hover:bg-[#13264F] animate-pulse" />
-                  {rascApuracao.length === 1 ? `Rascunho em aberto: ${rascApuracao[0].mes}` : `${rascApuracao.length} rascunhos em aberto`}
+                  {rascAbertos.length === 1 ? `Rascunho em aberto: ${rascAbertos[0].mes}` : `${rascAbertos.length} rascunhos em aberto`}
                 </p>
               )}
             </div>
@@ -1237,14 +1241,14 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
         </div>
 
         {/* Rascunhos da Fazer Apuração */}
-        {rascApuracao.length > 0 && (
+        {rascAbertos.length > 0 && (
           <div>
             <div className="flex items-center gap-2 mb-3">
               <h3 className="text-lg font-black text-[#8C6F12] uppercase tracking-tight">Rascunhos da Fazer Apuração</h3>
-              <span className="text-xs bg-[#F3EAD0] text-[#6F580E] font-bold px-3 py-1 rounded-full">{rascApuracao.length}</span>
+              <span className="text-xs bg-[#F3EAD0] text-[#6F580E] font-bold px-3 py-1 rounded-full">{rascAbertos.length}</span>
             </div>
             <div className="space-y-2">
-              {rascApuracao.map(r => (
+              {rascAbertos.map(r => (
                 <div key={r.id} className="bg-white border border-[#EADCA8] rounded-2xl px-5 py-4 flex flex-wrap items-center gap-4">
                   <div className="bg-[#F3EAD0] rounded-xl px-3 py-2 text-center min-w-[70px]">
                     <p className="text-[10px] font-bold text-[#8C6F12]">{r.mes.split('/')[1]}</p>
@@ -1465,6 +1469,15 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                           >
                             <Download className="w-3 h-3" />Excel
                           </button>
+                          {planilhaDoMes(a.mesReferencia) && (
+                            <button
+                              onClick={() => { baixarPlanilhaSistematica(planilhaDoMes(a.mesReferencia)!); setDropdownDownloadId(null); }}
+                              title="Planilha da sistemática feita na Fazer Apuração (layout da analista: crua, ITENS, ICMS, SISTEMATICA)"
+                              className="flex items-center gap-1 bg-[#D3AF37] hover:bg-[#BF9D2E] text-[#13264F] text-[10px] font-bold px-2.5 py-1.5 rounded-lg transition-colors"
+                            >
+                              {baixandoPlanilha === planilhaDoMes(a.mesReferencia)!.id ? <Clock className="w-3 h-3" /> : <FileSpreadsheet className="w-3 h-3" />}Planilha sistemática
+                            </button>
+                          )}
                           <button
                             onClick={() => setDropdownDownloadId(null)}
                             className="p-1.5 text-slate-300 hover:text-slate-500 rounded-lg transition-colors text-xs font-bold"
@@ -1846,6 +1859,7 @@ export default function App() {
     salvarAuditoria(auditoria).then(() => {
       setSalvando(false);
       setShowModalSalvar(false);
+      marcarRascunhoConcluido(String(clienteAtivo.id), mes).catch(() => {});
     });
   };
 

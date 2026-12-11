@@ -71,7 +71,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
   const inputPrint = useRef<HTMLInputElement>(null);
   const atualizarRascunhos = () => {
     if (simulacao || !clienteId) return;
-    listarRascunhos(clienteId).then(l => { setRascunhos(l); setSemTabelaRasc(false); })
+    listarRascunhos(clienteId).then(l => { setRascunhos(l.filter(r => !r.concluidoEm)); setSemTabelaRasc(false); })
       .catch(e => { if (e instanceof TabelaRascunhoFalta) setSemTabelaRasc(true); });
   };
   useEffect(atualizarRascunhos, [clienteId, simulacao]);
@@ -355,7 +355,9 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
       // a planilha e as compras continuam guardadas no rascunho até o relatório do mês ser salvo na Nova Apuração
       if (!semTabelaRasc) {
         await salvarRascunho({
-          clienteId, mes, nomeArquivo: arquivo.nome, cabecalho: arquivo.cabecalho, linhas: arquivo.itens.map(i => i.linha),
+          clienteId, mes, nomeArquivo: arquivo.nome, cabecalho: arquivo.cabecalho,
+          // linha do Questor + decisão final (incluiu 1/0, alíquota): permite baixar a planilha exata depois de concluída
+          linhas: arquivo.itens.map(i => { const d = decisoes.get(i.id)!; return [...i.linha, d.incluir ? 1 : 0, d.aliq]; }),
           ajustes: [...manuais.entries()].map(([id, a]) => [id, a as Record<string, unknown>]), comprasTotal: compras, comprasOrigem,
         }).catch(() => {});
         atualizarRascunhos();

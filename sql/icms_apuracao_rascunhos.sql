@@ -29,3 +29,6 @@ create policy "rasc_apur_update" on public.icms_apuracao_rascunhos for update to
 -- rascunho pode ser apagado (ao finalizar o mês ou pelo botão Excluir)
 drop policy if exists "rasc_apur_delete" on public.icms_apuracao_rascunhos;
 create policy "rasc_apur_delete" on public.icms_apuracao_rascunhos for delete to authenticated using (true);
+
+-- (dez/2026) marca quando o relatório do mês foi salvo no histórico: o rascunho sai das listas, mas a planilha continua guardada para baixar
+alter table public.icms_apuracao_rascunhos add column if not exists concluido_em timestamptz;
