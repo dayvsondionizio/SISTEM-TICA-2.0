@@ -132,6 +132,7 @@ export function DetalheAuditoria({ auditoria, onClose, onUpdate }: DetalheProps)
   // planilha da sistemática feita na Fazer Apuração para este cliente e mês (se houver)
   const [planilha, setPlanilha] = useState<{ r: ResumoRascunho; clienteId: string } | null>(null);
   const [motivoSemPlanilha, setMotivoSemPlanilha] = useState('Procurando a planilha da Fazer Apuração…');
+  const [semPlanilhaGuardada, setSemPlanilhaGuardada] = useState(false);
   const [baixandoPlanilha, setBaixandoPlanilha] = useState(false);
   React.useEffect(() => {
     let vivo = true;
@@ -143,7 +144,7 @@ export function DetalheAuditoria({ auditoria, onClose, onUpdate }: DetalheProps)
       const r = lista.find(x => x.mes === dados.mesReferencia);
       if (!vivo) return;
       if (r) setPlanilha({ r, clienteId: String(c.id) });
-      else setMotivoSemPlanilha(`Não há planilha guardada da Fazer Apuração para ${dados.mesReferencia} (meses guardados: ${lista.map(x => x.mes).join(', ') || 'nenhum'}).`);
+      else { setMotivoSemPlanilha('Esta apuração foi salva antes de a planilha da sistemática passar a ficar guardada no app. Para gerar a planilha: entre em Fazer Apuração, anexe de novo a planilha crua do Questor deste mês e clique em Salvar rascunho (não precisa salvar o relatório de novo).'); setSemPlanilhaGuardada(true); }
     })().catch(e => { if (vivo) setMotivoSemPlanilha(`Erro ao procurar a planilha: ${(e as Error).message}`); });
     return () => { vivo = false; };
   }, [dados.nomeEmpresa, dados.mesReferencia]);
@@ -344,6 +345,13 @@ export function DetalheAuditoria({ auditoria, onClose, onUpdate }: DetalheProps)
             </button>
           </div>
         </div>
+
+        {semPlanilhaGuardada && (
+          <div className="px-6 py-2.5 bg-[#FAF5E8] border-b border-[#EADCA8] text-xs text-[#5A470B] flex items-start gap-2 flex-shrink-0">
+            <FileSpreadsheet className="w-4 h-4 shrink-0 text-[#8C6F12] mt-0.5" />
+            <span><b>Planilha sistemática indisponível.</b> {motivoSemPlanilha}</span>
+          </div>
+        )}
 
         <div className="grid grid-cols-3 gap-4 p-6 bg-[#FBF8F3] border-b border-[#E2D9CB] flex-shrink-0">
           <div className="bg-white rounded-2xl p-4 border border-[#E2D9CB] text-center">

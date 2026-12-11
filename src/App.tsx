@@ -1047,12 +1047,21 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
   const [rascunhos, setRascunhos] = useState<RascunhoAuditoria[]>([]);
   const [rascApuracao, setRascApuracao] = useState<ResumoRascunho[]>([]);
   const [mesesFinalizados, setMesesFinalizados] = useState<string[]>([]);
-  React.useEffect(() => { listarRascunhosApuracao(String(cliente.id)).then(setRascApuracao).catch(() => setRascApuracao([])); }, [cliente.id]);
-  React.useEffect(() => { carregarRegras(String(cliente.id)).then(r => setMesesFinalizados(r.mem.meses)).catch(() => setMesesFinalizados([])); }, [cliente.id]);
+  // só mostra os rascunhos depois de ter tudo o que decide se estão em aberto (evita aparecer e sumir)
+  const [carregou, setCarregou] = useState({ rasc: false, regras: false, hist: false });
+  React.useEffect(() => { listarRascunhosApuracao(String(cliente.id)).then(setRascApuracao).catch(() => setRascApuracao([])).finally(() => setCarregou(c => ({ ...c, rasc: true }))); }, [cliente.id]);
+  React.useEffect(() => { carregarRegras(String(cliente.id)).then(r => setMesesFinalizados(r.mem.meses)).catch(() => setMesesFinalizados([])).finally(() => setCarregou(c => ({ ...c, regras: true }))); }, [cliente.id]);
   // mês finalizado e com relatório salvo depois: sai da lista de rascunhos, mas fica guardado para baixar a planilha da sistemática
   // concluído só enquanto existir a apuração salva daquele mês (se ela for excluída, o rascunho volta a aparecer)
   const concluidoApuracao = (r: ResumoRascunho) => !!r.concluidoEm && auditorias.some(a => a.mesReferencia === r.mes) || mesesFinalizados.includes(r.mes) && auditorias.some(a => a.mesReferencia === r.mes && new Date(a.criadoEm) > new Date(r.atualizadoEm));
-  const rascAbertos = rascApuracao.filter(r => !concluidoApuracao(r));
+  const tudoCarregado = carregou.rasc && carregou.regras && carregou.hist;
+  const rascAbertos = tudoCarregado ? rascApuracao.filter(r => !concluidoApuracao(r)) : [];
+  // relatório do mês salvo depois do rascunho, mas o rascunho não ficou marcado (salvo antes da marcação existir): marca agora, para o pontinho da tela inicial apagar
+  React.useEffect(() => {
+    if (!tudoCarregado) return;
+    rascApuracao.filter(r => !r.concluidoEm && concluidoApuracao(r))
+      .forEach(r => marcarRascunhoConcluido(String(cliente.id), r.mes).catch(() => {}));
+  }, [tudoCarregado, rascApuracao, auditorias, mesesFinalizados]);
   const planilhaDoMes = (mes: string) => rascApuracao.find(r => r.mes === mes);
   const [baixandoPlanilha, setBaixandoPlanilha] = useState<string | null>(null);
   const baixarPlanilhaSistematica = async (r: ResumoRascunho) => {
@@ -1062,7 +1071,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
     setBaixandoPlanilha(null);
   };
   React.useEffect(() => {
-    carregarHistorico().then(all => setAuditorias(all.filter(a => a.nomeEmpresa === cliente.nome)));
+    carregarHistorico().then(all => setAuditorias(all.filter(a => a.nomeEmpresa === cliente.nome))).finally(() => setCarregou(c => ({ ...c, hist: true })));
     carregarRascunhos().then(all => setRascunhos(all.filter(r => r.nomeEmpresa === cliente.nome)));
   }, [cliente.nome]);
   const [rascunhoAberto, setRascunhoAberto] = useState<RascunhoAuditoria | null>(null);
@@ -1085,7 +1094,7 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
   const [printMultiModo, setPrintMultiModo] = useState<'icms' | 'trigo'>('icms');
 
   const recarregar = () => {
-    carregarHistorico().then(all => setAuditorias(all.filter(a => a.nomeEmpresa === cliente.nome)));
+    carregarHistorico().then(all => setAuditorias(all.filter(a => a.nomeEmpresa === cliente.nome))).finally(() => setCarregou(c => ({ ...c, hist: true })));
     carregarRascunhos().then(all => setRascunhos(all.filter(r => r.nomeEmpresa === cliente.nome)));
   };
 
@@ -1470,6 +1479,12 @@ function DashboardCliente({ cliente, onNovaApuracao, onApurarQuestor, onVoltar, 
                           >
                             <Download className="w-3 h-3" />Excel
                           </button>
+                          {!planilhaDoMes(a.mesReferencia) && tudoCarregado && (
+                            <button disabled title='Esta apuração foi salva antes de a planilha da sistemática passar a ficar guardada no app. Para gerar a planilha: entre em Fazer Apuração, anexe de novo a planilha crua do Questor deste mês e clique em Salvar rascunho (não precisa salvar o relatório de novo).'
+                              className="flex items-center gap-1 bg-[#F3EEE7] text-[#959BA8] text-[10px] font-bold px-2.5 py-1.5 rounded-lg cursor-help">
+                              <FileSpreadsheet className="w-3 h-3" />Planilha sistemática
+                            </button>
+                          )}
                           {planilhaDoMes(a.mesReferencia) && (
                             <button
                               onClick={() => { baixarPlanilhaSistematica(planilhaDoMes(a.mesReferencia)!); setDropdownDownloadId(null); }}
