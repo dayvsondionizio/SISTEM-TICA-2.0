@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
-import { Trash2, ChevronRight, X, Save, History, Building2, Calendar, CheckCircle2, XCircle, Edit3, Download, FileText, Wheat, RotateCcw, EyeOff, BarChart2, MessageSquare } from 'lucide-react';
+import { Trash2, ChevronRight, X, Save, History, Building2, Calendar, CheckCircle2, XCircle, Edit3, Download, FileText, Wheat, RotateCcw, EyeOff, BarChart2, MessageSquare, FileSpreadsheet } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { SeletorCliente } from './clientes';
 import { PrintOverlay, PrintOverlayRanking } from './relatorio';
 import { ModalOpcoesPdfIcms } from './opcoesPdf';
 import { ModalMensagemCliente } from './mensagemCliente';
+import { listarRascunhos as listarRascunhosApuracao, baixarPlanilhaDoRascunho, type ResumoRascunho } from './apuracao/rascunhosApuracao';
+import { carregarRegras } from './apuracao/regrasBanco';
+import { carregarClientes } from './storage';
 import {
   type AuditoriaSalva,
   type FornecedorSalvo,
@@ -127,6 +130,20 @@ export function DetalheAuditoria({ auditoria, onClose, onUpdate }: DetalheProps)
   const [pdfIcmsComRanking, setPdfIcmsComRanking] = useState<boolean>(false);
   const [printRanking, setPrintRanking] = useState(false);
   const [showMensagem, setShowMensagem] = useState(false);
+  // planilha da sistemática feita na Fazer Apuração para este cliente e mês (se houver)
+  const [planilha, setPlanilha] = useState<{ r: ResumoRascunho; clienteId: string } | null>(null);
+  const [baixandoPlanilha, setBaixandoPlanilha] = useState(false);
+  React.useEffect(() => {
+    let vivo = true;
+    (async () => {
+      const c = (await carregarClientes()).find(x => x.nome === dados.nomeEmpresa);
+      if (!c) return;
+      const [lista, regras] = await Promise.all([listarRascunhosApuracao(String(c.id)), carregarRegras(String(c.id))]);
+      const r = lista.find(x => x.mes === dados.mesReferencia && regras.mem.meses.includes(x.mes));
+      if (vivo && r) setPlanilha({ r, clienteId: String(c.id) });
+    })().catch(() => {});
+    return () => { vivo = false; };
+  }, [dados.nomeEmpresa, dados.mesReferencia]);
   const [pdfIcmsComTrigo, setPdfIcmsComTrigo] = useState<boolean>(true);
   const [editandoNome, setEditandoNome] = useState(false);
   const [novoNome, setNovoNome] = useState(dados.nomeEmpresa);
@@ -292,6 +309,17 @@ export function DetalheAuditoria({ auditoria, onClose, onUpdate }: DetalheProps)
               >
                 <BarChart2 className="w-4 h-4" />
                 PDF Ranking
+              </button>
+            )}
+            {planilha && (
+              <button
+                onClick={async () => { setBaixandoPlanilha(true); try { await baixarPlanilhaDoRascunho(planilha.r.id, planilha.clienteId, dados.nomeEmpresa); } catch (e) { alert(`Não foi possível baixar a planilha: ${(e as Error).message}`); } setBaixandoPlanilha(false); }}
+                title="Planilha da sistemática feita na Fazer Apuração (crua, ITENS, ICMS, SISTEMATICA)"
+                className="flex items-center gap-2 bg-[#D3AF37] hover:bg-[#BF9D2E] text-[#13264F] text-xs font-bold px-4 py-2 rounded-xl transition-colors disabled:opacity-50"
+                disabled={baixandoPlanilha}
+              >
+                <FileSpreadsheet className="w-4 h-4" />
+                {baixandoPlanilha ? 'Gerando…' : 'Planilha sistemática'}
               </button>
             )}
             <button
