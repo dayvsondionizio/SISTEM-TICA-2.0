@@ -353,15 +353,7 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
       setArquivoFinal(pronto); setAlterado(false);
       setMem(nova); setManuais(new Map()); setEstadoRegras('ok');
       // a planilha e as compras continuam guardadas no rascunho até o relatório do mês ser salvo na Nova Apuração
-      if (!semTabelaRasc) {
-        await salvarRascunho({
-          clienteId, mes, nomeArquivo: arquivo.nome, cabecalho: arquivo.cabecalho,
-          // linha do Questor + decisão final (incluiu 1/0, alíquota): permite baixar a planilha exata depois de concluída
-          linhas: arquivo.itens.map(i => { const d = decisoes.get(i.id)!; return [...i.linha, d.incluir ? 1 : 0, d.aliq]; }),
-          ajustes: [...manuais.entries()].map(([id, a]) => [id, a as Record<string, unknown>]), comprasTotal: compras, comprasOrigem,
-        }).catch(() => {});
-        atualizarRascunhos();
-      }
+      await guardarPlanilhaFinal();
       setInfoRegras(`Atualizadas agora`);
       setAviso(`Apuração de ${mes} finalizada. As decisões foram gravadas nas regras de ${clienteNome}. A planilha e as compras ficam guardadas no rascunho até o relatório do trigo ser salvo.`);
     } catch (e) { setErro((e as Error).message); pronto = null; }
@@ -369,11 +361,29 @@ export default function ApuracaoApp({ clienteId, clienteNome, onVoltar, simulaca
     return pronto;
   }
 
+  /** Guarda no rascunho do mês a planilha com a decisão final de cada item (para baixar as 4 abas depois de concluída). */
+  async function guardarPlanilhaFinal() {
+    if (!arquivo || semTabelaRasc) return;
+    try {
+      await salvarRascunho({
+        clienteId, mes, nomeArquivo: arquivo.nome, cabecalho: arquivo.cabecalho,
+        // linha do Questor + decisão final (incluiu 1/0, alíquota) nas posições 19 e 20
+        linhas: arquivo.itens.map(i => { const d = decisoes.get(i.id)!; return [...i.linha, d.incluir ? 1 : 0, d.aliq]; }),
+        ajustes: [...manuais.entries()].map(([id, a]) => [id, a as Record<string, unknown>]), comprasTotal: compras, comprasOrigem,
+      });
+      atualizarRascunhos();
+    } catch (e) { setErro(`As regras foram gravadas, mas a planilha não foi guardada: ${(e as Error).message}`); }
+  }
+
   /** Mês já finalizado e sem ajustes depois disso: basta ir para o trigo. */
   const jaFinalizado = !simulacao && !!arquivo && mem.meses.includes(mes) && !alterado;
   async function finalizarEIrParaTrigo() {
     if (!arquivo || !onContinuar) return;
-    if (jaFinalizado) { onContinuar(gerarArquivo(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, itens, decisoes), compras, mes); return; }
+    if (jaFinalizado) {
+      await guardarPlanilhaFinal(); // garante a planilha guardada também por este caminho
+      onContinuar(gerarArquivo(`${clienteNome} ${mes.replace('/', '-')}.xlsx`, arquivo.cabecalho, itens, decisoes), compras, mes);
+      return;
+    }
     const pronto = await finalizar();
     if (pronto) onContinuar(pronto, compras, mes);
   }

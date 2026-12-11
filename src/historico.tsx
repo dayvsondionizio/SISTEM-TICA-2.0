@@ -6,7 +6,6 @@ import { PrintOverlay, PrintOverlayRanking } from './relatorio';
 import { ModalOpcoesPdfIcms } from './opcoesPdf';
 import { ModalMensagemCliente } from './mensagemCliente';
 import { listarRascunhos as listarRascunhosApuracao, baixarPlanilhaDoRascunho, type ResumoRascunho } from './apuracao/rascunhosApuracao';
-import { carregarRegras } from './apuracao/regrasBanco';
 import { carregarClientes } from './storage';
 import {
   type AuditoriaSalva,
@@ -132,16 +131,20 @@ export function DetalheAuditoria({ auditoria, onClose, onUpdate }: DetalheProps)
   const [showMensagem, setShowMensagem] = useState(false);
   // planilha da sistemática feita na Fazer Apuração para este cliente e mês (se houver)
   const [planilha, setPlanilha] = useState<{ r: ResumoRascunho; clienteId: string } | null>(null);
+  const [motivoSemPlanilha, setMotivoSemPlanilha] = useState('Procurando a planilha da Fazer Apuração…');
   const [baixandoPlanilha, setBaixandoPlanilha] = useState(false);
   React.useEffect(() => {
     let vivo = true;
     (async () => {
-      const c = (await carregarClientes()).find(x => x.nome === dados.nomeEmpresa);
-      if (!c) return;
-      const [lista, regras] = await Promise.all([listarRascunhosApuracao(String(c.id)), carregarRegras(String(c.id))]);
-      const r = lista.find(x => x.mes === dados.mesReferencia && regras.mem.meses.includes(x.mes));
-      if (vivo && r) setPlanilha({ r, clienteId: String(c.id) });
-    })().catch(() => {});
+      const norm = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
+      const c = (await carregarClientes()).find(x => norm(x.nome) === norm(dados.nomeEmpresa));
+      if (!c) { if (vivo) setMotivoSemPlanilha(`Cliente "${dados.nomeEmpresa}" não encontrado no cadastro.`); return; }
+      const lista = await listarRascunhosApuracao(String(c.id));
+      const r = lista.find(x => x.mes === dados.mesReferencia);
+      if (!vivo) return;
+      if (r) setPlanilha({ r, clienteId: String(c.id) });
+      else setMotivoSemPlanilha(`Não há planilha guardada da Fazer Apuração para ${dados.mesReferencia} (meses guardados: ${lista.map(x => x.mes).join(', ') || 'nenhum'}).`);
+    })().catch(e => { if (vivo) setMotivoSemPlanilha(`Erro ao procurar a planilha: ${(e as Error).message}`); });
     return () => { vivo = false; };
   }, [dados.nomeEmpresa, dados.mesReferencia]);
   const [pdfIcmsComTrigo, setPdfIcmsComTrigo] = useState<boolean>(true);
@@ -309,6 +312,12 @@ export function DetalheAuditoria({ auditoria, onClose, onUpdate }: DetalheProps)
               >
                 <BarChart2 className="w-4 h-4" />
                 PDF Ranking
+              </button>
+            )}
+            {!planilha && (
+              <button disabled title={motivoSemPlanilha}
+                className="flex items-center gap-2 bg-white/10 text-white/40 text-xs font-bold px-4 py-2 rounded-xl cursor-help">
+                <FileSpreadsheet className="w-4 h-4" />Planilha sistemática
               </button>
             )}
             {planilha && (
